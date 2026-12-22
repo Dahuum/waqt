@@ -22,7 +22,9 @@ In [App Store Connect](https://appstoreconnect.apple.com/apps), choose **Apps �
 
 Apple checks name and SKU availability when you create the record. The on-device name is Awdah. Use your own legal rights-holder name for copyright. Choose availability and complete applicable agreements and business status in your account.
 
-The support page uses public GitHub Issues. [Apple’s support URL guidance](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/) calls for real contact details as required by local law. Add a monitored support address to the linked page if required. Keep the private App Review phone and email in App Store Connect.
+Use a monitored public mailbox for support and privacy requests. Set it with `python3 Scripts/support-email.py --set ADDRESS` and publish the changed app and both Markdown pages together. The contact screen stays hidden if the address is empty. Keep old addresses working for people on older versions. Follow [Apple’s support URL guidance](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/) and provide any additional contact details required for your markets. Enter private App Review contact details separately in App Store Connect.
+
+Before submission, check both public pages while signed out. Open **Contact support** from Today → How it works and Salat → Settings. Check the recipient and topic, cancel without sending, then verify the copy button works with webmail. Confirm delivery and replies with a test message from another account. Check that replies use the public address and display name.
 
 ## 2. Archive from the Mac
 

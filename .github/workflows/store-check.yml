@@ -1,5 +1,11 @@
 name: Awdah release check
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      screenshots:
+        description: Capture fresh iPhone and iPad store screenshots
+        type: boolean
+        default: true
 permissions:
   contents: read
 jobs:
@@ -35,6 +41,7 @@ jobs:
             test -s "$app/$asset"
           done
   screenshots:
+    if: inputs.screenshots
     runs-on: macos-26
     timeout-minutes: 25
     strategy:

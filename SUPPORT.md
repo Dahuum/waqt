@@ -1,8 +1,17 @@
 # Awdah support · عودة
 
-[Contact the developer on GitHub](https://github.com/Dahuum/waqt/issues/new) · [Existing issues](https://github.com/Dahuum/waqt/issues) · [Privacy policy](https://github.com/Dahuum/waqt/blob/main/PRIVACY.md)
+## Contact the developer
 
-For support, feedback or corrections, open a GitHub issue with the device model, iOS version, app version and steps to reproduce. **Reports are public.** Leave out recordings, your location, contact details and private screenshots. For a Quran text concern, include the surah and ayah number in the Moroccan Warsh numbering.
+<!-- support-email -->
+
+For a public suggestion or bug report, [check existing issues](https://github.com/Dahuum/waqt/issues) or [open a GitHub issue](https://github.com/Dahuum/waqt/issues/new). **Anyone can read these reports.** Keep privacy requests, recordings, locations, contact details and private screenshots off GitHub. See the [privacy policy](https://github.com/Dahuum/waqt/blob/main/PRIVACY.md) for help managing your data.
+
+### What helps us investigate?
+
+- **Quran text** — Include the surah, ayah number in your Moroccan Warsh mushaf and the difference you spotted.
+- **Live recitation** — Tell us which ayah you tried and where tracking paused or skipped. No audio is needed.
+- **Salat and widgets** — Tell us which screen or widget you used, your calculation method and what you expected. Leave out your location.
+- **Other problems** — Describe what happened and how to repeat it. Include your app and iOS versions if you know them.
 
 ## How do I start?
 

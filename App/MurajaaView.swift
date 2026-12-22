@@ -560,16 +560,3 @@ private struct ReviewGuide: View {
         }.navigationTitle("How it works")
     }
 }
-
-struct AwdahSupport: View {
-    var body: some View {
-        Section {
-            Link("Privacy policy", destination: URL(string: "https://github.com/Dahuum/waqt/blob/main/PRIVACY.md")!)
-            Link("Help and support", destination: URL(string: "https://github.com/Dahuum/waqt/blob/main/SUPPORT.md")!)
-        } header: {
-            Text("Privacy and support")
-        } footer: {
-            Text("Voice practice and review history stay on this device and are excluded from backups. Deleting the app removes both. Salat uses Apple’s geocoding service to look up your city. GitHub reports are public.")
-        }
-    }
-}

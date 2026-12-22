@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 temp=$(mktemp -d "${TMPDIR:-/tmp}/awdah-check.XXXXXXXX")
 trap 'rm -r -- "$temp"' EXIT
 python3 Scripts/check-release.py
+python3 Scripts/support-email.py
 swiftc -frontend -parse App/*.swift Shared/*.swift Widgets/*.swift Widgets/LockScreen/*.swift
 for suite in Murajaa Reader Voice Live; do
     swiftc App/{MushafIndex,MurajaaPlan,WarshText,VoiceFiles,RecitationTracker}.swift \
@@ -14,3 +15,5 @@ done
 swiftc Shared/{PrayerModels,PrayerSettings,SharedStore,LockScreenWidgetStyle,WidgetTheme}.swift \
     Tests/WidgetStoreChecks.swift -o "$temp/WidgetStore"
 "$temp/WidgetStore"
+swiftc App/Support.swift Tests/SupportChecks.swift -o "$temp/Support"
+"$temp/Support"

@@ -24,4 +24,6 @@ Review history and recordings remain until removed or replaced. You can revoke m
 
 ## Contact
 
-[Open a support issue](https://github.com/Dahuum/waqt/issues/new) with general questions or privacy concerns. GitHub issues and your GitHub username are public. Do not post recordings, locations, contact details, religious history or private screenshots. External links open third-party services under their own policies, including [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Awdah does not automatically attach your data to reports. Any changes to this policy will be published on this page.
+<!-- support-email -->
+
+The [support page](https://github.com/Dahuum/waqt/blob/main/SUPPORT.md) also links to GitHub Issues for public feedback. Posts and usernames are public. Keep private questions, recordings, locations, contact details, religious history and private screenshots off GitHub. External links open third-party services under their own policies, including [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Any changes to this policy will be published on this page.
