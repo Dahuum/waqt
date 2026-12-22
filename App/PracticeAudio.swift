@@ -15,6 +15,7 @@ final class PracticeAudio: ObservableObject {
     private let files = VoiceFiles.local
     let liveMeter = LiveMeter()
     private var live: LiveInput?
+    private var generation = 0
     private var sessionID = UUID()
     private var recorder: AVAudioRecorder?
     private var player: AVAudioPlayer?
@@ -30,7 +31,7 @@ final class PracticeAudio: ObservableObject {
     @Published var issue: String?
 
     func requestRecording(in passage: Passage, save: Bool = true,
-                          follow: ((String) -> Void)? = nil) {
+                          follow: ((RecitationResult) -> Bool)? = nil) {
         guard !requesting, !recording, playing == nil else { return }
         permissionDenied = false
         requesting = true
@@ -69,11 +70,12 @@ final class PracticeAudio: ObservableObject {
         }
     }
 
-    func resetWindow() { live?.resetWindow() }
+    func resetWindow() { generation = live?.resetWindow() ?? 0 }
 
-    private func startLive(_ passage: Passage, save: Bool, follow: @escaping (String) -> Void) {
+    private func startLive(_ passage: Passage, save: Bool, follow: @escaping (RecitationResult) -> Bool) {
         let token = UUID()
         sessionID = token
+        generation = 0
         var draft: URL?
         do {
             if save { draft = try files.newDraft(in: passage) }
@@ -84,8 +86,11 @@ final class PracticeAudio: ObservableObject {
                 Task { @MainActor [weak self] in
                     guard let self, self.sessionID == token, self.recording else { return }
                     switch event {
-                    case .hypothesis(let text):
-                        follow(text)
+                    case .hypothesis(let result, let stamp):
+                        // A retry can happen while this result waits for the main actor.
+                        guard stamp == self.generation else { return }
+                        let advanced = follow(result)
+                        self.live?.observe(advanced: advanced, generation: stamp)
                     case .meter(let elapsed, let power):
                         self.liveMeter.sample = (elapsed, power)
                         if elapsed >= Self.limit { self.stop() }

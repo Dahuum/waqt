@@ -2,8 +2,66 @@ import Foundation
 
 @main
 enum LiveChecks {
+    static func timed(_ text: String, at start: TimeInterval) -> RecitationResult {
+        let timestamps = text.indices.enumerated().map { Float($0.offset) * 0.05 }
+        return RecitationResult(text, timestamps: timestamps, windowStart: start)
+    }
+
+    static func checkOverlappingAudio(_ corpus: WarshText) {
+        // The end of Al-Qadr 2 and the beginning of Al-Qadr 3 are identical.
+        let verse = MushafIndex.surahs[96] + 1
+        let passage = Passage.all.first { ($0.first...$0.last).contains(verse) }!
+        var t = RecitationTracker(corpus: corpus, passage: passage, start: verse)
+        let boundary = t.ranges[verse]!.upperBound
+        t.hear(timed("وما ادريك ما ليله القدر", at: 18))
+        precondition(t.cursor == boundary)
+        t.hear(timed("ادريك ما ليله القدر", at: 18.26))
+        t.hear(timed("ليله القدر", at: 18.74))
+        t.hear(RecitationResult("ليله القدر", timestamps: [0.1]))
+        precondition(t.cursor == boundary && t.checks.isEmpty)
+        t.hear(timed("ليله القدر", at: 20))
+        precondition(t.cursor == boundary + 2)
+        t.resetAudio()
+        t.hear(timed("خير", at: 0))
+        precondition(t.cursor == boundary + 3)
+
+        var restart = RecitationTracker(corpus: corpus, passage: Passage(id: 1), start: 3)
+        let start = restart.cursor
+        restart.hear(timed("يوم الدين", at: 20))
+        restart.resetAudio()
+        restart.hear(timed("يوم الدين", at: 0))
+        precondition(restart.cursor == start && restart.checks.isEmpty)
+        restart.hear(timed("ملك يوم الدين", at: 1))
+        precondition(restart.cursor == start + 3 && restart.checks.isEmpty)
+
+        var context = RecitationWindow()
+        for _ in 0..<5 {
+            precondition(context.frames(rate: 48000) == 172800)
+            context.observe(advanced: false)
+        }
+        precondition(context.frames(rate: 48000) == 288000)
+        context.observe(advanced: false)
+        precondition(context.frames(rate: 16000) == 96000)
+        context.observe(advanced: false)
+        precondition(context.frames(rate: 48000) == 172800)
+        context.observe(advanced: false)
+        context.observe(advanced: false)
+        precondition(context.frames(rate: 48000) == 288000)
+        context.observe(advanced: true)
+        precondition(context.frames(rate: 16000) == 57600)
+
+        var fatiha = RecitationTracker(corpus: corpus, passage: Passage(id: 1), start: 7)
+        fatiha.hear("غير المغضوب عليهم ولا")
+        let finalWord = fatiha.cursor
+        fatiha.hear("الضاالين")
+        precondition(fatiha.cursor == finalWord)
+        fatiha.hear("الضضالين")
+        precondition(fatiha.cursor == fatiha.ranges[7]!.upperBound && fatiha.checks.isEmpty)
+    }
+
     static func main() throws {
         let corpus = WarshText(source: try String(contentsOfFile: "Resources/Warsh.txt"))!
+        checkOverlappingAudio(corpus)
         let p = Passage(id: 1)
         var t = RecitationTracker(corpus: corpus, passage: p, start: 1)
         t.hear("")
@@ -72,7 +130,7 @@ enum LiveChecks {
         precondition(plan.liveChecks?[p.id] == nil && plan.heard.isEmpty)
 
         for passage in Passage.all {
-            let track = RecitationTracker(corpus: corpus, passage: passage, start: passage.first)
+            var track = RecitationTracker(corpus: corpus, passage: passage, start: passage.first)
             for id in passage.first...passage.last {
                 let tokens = track.words[track.ranges[id]!]
                 precondition(!tokens.isEmpty && tokens.allSatisfy { !$0.key.isEmpty && $0.verse == id })
@@ -80,8 +138,22 @@ enum LiveChecks {
                 let visible = tokens.map(\.text).joined(separator: " ")
                 precondition(visible.filter { !$0.isWhitespace }.utf8.elementsEqual(
                     original.filter { !$0.isWhitespace }.utf8))
+                // Even when the same word is spoken twice, each new sound
+                // counts exactly once. Replaying a trailing slice must not
+                // expose the next ayah when timestamps are unavailable.
+                for index in track.ranges[id]! {
+                    let result = timed(track.words[index].key, at: Double(index))
+                    track.hear(result)
+                    track.hear(result)
+                    precondition(track.cursor == index + 1 && track.checks.isEmpty)
+                }
+                let tail = tokens.suffix(6).map(\.key)
+                for index in tail.indices {
+                    track.hear(tail[index...].joined(separator: " "))
+                    precondition(track.cursor == track.ranges[id]!.upperBound)
+                }
             }
         }
-        print("Passed silence, partial results, repetitions, gap confirmation, hints, persistence and Warsh display fidelity.")
+        print("Passed timed and overlapping speech, retries, adaptive windows, gap confirmation, hints, persistence and Warsh display fidelity.")
     }
 }

@@ -6,7 +6,7 @@ import SherpaOnnx
 /// run on a separate queue. A slow decode can skip an update, never audio.
 final class LiveInput {
     enum Event {
-        case hypothesis(String)
+        case hypothesis(RecitationResult, generation: Int)
         case meter(TimeInterval, Float)
         case failed
     }
@@ -37,6 +37,7 @@ final class LiveInput {
     private var file: AVAudioFile?
     private var scratch: AVAudioPCMBuffer?
     private var samples = [Float]()
+    private var context = RecitationWindow()
     private var frames = 0
     private var lastDecode = 0
     private var lastMeter = 0
@@ -101,32 +102,43 @@ final class LiveInput {
         samples.append(contentsOf: chunk)
         // Bound context and skip stale inference during silence. Leave a
         // short tail so the last word still gets a second observation.
-        let context = rate * 36 / 10
-        if samples.count > context + rate / 2 { samples.removeFirst(samples.count - context) }
+        let capacity = rate * RecitationWindow.maximumSeconds
+        if samples.count > capacity + rate / 2 { samples.removeFirst(samples.count - capacity) }
         guard samples.count >= rate * 4 / 10, frames - lastDecode >= rate * 24 / 100,
               lastSpeech > 0, frames - lastSpeech < rate * 65 / 100,
               available.wait(timeout: .now()) == .success else { return }
         lastDecode = frames
-        let window = Array(samples.suffix(context))
+        let window = Array(samples.suffix(context.frames(rate: rate)))
+        let windowStart = Double(frames - window.count) / Double(rate)
         let stamp = generation
         Self.decoder.async { [weak self] in
             guard let self else { return }
             defer { self.available.signal() }
-            let text = autoreleasepool {
-                Self.recognizer?.decode(samples: window, sampleRate: rate).text ?? ""
+            let result = autoreleasepool { () -> RecitationResult? in
+                guard let decoded = Self.recognizer?.decode(samples: window, sampleRate: rate) else { return nil }
+                return RecitationResult(decoded.text, timestamps: decoded.timestamps, windowStart: windowStart)
             }
             self.writer.async { [weak self] in
-                guard let self, self.accepting, self.generation == stamp else { return }
-                self.report(.hypothesis(text))
+                guard let self, self.accepting, self.generation == stamp, let result else { return }
+                self.report(.hypothesis(result, generation: stamp))
             }
         }
     }
 
-    func resetWindow() {
+    func observe(advanced: Bool, generation stamp: Int) {
+        writer.async { [weak self] in
+            guard let self, self.accepting, self.generation == stamp else { return }
+            self.context.observe(advanced: advanced)
+        }
+    }
+
+    func resetWindow() -> Int {
         writer.sync {
             generation += 1
+            context = RecitationWindow()
             samples.removeAll(keepingCapacity: true)
             lastSpeech = 0
+            return generation
         }
     }
 

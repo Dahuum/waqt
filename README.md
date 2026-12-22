@@ -70,9 +70,13 @@ navigate if the tracker loses its place. Reduce Motion removes the moving
 effects. The session never marks a passage Firm or certifies a listener.
 
 Recognition runs locally. The model loads on a background queue when the live
-screen opens. One AVAudioEngine tap feeds a 3.6-second sliding window and an
-optional AAC draft. During speech the decoder samples the latest window at
-most once per 240 ms. A separate meter keeps level updates out of text layout.
+screen opens. One AVAudioEngine tap feeds the recognizer and an optional AAC
+draft. During speech the decoder samples the latest 3.6 seconds at most once
+per 240 ms. After five results without progress, the decoder alternates pairs
+of six-second and short windows until a match is found. Token timestamps help keep
+overlapping audio from revealing a repeated phrase twice. Restarting the mic
+or retrying an ayah resets the timing and any unconfirmed gap.
+A separate meter keeps level updates out of text layout.
 Queued words use shorter animation delays, and a partial transcript cannot
 restart the hold between ayat. A busy decoder drops redundant windows
 without stopping recording. Existing drafts block another save until kept or
@@ -80,7 +84,8 @@ discarded. The mic stops on exit, interruption, loss of app activity or after
 ten minutes. No speech service, network, transcript log or cloud model is used.
 
 The tracker matches normalized letters against the expected words in the
-current thumn, but always renders the bundled Warsh text. It may respond in
+current thumn, but always renders the bundled Warsh text. It can match a
+doubled consonant in the expected word where the text has a shadda. It may respond in
 bursts, especially during elongated sounds. Gold marks indicate hints or
 possible gaps after repeated results. They can be false positives. The app
 stores ayah references for retry until the user grades the thumn Firm.
@@ -95,7 +100,9 @@ This is not a pronunciation, Tajweed or correctness assessment.
   ([Apache 2.0](Resources/Sherpa-LICENSE.txt)), with ONNX Runtime 1.28.2
   ([MIT](Resources/ONNXRuntime-LICENSE.txt)). Linked only in the main app.
 
-On device, try Al-Fatiha in airplane mode. Check silence, repetition, a skipped
+On device, try Al-Fatiha in airplane mode. Pause at the end of Al-Qadr 2 and
+check that the opening words of ayah 3 stay hidden until recited again. Try
+repeating an ayah while speaking, stopping and restarting the mic, a skipped
 word, resuming mid-thumn, scrolling on long ayat, recording playback, and a
 second attempt while a draft exists. Compare against your own mushaf.
 

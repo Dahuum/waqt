@@ -192,8 +192,11 @@ struct LiveRecitation: View {
                 Button {
                     if audio.recording { audio.stop() }
                     else {
-                        audio.requestRecording(in: passage, save: save) { text in
-                            tracker.hear(text)
+                        tracker.resetAudio()
+                        audio.requestRecording(in: passage, save: save) { result in
+                            let before = tracker.cursor
+                            tracker.hear(result)
+                            return tracker.cursor > before
                         }
                     }
                 } label: {

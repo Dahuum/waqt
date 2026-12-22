@@ -1,5 +1,52 @@
 import Foundation
 
+/// Keep the short, responsive window while words are arriving. If the
+/// tracker stalls, try longer windows in pairs so the second result can
+/// corroborate a gap in the first without switching context in between.
+struct RecitationWindow {
+    static let maximumSeconds = 6
+    private static let retryAfter = 5
+    private var misses = 0
+
+    func frames(rate: Int) -> Int {
+        let retry = misses - Self.retryAfter
+        if retry >= 0 && retry % 4 < 2 { return rate * Self.maximumSeconds }
+        return rate * 36 / 10
+    }
+
+    mutating func observe(advanced: Bool) {
+        misses = advanced ? 0 : misses + 1
+    }
+}
+
+/// Quran ASR Tiny emits one token per Arabic letter or space. Keep the time
+/// of each word's last token on the microphone clock, across overlapping windows.
+struct RecitationResult {
+    let keys: [String]
+    let ends: [TimeInterval]
+
+    init(_ text: String, timestamps: [Float] = [], windowStart: TimeInterval = 0) {
+        let timed = timestamps.count == text.count
+        var keys = [String]()
+        var ends = [TimeInterval]()
+        var word = ""
+        for (index, character) in (text + " ").enumerated() {
+            guard character.isWhitespace else {
+                word.append(character)
+                continue
+            }
+            guard !word.isEmpty else { continue }
+            let key = RecitationTracker.normalize(word)
+            word = ""
+            guard !key.isEmpty else { continue }
+            keys.append(key)
+            if timed { ends.append(windowStart + Double(timestamps[index - 1])) }
+        }
+        self.keys = keys
+        self.ends = ends
+    }
+}
+
 /// Match a short rolling transcript against a fixed passage. The recognizer
 /// never supplies display text. Every visible word comes from the Warsh index.
 struct RecitationTracker {
@@ -7,6 +54,19 @@ struct RecitationTracker {
         let verse: Int
         let text: String
         let key: String
+
+        // A prolonged consonant can produce two letter tokens. Only accept
+        // that extra letter where the source itself carries a shadda.
+        func matchesDoubledLetter(_ token: String) -> Bool {
+            guard token.utf8.count == key.utf8.count + 2, key.count >= 4 else { return false }
+            let scalars = text.unicodeScalars
+            for i in scalars.indices where scalars[i].value == 0x651 {
+                let prefix = RecitationTracker.normalize(String(scalars[..<i]))
+                guard let letter = prefix.last else { continue }
+                if prefix + String(letter) + key.dropFirst(prefix.count) == token { return true }
+            }
+            return false
+        }
     }
 
     let words: [Word]
@@ -15,6 +75,7 @@ struct RecitationTracker {
     private(set) var checks = Set<Int>()
     private var pendingGap = 0
     private var previous: [String] = []
+    private var lastEnd: TimeInterval?
 
     init(corpus: WarshText, passage: Passage, start: Int) {
         var words = [Word]()
@@ -60,8 +121,14 @@ struct RecitationTracker {
     mutating func jump(to verse: Int) {
         guard let range = ranges[verse] else { return }
         cursor = range.lowerBound
+        resetAudio()
+    }
+
+    // Capture time restarts at zero each time the microphone is opened.
+    mutating func resetAudio() {
         previous = []
         pendingGap = 0
+        lastEnd = nil
     }
 
     mutating func hint() {
@@ -74,23 +141,44 @@ struct RecitationTracker {
     // Keep the longest local chain of matches, allowing an extra spoken word
     // (e.g. a restart). Never infer progress from elapsed time or loudness.
     mutating func hear(_ transcript: String) {
-        let heard = transcript.split(whereSeparator: \.isWhitespace)
-            .map { Self.normalize(String($0)) }.filter { !$0.isEmpty }
-        guard cursor < words.count, !heard.isEmpty, heard != previous || pendingGap > 0 else { return }
+        hear(RecitationResult(transcript))
+    }
+
+    mutating func hear(_ result: RecitationResult) {
+        guard cursor < words.count, !result.keys.isEmpty else { return }
+        let heard = result.keys
+        if result.ends.isEmpty && pendingGap == 0 && !previous.isEmpty {
+            // Fall back conservatively when token counts don't line up.
+            let tail = words[..<cursor].suffix(heard.count)
+            if previous.suffix(heard.count).elementsEqual(heard) ||
+                tail.elementsEqual(heard, by: { $0.key == $1 }) { return }
+        }
         previous = heard
         let left = max(0, cursor - 16)
         let right = min(words.count, cursor + 12)
         var best = 0
         var end = cursor
         var gap = 0
+        var matchedEnd: TimeInterval?
+        // A doubled consonant can only help with the expected word.
+        // Require exact matches when looking for an anchor after a gap.
+        func matches(_ position: Int, _ token: String) -> Bool {
+            words[position].key == token ||
+                (position == cursor && words[position].matchesDoubledLetter(token))
+        }
         for start in left..<min(cursor + 6, right) {
             let skipped = max(0, start - cursor)
-            for i in heard.indices where heard[i] == words[start].key {
+            for i in heard.indices where matches(start, heard[i]) {
                 var j = i
                 var k = start
                 var score = 0
                 while k < right && j < heard.count {
-                    if heard[j] == words[k].key {
+                    if matches(k, heard[j]) {
+                        // Never reuse the end of the previous ayah as the
+                        // beginning of the next. Token times can shift a few
+                        // frames when a window slides over the same sound.
+                        if k >= cursor, let lastEnd, !result.ends.isEmpty,
+                           result.ends[j] <= lastEnd + 0.14 { break }
                         score += 4
                         k += 1
                         j += 1
@@ -128,6 +216,7 @@ struct RecitationTracker {
                     best = score
                     end = k
                     gap = skipped
+                    matchedEnd = result.ends.isEmpty ? nil : result.ends[j - 1]
                 }
             }
         }
@@ -138,6 +227,7 @@ struct RecitationTracker {
             return
         }
         pendingGap = 0
+        if let matchedEnd { lastEnd = matchedEnd }
         checks.formUnion(cursor..<(cursor + gap))
         cursor = end
     }
