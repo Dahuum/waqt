@@ -69,8 +69,12 @@ reveals one word. The repeat arrow resets the current ayah. Use the menu to
 navigate if the tracker loses its place. Reduce Motion removes the moving
 effects. The session never marks a passage Firm or certifies a listener.
 
-Recognition runs locally. One AVAudioEngine tap feeds a six-second sliding
-window and an optional AAC draft. A busy decoder drops redundant windows
+Recognition runs locally. The model loads on a background queue when the live
+screen opens. One AVAudioEngine tap feeds a 3.6-second sliding window and an
+optional AAC draft. During speech the decoder samples the latest window at
+most once per 240 ms. A separate meter keeps level updates out of text layout.
+Queued words use shorter animation delays, and a partial transcript cannot
+restart the hold between ayat. A busy decoder drops redundant windows
 without stopping recording. Existing drafts block another save until kept or
 discarded. The mic stops on exit, interruption, loss of app activity or after
 ten minutes. No speech service, network, transcript log or cloud model is used.

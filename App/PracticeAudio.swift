@@ -2,11 +2,18 @@ import AVFoundation
 import SwiftUI
 import UIKit
 
+// Only the live waveform subscribes to these high-frequency changes.
+@MainActor
+final class LiveMeter: ObservableObject {
+    @Published var sample: (seconds: TimeInterval, level: Float) = (0, 0)
+}
+
 @MainActor
 final class PracticeAudio: ObservableObject {
     static let limit: TimeInterval = 600
     private let session = AVAudioSession.sharedInstance()
     private let files = VoiceFiles.local
+    let liveMeter = LiveMeter()
     private var live: LiveInput?
     private var sessionID = UUID()
     private var recorder: AVAudioRecorder?
@@ -80,8 +87,7 @@ final class PracticeAudio: ObservableObject {
                     case .hypothesis(let text):
                         follow(text)
                     case .meter(let elapsed, let power):
-                        self.seconds = elapsed
-                        self.level = power
+                        self.liveMeter.sample = (elapsed, power)
                         if elapsed >= Self.limit { self.stop() }
                     case .failed:
                         self.stop()
@@ -193,6 +199,7 @@ final class PracticeAudio: ObservableObject {
         sessionID = UUID()
         live?.stop()
         live = nil
+        liveMeter.sample = (0, 0)
         recorder?.stop()
         recorder = nil
         player?.stop()

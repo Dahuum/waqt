@@ -6,6 +6,7 @@ struct LiveRecitation: View {
     @Environment(\.accessibilityReduceMotion) private var reduce
     @EnvironmentObject private var store: ReviewStore
     @StateObject private var audio = PracticeAudio()
+    @AppStorage("reader.fontSize") private var fontSize = 32
     @State private var tracker: RecitationTracker
     @State private var verse: Int
     @State private var shown: Int
@@ -34,7 +35,7 @@ struct LiveRecitation: View {
     }
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: 12) {
             header
             if finished {
                 summary
@@ -42,19 +43,19 @@ struct LiveRecitation: View {
                 stage
                     .id(verse)
                     .transition(reduce ? .identity : .asymmetric(
-                        insertion: .opacity.combined(with: .offset(y: 20)),
-                        removal: .opacity.combined(with: .offset(y: -24))))
+                        insertion: .opacity.combined(with: .offset(y: 7)),
+                        removal: .opacity.combined(with: .offset(y: -7))))
                 controls
             }
         }
         .padding(.horizontal, 20).padding(.vertical, 12)
         .foregroundStyle(NightPalette.pearl)
-        .background { RecitationSky(level: audio.level) }
+        .background { RecitationSky() }
         .preferredColorScheme(.dark)
-        .statusBarHidden(audio.recording)
         .tint(NightPalette.mint)
         .audioLifecycle(audio)
         .onAppear {
+            LiveInput.prepareModel()
             oldIdleSetting = UIApplication.shared.isIdleTimerDisabled
             refresh()
         }
@@ -73,14 +74,16 @@ struct LiveRecitation: View {
                     .toolbar { Button("Done") { attempts = false } }
             }
         }
-        .task(id: RevealTarget(cursor: tracker.cursor, navigation: navigationID)) {
-            await revealMatches()
+        // A single reveal loop consumes newer results while it runs. Keying
+        // this to every partial transcript used to restart the ayah hold.
+        .task(id: revealID) {
+            if revealID != nil { await revealMatches() }
         }
     }
 
-    private struct RevealTarget: Equatable {
-        let cursor: Int
-        let navigation: UUID
+    private var revealID: UUID? {
+        guard !finished, shown < tracker.cursor || shown == range.upperBound else { return nil }
+        return navigationID
     }
 
     private var header: some View {
@@ -136,7 +139,9 @@ struct LiveRecitation: View {
                                 RevealingWord(text: tracker.words[index].text,
                                               visible: index < shown,
                                               uncertain: tracker.checks.contains(index),
-                                              upcoming: index == shown && shown > range.lowerBound)
+                                              leadingWord: index == shown - 1 && shown < range.upperBound,
+                                              fontSize: CGFloat(fontSize) + 5, reduce: reduce)
+                                    .equatable()
                                     .id(index)
                             }
                         }
@@ -145,13 +150,14 @@ struct LiveRecitation: View {
                         .frame(maxWidth: .infinity)
                     }
                     .onChange(of: shown) { newCount in
-                        guard range.contains(newCount - 1) else { return }
-                        withAnimation(reduce ? nil : .easeOut(duration: 0.22)) {
+                        guard range.contains(newCount - 1),
+                              newCount == tracker.cursor || newCount == range.upperBound else { return }
+                        withAnimation(reduce ? nil : .easeOut(duration: 0.16)) {
                             proxy.scrollTo(newCount - 1)
                         }
                     }
                 }
-                if shown == range.lowerBound {
+                if shown == range.lowerBound && tracker.cursor == shown {
                     VStack(spacing: 12) {
                         Text(Passage.reference(verse)).font(.title2.weight(.medium))
                         Text(audio.recording ? "Listening for the first word…" : "Recite from memory")
@@ -166,25 +172,17 @@ struct LiveRecitation: View {
 
     private var controls: some View {
         VStack(spacing: 13) {
-            if audio.recording {
-                HStack(spacing: 4) {
-                    ForEach(0..<19, id: \.self) { i in
-                        Capsule().fill(NightPalette.mint)
-                            .frame(width: 3, height: barHeight(i))
-                    }
+            Group {
+                if audio.recording {
+                    ListeningMeter(meter: audio.liveMeter, saving: save)
+                } else if hasDraft {
+                    Button("Review saved draft") { attempts = true }
+                } else {
+                    Toggle("Save a private recording", isOn: $save)
+                        .font(.subheadline).frame(maxWidth: 350).disabled(audio.requesting)
                 }
-                .frame(height: 42).accessibilityHidden(true)
-                .animation(reduce ? nil : .easeOut(duration: 0.14), value: audio.level)
-                Text((save ? "Recording  ·  " : "Listening  ·  ") +
-                     String(format: "%d:%02d", Int(audio.seconds) / 60, Int(audio.seconds) % 60))
-                    .font(.subheadline.monospacedDigit())
-            } else if hasDraft {
-                Button("Listen to or keep draft") { attempts = true }
-                Text("Continue without saving, or clear the draft first.").font(.caption)
-            } else {
-                Toggle("Save a private recording", isOn: $save)
-                    .font(.subheadline).frame(maxWidth: 350).disabled(audio.requesting)
             }
+            .frame(minHeight: 44)
             HStack {
                 Button { move(to: verse) } label: {
                     Image(systemName: "arrow.counterclockwise").frame(width: 48, height: 48)
@@ -199,14 +197,17 @@ struct LiveRecitation: View {
                         }
                     }
                 } label: {
-                    Image(systemName: audio.recording ? "stop.fill" : "mic.fill")
+                    Group {
+                        if audio.requesting { ProgressView().tint(NightPalette.ink) }
+                        else { Image(systemName: audio.recording ? "stop.fill" : "mic.fill") }
+                    }
                         .font(.title).frame(width: 72, height: 72)
                         .foregroundStyle(NightPalette.ink)
                         .background(NightPalette.mint, in: Circle())
                         .overlay(Circle().stroke(NightPalette.mint.opacity(0.38), lineWidth: 1)
-                            .scaleEffect(reduce ? 1.1 : 1.1 + CGFloat(audio.level) * 0.24))
+                            .scaleEffect(reduce ? 1.1 : (audio.recording ? 1.16 : 1.08)))
                         .shadow(color: NightPalette.mint.opacity(0.25), radius: 18)
-                        .animation(reduce ? nil : .easeOut(duration: 0.18), value: audio.level)
+                        .animation(reduce ? nil : .easeOut(duration: 0.18), value: audio.recording)
                 }
                 .disabled(audio.requesting)
                 .accessibilityLabel(audio.recording ? "Stop listening" : "Start listening")
@@ -221,20 +222,16 @@ struct LiveRecitation: View {
             .frame(maxWidth: 350)
             Text(footer)
                 .font(.footnote).multilineTextAlignment(.center).foregroundStyle(.secondary)
+                .lineLimit(2, reservesSpace: true)
         }
     }
 
     private var footer: String {
         if audio.requesting { return "Waiting for microphone access…" }
+        if !audio.recording && hasDraft { return "Your draft is safe. Tap the mic to practice without saving." }
         if !audio.recording { return "Tap the mic to begin · On device · 10 min limit" }
         if !tracker.checks.isEmpty { return "Gold words are hints or possible gaps. Check them yourself." }
         return "Tap the bulb for a word · Tracking is experimental"
-    }
-
-    private func barHeight(_ i: Int) -> CGFloat {
-        if reduce { return 4 }
-        let wave = abs(sin(Double(i) * 1.4 + audio.seconds * 7))
-        return CGFloat(4 + 38 * Double(audio.level) * wave * (1 - abs(Double(i) - 9) / 12))
     }
 
     private var summary: some View {
@@ -261,21 +258,26 @@ struct LiveRecitation: View {
     @MainActor private func revealMatches() async {
         while !Task.isCancelled && !finished {
             if shown < tracker.cursor && shown < range.upperBound {
+                let backlog = tracker.cursor - shown
+                let delay = RevealTiming.wordDelay(backlog: backlog, reduceMotion: reduce)
                 shown += 1
-                if !reduce {
-                    do { try await Task.sleep(nanoseconds: 110_000_000) } catch { return }
+                if delay > 0 && shown < range.upperBound {
+                    do { try await Task.sleep(nanoseconds: delay) } catch { return }
                 }
             } else if shown == range.upperBound {
-                do { try await Task.sleep(nanoseconds: 640_000_000) } catch { return }
+                // Wait briefly for the last word to settle. When the reciter
+                // is already in the next ayah, use a shorter crossfade.
+                let delay = RevealTiming.boundaryDelay(ahead: tracker.cursor > shown, reduceMotion: reduce)
+                do { try await Task.sleep(nanoseconds: delay) } catch { return }
                 guard !Task.isCancelled else { return }
                 if verse == passage.last {
                     audio.stop()
                     finished = true
                     remember()
                 } else {
-                    withAnimation(reduce ? nil : .easeInOut(duration: 0.44)) { verse += 1 }
-                    if !reduce {
-                        do { try await Task.sleep(nanoseconds: 180_000_000) } catch { return }
+                    withAnimation(reduce ? nil : .easeInOut(duration: 0.2)) { verse += 1 }
+                    if !reduce && tracker.cursor > shown {
+                        do { try await Task.sleep(nanoseconds: 50_000_000) } catch { return }
                     }
                 }
             } else { return }

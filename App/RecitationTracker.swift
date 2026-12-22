@@ -83,7 +83,7 @@ struct RecitationTracker {
         var best = 0
         var end = cursor
         var gap = 0
-        for start in left..<min(cursor + 3, right) {
+        for start in left..<min(cursor + 6, right) {
             let skipped = max(0, start - cursor)
             for i in heard.indices where heard[i] == words[start].key {
                 var j = i
@@ -101,11 +101,25 @@ struct RecitationTracker {
                 }
                 // A pair of consecutive matches can re-anchor after an
                 // uncertain word. Save the gap for review, never auto-grade.
-                if skipped > 0 && (k - start < 2 || score < 8) { continue }
+                if skipped > 0 {
+                    // A repeated word can still be audio from BEFORE the gap.
+                    // Require a stronger anchor there and after a longer loss.
+                    let repeatsLast = cursor > 0 && words[start].key == words[cursor - 1].key
+                    let needed = (skipped > 2 || repeatsLast) ? 3 : 2
+                    guard k - start >= needed, score >= needed * 4 else { continue }
+                    // Don't jump when the exact anchor was just recited.
+                    if cursor - left >= needed {
+                        let duplicate = (left...(cursor - needed)).contains { past in
+                            (0..<needed).allSatisfy { words[past + $0].key == words[start + $0].key }
+                        }
+                        if duplicate { continue }
+                    }
+                }
                 guard k > cursor, j >= heard.count - 2 else { continue }
                 if k - start == 1 && start == cursor {
                     // Stale words on the left of a sliding window are not new speech.
                     if j < heard.count - 1 { continue }
+                    if cursor > 0 && j < heard.count && heard[j] == words[cursor - 1].key { continue }
                     if i > 0 && cursor > 0 && heard[i - 1] != words[cursor - 1].key
                         && words[left..<cursor].contains(where: { $0.key == heard[i] }) { continue }
                 }
@@ -126,5 +140,18 @@ struct RecitationTracker {
         pendingGap = 0
         checks.formUnion(cursor..<(cursor + gap))
         cursor = end
+    }
+}
+
+/// Nanosecond delays apply only to matches already received.
+enum RevealTiming {
+    static func wordDelay(backlog: Int, reduceMotion: Bool) -> UInt64 {
+        guard !reduceMotion, backlog > 1 else { return 0 }
+        return UInt64(min(62, 180 / backlog)) * 1_000_000
+    }
+
+    static func boundaryDelay(ahead: Bool, reduceMotion: Bool) -> UInt64 {
+        if reduceMotion { return 120_000_000 }
+        return ahead ? 180_000_000 : 360_000_000
     }
 }

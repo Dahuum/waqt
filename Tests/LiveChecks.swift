@@ -30,6 +30,39 @@ enum LiveChecks {
         precondition(t.checks == [t.ranges[3]!.lowerBound])
         t.hint()
         precondition(t.checks.count == 2)
+        // A partial recognition may reuse the previous Allah in Al-Ikhlas.
+        // It must not skip Ahad, even if that partial is repeated.
+        let ikhlas = MushafIndex.surahs[111]
+        let end = Passage(id: 480)
+        var repeated = RecitationTracker(corpus: corpus, passage: end, start: ikhlas)
+        let start = repeated.cursor
+        repeated.hear("قل هو الله")
+        repeated.hear("قل هو الله الصمد")
+        repeated.hear("قل هو الله الصمد")
+        precondition(repeated.cursor == start + 3 && repeated.checks.isEmpty)
+        repeated.hear("قل هو الله احد الله الصمد")
+        precondition(repeated.cursor == start + 6)
+        // A truncated window from the previous ayah is not a new word.
+        var stale = RecitationTracker(corpus: corpus, passage: p, start: 5)
+        stale.hear("اهدنا الصرط المستقيم")
+        stale.hear("صرط المستقيم")
+        precondition(stale.cursor == stale.ranges[6]!.lowerBound)
+        stale.hear("صرط الذين")
+        precondition(stale.cursor == stale.ranges[6]!.lowerBound + 2)
+
+        // Re-anchor on three corroborated words after a longer loss.
+        var recovery = RecitationTracker(corpus: corpus, passage: p, start: 1)
+        recovery.hear("الرحيم الحمد لله")
+        precondition(recovery.cursor == 0)
+        recovery.hear("الرحيم الحمد لله")
+        precondition(recovery.cursor == 6 && recovery.checks == [0, 1, 2])
+        precondition(RevealTiming.wordDelay(backlog: 1, reduceMotion: false) == 0)
+        precondition(RevealTiming.wordDelay(backlog: 8, reduceMotion: false) <
+                     RevealTiming.wordDelay(backlog: 2, reduceMotion: false))
+        precondition(RevealTiming.wordDelay(backlog: 4, reduceMotion: true) == 0)
+        precondition(RevealTiming.boundaryDelay(ahead: true, reduceMotion: false) <
+                     RevealTiming.boundaryDelay(ahead: false, reduceMotion: false))
+
         var plan = MurajaaPlan()
         plan.noteChecks([3, 3, 4, 9000], for: p)
         let saved = try JSONEncoder().encode(plan)

@@ -1,3 +1,4 @@
+import Accelerate
 import AVFoundation
 import SherpaOnnx
 
@@ -12,15 +13,29 @@ final class LiveInput {
 
     private let engine = AVAudioEngine()
     private let writer = DispatchQueue(label: "Awdah.live.capture", qos: .userInitiated)
-    private let decoder = DispatchQueue(label: "Awdah.live.decode", qos: .userInitiated)
+    private static let decoder = DispatchQueue(label: "Awdah.live.decode", qos: .userInitiated)
     private let available = DispatchSemaphore(value: 1)
     private let report: (Event) -> Void
-    private let model: String
-    private let vocabulary: String
-    // Only decoder touches this instance.
-    private var recognizer: SherpaOnnxOfflineRecognizer?
+    // The model is immutable after loading and used only on the serial
+    // decoder queue. Sessions never share samples or recognizer streams.
+    private static let model = Bundle.main.path(forResource: "QuranASR", ofType: "onnx")
+    private static let vocabulary = Bundle.main.path(forResource: "QuranTokens", ofType: "txt")
+    private static let recognizer: SherpaOnnxOfflineRecognizer? = {
+        guard let model, let vocabulary else { return nil }
+        let ctc = sherpaOnnxOfflineZipformerCtcModelConfig(model: model)
+        let settings = sherpaOnnxOfflineModelConfig(tokens: vocabulary, numThreads: 2, zipformerCtc: ctc)
+        var config = sherpaOnnxOfflineRecognizerConfig(
+            featConfig: sherpaOnnxFeatureConfig(), modelConfig: settings)
+        return SherpaOnnxOfflineRecognizer(config: &config)
+    }()
+
+    static func prepareModel() {
+        decoder.async { _ = Self.recognizer }
+    }
+
     // Only writer mutates the following after start.
     private var file: AVAudioFile?
+    private var scratch: AVAudioPCMBuffer?
     private var samples = [Float]()
     private var frames = 0
     private var lastDecode = 0
@@ -30,11 +45,7 @@ final class LiveInput {
     private var accepting = true
 
     init(report: @escaping (Event) -> Void) throws {
-        guard let model = Bundle.main.path(forResource: "QuranASR", ofType: "onnx"),
-              let vocabulary = Bundle.main.path(forResource: "QuranTokens", ofType: "txt")
-        else { throw CocoaError(.fileReadNoSuchFile) }
-        self.model = model
-        self.vocabulary = vocabulary
+        guard Self.model != nil, Self.vocabulary != nil else { throw CocoaError(.fileReadNoSuchFile) }
         self.report = report
     }
 
@@ -69,47 +80,46 @@ final class LiveInput {
     private func append(_ chunk: [Float], mono: AVAudioFormat, rate: Int) {
         guard accepting else { return }
         if let file {
-            guard let buffer = AVAudioPCMBuffer(pcmFormat: mono, frameCapacity: AVAudioFrameCount(chunk.count)),
+            let count = AVAudioFrameCount(chunk.count)
+            if (scratch?.frameCapacity ?? 0) < count {
+                scratch = AVAudioPCMBuffer(pcmFormat: mono, frameCapacity: count)
+            }
+            guard let buffer = scratch,
                   let output = buffer.floatChannelData?[0] else { fail(); return }
-            buffer.frameLength = buffer.frameCapacity
+            buffer.frameLength = count
             chunk.withUnsafeBufferPointer { output.update(from: $0.baseAddress!, count: chunk.count) }
             do { try file.write(from: buffer) } catch { fail(); return }
         }
         frames += chunk.count
-        let rms = sqrt(chunk.reduce(Float(0)) { $0 + $1 * $1 } / Float(chunk.count))
+        var rms: Float = 0
+        vDSP_rmsqv(chunk, 1, &rms, vDSP_Length(chunk.count))
         if rms > 0.002 { lastSpeech = frames }
         if frames - lastMeter >= rate / 12 {
             lastMeter = frames
             report(.meter(Double(frames) / Double(rate), min(1, sqrt(rms) * 3)))
         }
         samples.append(contentsOf: chunk)
-        if samples.count > rate * 6 + rate / 2 { samples.removeFirst(samples.count - rate * 6) }
-        guard samples.count >= rate / 2, frames - lastDecode >= rate * 32 / 100,
-              lastSpeech > 0, frames - lastSpeech < rate,
+        // Bound context and skip stale inference during silence. Leave a
+        // short tail so the last word still gets a second observation.
+        let context = rate * 36 / 10
+        if samples.count > context + rate / 2 { samples.removeFirst(samples.count - context) }
+        guard samples.count >= rate * 4 / 10, frames - lastDecode >= rate * 24 / 100,
+              lastSpeech > 0, frames - lastSpeech < rate * 65 / 100,
               available.wait(timeout: .now()) == .success else { return }
         lastDecode = frames
-        let window = Array(samples.suffix(rate * 6))
+        let window = Array(samples.suffix(context))
         let stamp = generation
-        decoder.async { [weak self] in
+        Self.decoder.async { [weak self] in
             guard let self else { return }
             defer { self.available.signal() }
-            let text = autoreleasepool { self.transcribe(window, rate: rate) }
+            let text = autoreleasepool {
+                Self.recognizer?.decode(samples: window, sampleRate: rate).text ?? ""
+            }
             self.writer.async { [weak self] in
                 guard let self, self.accepting, self.generation == stamp else { return }
                 self.report(.hypothesis(text))
             }
         }
-    }
-
-    private func transcribe(_ window: [Float], rate: Int) -> String {
-        if recognizer == nil {
-            let ctc = sherpaOnnxOfflineZipformerCtcModelConfig(model: model)
-            let settings = sherpaOnnxOfflineModelConfig(tokens: vocabulary, numThreads: 2, zipformerCtc: ctc)
-            var config = sherpaOnnxOfflineRecognizerConfig(
-                featConfig: sherpaOnnxFeatureConfig(), modelConfig: settings)
-            recognizer = SherpaOnnxOfflineRecognizer(config: &config)
-        }
-        return recognizer?.decode(samples: window, sampleRate: rate).text ?? ""
     }
 
     func resetWindow() {

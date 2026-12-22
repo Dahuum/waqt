@@ -224,7 +224,11 @@ private struct Recitation: View {
     var prayerMode = false
     @State private var prayer = "Sunnah"
     @State private var selectedVerse: Int?
-    @State private var live = false
+    private struct LiveStart: Identifiable {
+        let id: Int  // Freeze the selected ayah for the lifetime of this cover.
+        let corpus: WarshText
+    }
+    @State private var live: LiveStart?
 
     var body: some View {
         let previous = store.plan.reviews[passage.id]
@@ -243,18 +247,34 @@ private struct Recitation: View {
                     if let trouble = previous?.difficulty {
                         Text("Last difficult ayah · \(Passage.reference(trouble))")
                     }
-                    if WarshText.bundled != nil {
-                        Button { live = true } label: {
-                            Label("Live recitation", systemImage: "waveform")
-                                .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
+                }
+            }
+            if !prayerMode {
+                if let corpus = WarshText.bundled {
+                    Section {
+                        Button { live = LiveStart(id: verse, corpus: corpus) } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: "waveform")
+                                Text("Live recitation")
+                            }
+                            .font(.headline)
+                            .frame(maxWidth: .infinity, minHeight: 56)
+                            .contentShape(Rectangle())
                         }
-                        .primaryRecitationStyle().buttonBorderShape(.capsule)
+                        .buttonStyle(LiveStartStyle())
+                        .accessibilityHint("Opens full-screen practice at \(Passage.reference(verse))")
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
                     }
+                }
+                Section {
                     NavigationLink {
                         QuranReader(passage: passage, start: verse, voicePractice: true)
                     } label: {
                         Label("Practice with hidden ayat", systemImage: "eye.slash")
                     }
+                } footer: {
                     Text("Try from memory, then tap to check. Mark Firm once you can recite the whole thumn cleanly.")
                 }
             }
@@ -262,8 +282,7 @@ private struct Recitation: View {
                 Section {
                     ForEach(checks, id: \.self) { id in
                         Button(Passage.reference(id)) {
-                            selectedVerse = id
-                            live = true
+                            if let corpus = WarshText.bundled { live = LiveStart(id: id, corpus: corpus) }
                         }
                     }
                 } header: { Text("Hints and possible gaps") }
@@ -293,10 +312,8 @@ private struct Recitation: View {
                 }
             } header: { Text(prayerMode ? "How did the full thumn go?" : "Rate this thumn") }
         }
-        .fullScreenCover(isPresented: $live) {
-            if let corpus = WarshText.bundled {
-                LiveRecitation(passage: passage, start: verse, corpus: corpus)
-            }
+        .fullScreenCover(item: $live) { session in
+            LiveRecitation(passage: passage, start: session.id, corpus: session.corpus)
         }
         .navigationTitle(prayerMode ? "After prayer" : "Recite")
         .navigationBarTitleDisplayMode(.inline)
