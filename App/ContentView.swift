@@ -8,6 +8,8 @@
 
 import SwiftUI
 import WidgetKit
+import CoreLocation
+import UserNotifications
 
 struct ContentView: View {
 
@@ -15,6 +17,7 @@ struct ContentView: View {
     @State private var settings = SharedStore.shared.settings
     @State private var today: DailyPrayerTimes?
     @State private var showingSettings = false
+    @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -25,7 +28,10 @@ struct ContentView: View {
                 } else if let today {
                     schedule(today)
                 } else {
-                    ProgressView("Calculating…")
+                    ContentUnavailableCompat(title: "Times unavailable", systemImage: "clock",
+                        message: "Check your calculation method and local prayer schedule.") {
+                        Button("Settings") { showingSettings = true }
+                    }
                 }
             }
             .navigationTitle("Salat")
@@ -43,8 +49,11 @@ struct ContentView: View {
             }
         }
         .onAppear {
-            location.requestPermission()
+            location.refresh()
             recompute()
+        }
+        .onChange(of: scenePhase) { phase in
+            if phase == .active { recompute() }
         }
         .onChange(of: location.coordinate?.latitude) { _ in recompute() }
         .onChange(of: location.coordinate?.longitude) { _ in recompute() }
@@ -55,6 +64,10 @@ struct ContentView: View {
         }
         .task(id: reminderInputs) {
             guard scenePhase == .active else { return }
+            guard settings.notificationsEnabled, location.coordinate != nil else {
+                UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+                return
+            }
             if settings.notificationsEnabled {
                 guard await NotificationManager.shared.requestAuthorization() else { return }
             }
@@ -81,14 +94,25 @@ struct ContentView: View {
 
     // MARK: Subviews
 
-    private var locationPrompt: some View {
-        ContentUnavailableCompat(
-            title: "Location needed",
-            systemImage: "location.slash",
-            message: "Allow location access to calculate your prayer times."
-        ) {
-            Button("Allow Location") { location.requestPermission() }
-                .buttonStyle(.borderedProminent)
+    @ViewBuilder private var locationPrompt: some View {
+        if location.locating {
+            ProgressView("Finding your location…")
+        } else if location.authorizationStatus == .denied || location.authorizationStatus == .restricted {
+            ContentUnavailableCompat(title: "Location is off", systemImage: "location.slash",
+                message: "Allow location while using Awdah for Salat and its widgets. Quran review works without it.") {
+                Button("Open Settings") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                }.buttonStyle(.borderedProminent)
+            }
+        } else {
+            ContentUnavailableCompat(
+                title: location.failed ? "Couldn’t find your location" : "Prayer times near you",
+                systemImage: "location",
+                message: "Awdah calculates times on this device, shares your location with its widgets and asks Apple for your city name."
+            ) {
+                Button(location.failed ? "Try again" : "Use My Location") { location.requestPermission() }
+                    .buttonStyle(.borderedProminent)
+            }
         }
     }
 

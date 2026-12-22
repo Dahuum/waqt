@@ -10,12 +10,15 @@
 import Foundation
 import CoreLocation
 import WidgetKit
+import UserNotifications
 
 @MainActor
 final class LocationManager: NSObject, ObservableObject {
 
     @Published var authorizationStatus: CLAuthorizationStatus = .notDetermined
     @Published var coordinate: CLLocationCoordinate2D?
+    @Published private(set) var locating = false
+    @Published private(set) var failed = false
     @Published var locationName: String = SharedStore.shared.locationName
 
     private let manager = CLLocationManager()
@@ -28,10 +31,25 @@ final class LocationManager: NSObject, ObservableObject {
         authorizationStatus = manager.authorizationStatus
 
         // Seed from cache so the UI has something before the first fix.
-        if let cached = SharedStore.shared.coordinates {
+        if allowed, let cached = SharedStore.shared.coordinates {
             coordinate = CLLocationCoordinate2D(latitude: cached.latitude,
                                                 longitude: cached.longitude)
         }
+    }
+
+    private var allowed: Bool {
+        manager.authorizationStatus == .authorizedWhenInUse || manager.authorizationStatus == .authorizedAlways
+    }
+
+    private func clearLocation() {
+        geocoder.cancelGeocode()
+        locating = false
+        failed = false
+        coordinate = nil
+        locationName = "Current Location"
+        SharedStore.shared.clearLocation()
+        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     /// Ask for permission (no-op if already decided) and request a fresh fix.
@@ -40,7 +58,7 @@ final class LocationManager: NSObject, ObservableObject {
         case .notDetermined:
             manager.requestWhenInUseAuthorization()
         case .authorizedWhenInUse, .authorizedAlways:
-            manager.requestLocation()
+            refresh()
         default:
             break
         }
@@ -48,10 +66,17 @@ final class LocationManager: NSObject, ObservableObject {
 
     /// Explicitly request a one-shot location update.
     func refresh() {
+        guard allowed, !locating else { return }
+        locating = true
+        failed = false
         manager.requestLocation()
     }
 
     private func cache(latitude: Double, longitude: Double) {
+        guard allowed else { return }
+        locating = false
+        failed = false
+        locationName = "Current Location"
         coordinate = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
         SharedStore.shared.setCoordinates(latitude: latitude, longitude: longitude, name: nil)
         // The widget can now recompute from the new cached coordinates.
@@ -59,10 +84,13 @@ final class LocationManager: NSObject, ObservableObject {
 
         // Best-effort reverse geocode for a nicer display name.
         let location = CLLocation(latitude: latitude, longitude: longitude)
+        geocoder.cancelGeocode()
         geocoder.reverseGeocodeLocation(location) { [weak self] placemarks, _ in
             guard let self, let place = placemarks?.first else { return }
             let name = place.locality ?? place.administrativeArea ?? place.country ?? "Current Location"
             Task { @MainActor in
+                guard self.allowed, self.coordinate?.latitude == latitude,
+                      self.coordinate?.longitude == longitude else { return }
                 self.locationName = name
                 SharedStore.shared.setCoordinates(latitude: latitude, longitude: longitude, name: name)
                 WidgetCenter.shared.reloadAllTimelines()
@@ -81,6 +109,8 @@ extension LocationManager: CLLocationManagerDelegate {
             self.authorizationStatus = status
             if status == .authorizedWhenInUse || status == .authorizedAlways {
                 self.refresh()
+            } else {
+                self.clearLocation()
             }
         }
     }
@@ -95,6 +125,9 @@ extension LocationManager: CLLocationManagerDelegate {
 
     nonisolated func locationManager(_ manager: CLLocationManager,
                                      didFailWithError error: Error) {
-        // Non-fatal: keep whatever we had cached. A retry happens on next launch.
+        Task { @MainActor in
+            self.locating = false
+            self.failed = self.allowed
+        }
     }
 }

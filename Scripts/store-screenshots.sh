@@ -1,0 +1,42 @@
+#!/bin/bash
+# Capture the real app in disposable simulators. Never reset a personal simulator.
+set -euo pipefail
+app=${1:?Provide the path to the iOS Simulator Release .app}
+output=${2:-build/store-screenshots}
+mkdir -p "$output"
+device=
+cleanup() {
+    if [[ -n "$device" ]]; then
+        xcrun simctl shutdown "$device" || true
+        xcrun simctl delete "$device" || true
+        device=
+    fi
+}
+trap cleanup EXIT
+runtime=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys
+available = [r for r in json.load(sys.stdin)["runtimes"] if r["isAvailable"] and ".iOS-" in r["identifier"]]
+print(max(available, key=lambda r:tuple(map(int,r["version"].split("."))))["identifier"])')
+for family in iPhone iPad; do
+    type=$(xcrun simctl list devicetypes -j | python3 -c 'import json,sys
+family=sys.argv[1]
+models=[d for d in json.load(sys.stdin)["devicetypes"] if d["name"].startswith(family)]
+wanted="Pro Max" if family=="iPhone" else "Pro 13-inch"
+print(next(d["identifier"] for d in reversed(models) if wanted in d["name"]))' "$family")
+    echo "Capturing $type on $runtime"
+    device=$(xcrun simctl create "Awdah-$family-$$" "$type" "$runtime")
+    xcrun simctl bootstatus "$device" -b
+    xcrun simctl status_bar "$device" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+    xcrun simctl install "$device" "$app"
+    xcrun simctl launch "$device" com.dahuum.salatwidget
+    sleep 6
+    for page in 01-Today 02-Library 03-Reader 04-Map; do
+        case $page in
+            02*) xcrun simctl openurl "$device" awdah://read ;;
+            03*) xcrun simctl openurl "$device" awdah://read/1 ;;
+            04*) xcrun simctl openurl "$device" awdah://map ;;
+        esac
+        sleep 3
+        xcrun simctl io "$device" screenshot "$output/$family-$page.png"
+    done
+    cleanup
+done

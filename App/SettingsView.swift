@@ -18,12 +18,13 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 calculationSection
-                if settings.method.usesCustomAngles || settings.method == .moroccoHabous {
+                if settings.method.usesCustomAngles {
                     anglesSection
                 }
                 offsetsSection
                 appearanceSection
                 notificationsSection
+                AwdahSupport()
             }
             .navigationTitle("Settings")
             .toolbar {
@@ -54,7 +55,7 @@ struct SettingsView: View {
         } header: {
             Text("Custom Angles")
         } footer: {
-            Text("Twilight angles in degrees below the horizon. Only used by the Custom method; the Habous preset seeds 19° / 17°.")
+            Text("Twilight angles in degrees below the horizon. Morocco (Habous) uses fixed angles of 19° and 17°.")
         }
     }
 
@@ -93,7 +94,7 @@ struct SettingsView: View {
     }
 
     private var notificationsSection: some View {
-        Section("Notifications") {
+        Section {
             Toggle("Enable notifications", isOn: $settings.notificationsEnabled)
             if settings.notificationsEnabled {
                 Toggle("Fajr", isOn: $settings.notifyFajr)
@@ -102,6 +103,10 @@ struct SettingsView: View {
                 Toggle("Maghrib", isOn: $settings.notifyMaghrib)
                 Toggle("Isha", isOn: $settings.notifyIsha)
             }
+        } header: {
+            Text("Notifications")
+        } footer: {
+            Text("With a location and notification access, Salat schedules alerts with the system sound for five days. Reopen Salat to refresh them.")
         }
     }
 

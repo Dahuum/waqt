@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" width="1024" height="1024">
+ <defs>
+  <radialGradient id="night" cx=".33" cy="0" r="1.12">
+   <stop stop-color="#11998f"/><stop offset=".46" stop-color="#066265"/><stop offset="1" stop-color="#03212f"/>
+  </radialGradient>
+  <linearGradient id="paper" x2=".1" y2="1">
+   <stop stop-color="#fffef2"/><stop offset=".56" stop-color="#fff8de"/><stop offset="1" stop-color="#f3ca87"/>
+  </linearGradient>
+  <linearGradient id="leaf" x2=".85" y2=".6">
+   <stop stop-color="#e5fff6"/><stop offset=".6" stop-color="#95f0d7"/><stop offset="1" stop-color="#3bb7ae"/>
+  </linearGradient>
+  <linearGradient id="edge" x2="0" y2="1">
+   <stop stop-color="#7de3cb"/><stop offset="1" stop-color="#238485"/>
+  </linearGradient>
+  <path id="page" d="M489 727C440 661 373 613 249 584Q231 580 231 562V321Q231 298 254 304C362 339 445 405 484 483Q489 493 489 506Z"/>
+  <path id="cover" d="M512 838C420 759 301 731 165 722Q146 721 146 701V467Q146 446 166 450L191 457V581Q191 611 224 618C359 649 452 716 512 803C572 716 665 649 800 618Q833 611 833 581V457L858 450Q878 446 878 467V701Q878 721 859 722C723 731 604 759 512 838Z"/>
+  <path id="star" d="M512 140C537 224 548 235 620 257C548 279 537 290 512 374C487 290 476 279 404 257C476 235 487 224 512 140Z"/>
+ </defs>
+ <rect width="1024" height="1024" fill="url(#night)"/>
+ <use xlink:href="#cover" y="15" fill="#021f29" opacity=".42"/>
+ <use xlink:href="#cover" fill="url(#edge)"/>
+ <use xlink:href="#page" fill="url(#leaf)"/>
+ <use xlink:href="#page" transform="translate(1024 0) scale(-1 1)" fill="url(#paper)"/>
+ <use xlink:href="#star" fill="url(#paper)"/>
+</svg>

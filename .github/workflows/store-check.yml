@@ -1,0 +1,47 @@
+name: Awdah release check
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check Xcode and project
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          plutil -lint App/Info.plist Widgets/Info.plist App/PrivacyInfo.xcprivacy Widgets/PrivacyInfo.xcprivacy
+          xcrun simctl list runtimes
+      - name: Build the app and widget for iOS without signing
+        run: |
+          set -o pipefail
+          xcodebuild -quiet -project SalatWidget.xcodeproj -scheme SalatWidget -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build/DerivedData \
+            -onlyUsePackageVersionsFromResolvedFile CODE_SIGNING_ALLOWED=NO build
+          app=build/DerivedData/Build/Products/Release-iphoneos/SalatWidget.app
+          widget="$app/PlugIns/SalatWidgetExtension.appex"
+          for bundle in "$app" "$widget"; do
+            plutil -lint "$bundle/PrivacyInfo.xcprivacy"
+            test -s "$bundle/Adhan-LICENSE.txt"
+            plutil -p "$bundle/Info.plist"
+          done
+          for asset in Assets.car Warsh.txt QuranASR.onnx QuranTokens.txt ScheherazadeNew-Regular.ttf; do
+            test -s "$app/$asset"
+          done
+      - name: Build and capture the simulator release
+        run: |
+          xcodebuild -quiet -project SalatWidget.xcodeproj -scheme SalatWidget -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DerivedData \
+            -onlyUsePackageVersionsFromResolvedFile ONLY_ACTIVE_ARCH=YES ARCHS=arm64 build
+          Scripts/store-screenshots.sh build/DerivedData/Build/Products/Release-iphonesimulator/SalatWidget.app
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Awdah-screenshots
+          path: build/store-screenshots/*.png
+          if-no-files-found: warn
+          retention-days: 14

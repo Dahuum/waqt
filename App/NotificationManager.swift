@@ -3,8 +3,7 @@
 //  SalatWidget — App
 //
 //  Schedules local notifications for each prayer using UNUserNotificationCenter.
-//  Everything is local; there is no push server. A custom adhan sound file is
-//  referenced by name — replace `adhan.caf` in /Resources with a real short clip.
+//  Reminders use the system sound and are scheduled entirely on device.
 //
 
 import Foundation
@@ -21,7 +20,7 @@ struct NotificationManager {
     @discardableResult
     func requestAuthorization() async -> Bool {
         let center = UNUserNotificationCenter.current()
-        return (try? await center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
+        return (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
     /// Clear and rebuild the pending notifications from current settings.
@@ -56,9 +55,7 @@ struct NotificationManager {
         let content = UNMutableNotificationContent()
         content.title = prayerTime.prayer.displayName
         content.body = "It's time for \(prayerTime.prayer.displayName) prayer."
-        // Placeholder adhan sound — replace Resources/adhan.caf with a real clip
-        // (<30s, CAF/AIFF/WAV). iOS falls back to the default sound if invalid.
-        content.sound = UNNotificationSound(named: UNNotificationSoundName("adhan.caf"))
+        content.sound = .default
 
         let comps = calendar.dateComponents([.year, .month, .day, .hour, .minute],
                                             from: prayerTime.date)

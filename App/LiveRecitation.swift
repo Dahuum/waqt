@@ -234,7 +234,7 @@ struct LiveRecitation: View {
         if !audio.recording && hasDraft { return "Your draft is safe. Tap the mic to practice without saving." }
         if !audio.recording { return "Tap the mic to begin · On device · 10 min limit" }
         if !tracker.checks.isEmpty { return "Gold words are hints or possible gaps. Check them yourself." }
-        return "Tap the bulb for a word · Tracking is experimental"
+        return "Tap the bulb for a word · Check uncertain matches"
     }
 
     private var summary: some View {

@@ -1,0 +1,21 @@
+# Awdah support · عودة
+
+[Contact the developer on GitHub](https://github.com/Dahuum/waqt/issues/new) · [Existing issues](https://github.com/Dahuum/waqt/issues) · [Privacy policy](https://github.com/Dahuum/waqt/blob/main/PRIVACY.md)
+
+For support, feedback or corrections, open a GitHub issue with the device model, iOS version, app version and steps to reproduce. **Reports are public.** Leave out recordings, your location, contact details and private screenshots. For a Quran text concern, include the surah and ayah number in the Moroccan Warsh numbering.
+
+## How do I start?
+
+Choose **Today → Start reciting** for a daily passage or **My Quran** to choose a juz and thumn. Each thumn is one eighth of a hizb. **Read** lets you search all 114 surahs. Choose **First word** or **Hidden** and tap an ayah to check it.
+
+## Why did live recitation pause?
+
+Check microphone permission in your device’s Settings for Awdah. Try a quiet room and repeat the phrase. The arrow restarts the ayah and the bulb reveals a word. Gold words are hints or possible gaps. Compare them with your mushaf or a listener. The app cannot assess pronunciation or tajweed. You can always practice without the microphone.
+
+## Where are my recordings?
+
+Open **Today → My recordings**. Keep or discard a pending draft before saving another for that passage. Voice sessions stop after ten minutes or when you leave practice. Removing Awdah deletes your plan and recordings. There is no account or cloud restore.
+
+## How do I set up Salat?
+
+Open **Salat → Use My Location**, then choose the calculation method and offsets in Settings. Check the device's time zone and compare times with your local mosque. Add **Awdah · Salat** from the Home Screen or Lock Screen widget gallery. Reopen Salat when you travel or change permissions. Optional alerts use the system sound. Visit Salat at least every five days to renew them.

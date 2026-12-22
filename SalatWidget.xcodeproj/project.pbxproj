@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		DACABF005600000000000000 /* Adhan-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE005500000000000000 /* Adhan-LICENSE.txt */; };
+		DACABF005500000000000000 /* Adhan-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE005500000000000000 /* Adhan-LICENSE.txt */; };
+		DACABF005400000000000000 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE005400000000000000 /* PrivacyInfo.xcprivacy */; };
+		DACABF005300000000000000 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE005300000000000000 /* PrivacyInfo.xcprivacy */; };
 		DACABF000100000000000000 /* SalatWidgetApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE000100000000000000 /* SalatWidgetApp.swift */; };
 		DACABF003100000000000000 /* MurajaaPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE003100000000000000 /* MurajaaPlan.swift */; };
 		DACABF003200000000000000 /* MushafIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE003200000000000000 /* MushafIndex.swift */; };
@@ -30,7 +34,6 @@
 		DACABF000900000000000000 /* PrayerSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE000B00000000000000 /* PrayerSettings.swift */; };
 		DACABF000A00000000000000 /* WidgetTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE000C00000000000000 /* WidgetTheme.swift */; };
 		DACABF000B00000000000000 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE000D00000000000000 /* Assets.xcassets */; };
-		DACABF000C00000000000000 /* adhan.caf in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE000E00000000000000 /* adhan.caf */; };
 		DACABF003600000000000000 /* Warsh.txt in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE003600000000000000 /* Warsh.txt */; };
 		DACABF004700000000000000 /* QuranASR.onnx in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE004700000000000000 /* QuranASR.onnx */; };
 		DACABF004800000000000000 /* QuranTokens.txt in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE004800000000000000 /* QuranTokens.txt */; };
@@ -91,6 +94,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		DACAFE005500000000000000 /* Adhan-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Adhan-LICENSE.txt; sourceTree = "<group>"; };
+		DACAFE005400000000000000 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		DACAFE005300000000000000 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		DACAFE000100000000000000 /* SalatWidgetApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalatWidgetApp.swift; sourceTree = "<group>"; };
 		DACAFE003100000000000000 /* MurajaaPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MurajaaPlan.swift; sourceTree = "<group>"; };
 		DACAFE003200000000000000 /* MushafIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MushafIndex.swift; sourceTree = "<group>"; };
@@ -116,7 +122,6 @@
 		DACAFE000B00000000000000 /* PrayerSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerSettings.swift; sourceTree = "<group>"; };
 		DACAFE000C00000000000000 /* WidgetTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetTheme.swift; sourceTree = "<group>"; };
 		DACAFE000D00000000000000 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		DACAFE000E00000000000000 /* adhan.caf */ = {isa = PBXFileReference; lastKnownFileType = text; path = adhan.caf; sourceTree = "<group>"; };
 		DACAFE003600000000000000 /* Warsh.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Warsh.txt; sourceTree = "<group>"; };
 		DACAFE004700000000000000 /* QuranASR.onnx */ = {isa = PBXFileReference; lastKnownFileType = file; path = QuranASR.onnx; sourceTree = "<group>"; };
 		DACAFE004800000000000000 /* QuranTokens.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = QuranTokens.txt; sourceTree = "<group>"; };
@@ -180,6 +185,7 @@
 		DACA6A000200000000000000 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				DACAFE005300000000000000 /* PrivacyInfo.xcprivacy */,
 				DACAFE000100000000000000 /* SalatWidgetApp.swift */,
 				DACAFE003100000000000000 /* MurajaaPlan.swift */,
 				DACAFE003200000000000000 /* MushafIndex.swift */,
@@ -206,6 +212,7 @@
 		DACA6A000300000000000000 /* Widgets */ = {
 			isa = PBXGroup;
 			children = (
+				DACAFE005400000000000000 /* PrivacyInfo.xcprivacy */,
 				DACAFE001100000000000000 /* SalatWidgetBundle.swift */,
 				DACAFE001200000000000000 /* SalatWidget.swift */,
 				DACAFE001300000000000000 /* Provider.swift */,
@@ -233,8 +240,8 @@
 		DACA6A000500000000000000 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				DACAFE005500000000000000 /* Adhan-LICENSE.txt */,
 				DACAFE000D00000000000000 /* Assets.xcassets */,
-				DACAFE000E00000000000000 /* adhan.caf */,
 				DACAFE003600000000000000 /* Warsh.txt */,
 				DACAFE004700000000000000 /* QuranASR.onnx */,
 				DACAFE004800000000000000 /* QuranTokens.txt */,
@@ -364,8 +371,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DACABF005500000000000000 /* Adhan-LICENSE.txt in Resources */,
+				DACABF005300000000000000 /* PrivacyInfo.xcprivacy in Resources */,
 				DACABF000B00000000000000 /* Assets.xcassets in Resources */,
-				DACABF000C00000000000000 /* adhan.caf in Resources */,
 				DACABF003600000000000000 /* Warsh.txt in Resources */,
 				DACABF004700000000000000 /* QuranASR.onnx in Resources */,
 				DACABF004800000000000000 /* QuranTokens.txt in Resources */,
@@ -381,6 +389,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DACABF005600000000000000 /* Adhan-LICENSE.txt in Resources */,
+				DACABF005400000000000000 /* PrivacyInfo.xcprivacy in Resources */,
 				DACABF001A00000000000000 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -580,7 +590,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = App/SalatApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 4AYT2S37NZ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -605,7 +615,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = App/SalatApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 4AYT2S37NZ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -630,7 +640,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Widgets/SalatWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 4AYT2S37NZ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -656,7 +666,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Widgets/SalatWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 4AYT2S37NZ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;

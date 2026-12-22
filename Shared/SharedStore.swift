@@ -73,6 +73,12 @@ struct SharedStore {
     func setCoordinates(latitude: Double, longitude: Double, name: String?) {
         defaults.set(latitude, forKey: Keys.latitude)
         defaults.set(longitude, forKey: Keys.longitude)
-        if let name { defaults.set(name, forKey: Keys.locationName) }
+        defaults.set(name, forKey: Keys.locationName)
+    }
+
+    func clearLocation() {
+        for key in [Keys.latitude, Keys.longitude, Keys.locationName] {
+            defaults.removeObject(forKey: key)
+        }
     }
 }

@@ -40,6 +40,7 @@ final class ReviewStore: ObservableObject {
 struct MurajaaRoot: View {
     @StateObject private var store = ReviewStore()
     @State private var tab = 0
+    @State private var readerPath: [Int] = []
 
     var body: some View {
         TabView(selection: $tab) {
@@ -56,9 +57,14 @@ struct MurajaaRoot: View {
                 else { Button("Retry opening plan") { store.load() } }
             }
             .tabItem { Label("My Quran", systemImage: "square.grid.3x3") }.tag(1)
-            NavigationStack {
-                if store.loaded { QuranLibrary() }
-                else { Button("Retry opening plan") { store.load() } }
+            NavigationStack(path: $readerPath) {
+                Group {
+                    if store.loaded { QuranLibrary() }
+                    else { Button("Retry opening plan") { store.load() } }
+                }
+                .navigationDestination(for: Int.self) { surah in
+                    QuranReader(surah: surah)
+                }
             }
             .tabItem { Label("Read", systemImage: "text.book.closed") }.tag(3)
             ContentView()
@@ -66,7 +72,21 @@ struct MurajaaRoot: View {
         }
         .environmentObject(store)
         .onOpenURL { url in
-            if url.scheme == "salatwidget" && url.host == "prayers" { tab = 2 }
+            switch (url.scheme, url.host) {
+            case ("salatwidget", "prayers"): tab = 2
+            case ("awdah", "today"): tab = 0
+            case ("awdah", "map"): tab = 1
+            case ("awdah", "read"):
+                guard store.loaded else { return }
+                if url.path.isEmpty || url.path == "/" {
+                    readerPath = []
+                } else if url.pathComponents.count == 2, let number = Int(url.lastPathComponent),
+                          (1...MushafIndex.surahs.count).contains(number) {
+                    readerPath = [number - 1]
+                } else { return }
+                tab = 3
+            default: break
+            }
         }
         .alert("Review plan", isPresented: Binding(
             get: { store.failure != nil }, set: { if !$0 { store.failure = nil } }
@@ -497,9 +517,7 @@ private struct ReviewGuide: View {
                 Text("Days 4–14 · Try one thumn each day. Pause at any ayah. Rusty passages come first. Missed days add nothing to tomorrow.")
                 Text("Each week · Recite to a friend, family member or teacher. A listener’s confirmation stays in your history even if you revisit a difficult section later.")
             }
-            Section("Privacy") {
-                Text("The reader works offline. Only optional voice practice uses the microphone. Recordings and review history stay on this device and are excluded from backups. Deleting the app removes both.")
-            }
+            AwdahSupport()
             Section("Live recitation") {
                 Text("Recognition runs on your device. Tap the bulb for a hint. Check gold words against your mushaf. Tracking may miss a word or mishear a correct recitation. Only you and your listener grade your hifz.")
                 Link("Quran ASR Tiny · Abdou (MIT)", destination: URL(string: "https://huggingface.co/Abdou/quran-asr-tiny")!)
@@ -512,5 +530,18 @@ private struct ReviewGuide: View {
                 Link("CC BY 4.0", destination: URL(string: "https://creativecommons.org/licenses/by/4.0/")!)
             }
         }.navigationTitle("How it works")
+    }
+}
+
+struct AwdahSupport: View {
+    var body: some View {
+        Section {
+            Link("Privacy policy", destination: URL(string: "https://github.com/Dahuum/waqt/blob/main/PRIVACY.md")!)
+            Link("Help and support", destination: URL(string: "https://github.com/Dahuum/waqt/blob/main/SUPPORT.md")!)
+        } header: {
+            Text("Privacy and support")
+        } footer: {
+            Text("Voice practice and review history stay on this device and are excluded from backups. Deleting the app removes both. Salat uses Apple’s geocoding service to look up your city. GitHub reports are public.")
+        }
     }
 }

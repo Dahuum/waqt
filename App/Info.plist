@@ -20,12 +20,24 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>salatwidget</string>
+				<string>awdah</string>
+			</array>
+		</dict>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Awdah calculates prayer times on this device and uses Apple’s geocoding service to find your city name.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Record your recitation to listen back and compare attempts. Recordings stay on this device.</string>
+	<string>Awdah uses the microphone to follow your recitation word by word or record an attempt for playback. Recognition and saved recordings stay on this device.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>ScheherazadeNew-Regular.ttf</string>

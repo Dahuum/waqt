@@ -39,7 +39,9 @@ struct SalatTimelineProvider: TimelineProvider {
     }
 
     func getSnapshot(in context: Context, completion: @escaping (SalatEntry) -> Void) {
-        completion(currentEntry(for: Date()) ?? .sample)
+        let settings = SharedStore.shared.settings
+        completion(currentEntry(for: Date()) ?? (context.isPreview ? .sample :
+            .noLocation(theme: settings.widgetTheme, lockScreenStyle: settings.lockScreenStyle)))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<SalatEntry>) -> Void) {
@@ -77,7 +79,8 @@ struct SalatTimelineProvider: TimelineProvider {
 
         // Ask WidgetKit to rebuild the timeline tomorrow so it keeps rolling over.
         let reload = calendar.date(byAdding: .day, value: 1, to: now) ?? now.addingTimeInterval(86_400)
-        let timeline = Timeline(entries: entries.isEmpty ? [.sample] : entries,
+        let fallback = SalatEntry.noLocation(theme: settings.widgetTheme, lockScreenStyle: settings.lockScreenStyle)
+        let timeline = Timeline(entries: entries.isEmpty ? [fallback] : entries,
                                 policy: .after(reload))
         completion(timeline)
     }
