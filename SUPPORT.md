@@ -4,6 +4,8 @@
 
 <!-- support-email -->
 
+Email [support.awdah@proton.me](mailto:support.awdah@proton.me) for help, feedback, corrections or privacy requests. You can also open **Today → How it works → Contact support** or **Salat → Settings → Contact support**. Choose a topic and tap **Write email**. If you use webmail, copy the address instead. No GitHub account is needed.
+
 For a public suggestion or bug report, [check existing issues](https://github.com/Dahuum/waqt/issues) or [open a GitHub issue](https://github.com/Dahuum/waqt/issues/new). **Anyone can read these reports.** Keep privacy requests, recordings, locations, contact details and private screenshots off GitHub. See the [privacy policy](https://github.com/Dahuum/waqt/blob/main/PRIVACY.md) for help managing your data.
 
 ### What helps us investigate?

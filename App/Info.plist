@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>AwdahSupportEmail</key>
-	<string></string>
+	<string>support.awdah@proton.me</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>

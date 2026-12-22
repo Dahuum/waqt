@@ -26,4 +26,6 @@ Review history and recordings remain until removed or replaced. You can revoke m
 
 <!-- support-email -->
 
+Email [support.awdah@proton.me](mailto:support.awdah@proton.me) with privacy questions or to request deletion of previous support correspondence. Choosing **Write email** opens your email app with a recipient and subject. Awdah attaches nothing. If you send a message, the support team receives your sender details, message and any attachments you add. Email and support providers process this correspondence to deliver and manage your request. Deleting Awdah does not delete messages you already sent.
+
 The [support page](https://github.com/Dahuum/waqt/blob/main/SUPPORT.md) also links to GitHub Issues for public feedback. Posts and usernames are public. Keep private questions, recordings, locations, contact details, religious history and private screenshots off GitHub. External links open third-party services under their own policies, including [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Any changes to this policy will be published on this page.
