@@ -16,15 +16,18 @@ trap cleanup EXIT
 runtime=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys
 available = [r for r in json.load(sys.stdin)["runtimes"] if r["isAvailable"] and ".iOS-" in r["identifier"]]
 print(max(available, key=lambda r:tuple(map(int,r["version"].split("."))))["identifier"])')
-for family in iPhone iPad; do
+families=(iPhone iPad)
+if [[ -n "${3:-}" ]]; then families=("$3"); fi
+for family in "${families[@]}"; do
     type=$(xcrun simctl list devicetypes -j | python3 -c 'import json,sys
 family=sys.argv[1]
 models=[d for d in json.load(sys.stdin)["devicetypes"] if d["name"].startswith(family)]
 wanted="Pro Max" if family=="iPhone" else "Pro 13-inch"
-print(next(d["identifier"] for d in reversed(models) if wanted in d["name"]))' "$family")
+print(max((d for d in models if wanted in d["name"]),key=lambda d:d["minRuntimeVersion"])["identifier"])' "$family")
     echo "Capturing $type on $runtime"
     device=$(xcrun simctl create "Awdah-$family-$$" "$type" "$runtime")
-    xcrun simctl bootstatus "$device" -b
+    xcrun simctl boot "$device"
+    xcrun simctl bootstatus "$device"
     xcrun simctl status_bar "$device" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
     xcrun simctl install "$device" "$app"
     xcrun simctl launch "$device" com.dahuum.salatwidget

@@ -1,0 +1,7 @@
+No account, purchase or sign-in is required. The app opens on Today. The interface is in English and Quran passages are in Arabic, following Moroccan Warsh numbering.
+
+1. Tap Read, then Al-Fatiha. Try First word and Hidden, and tap an ayah to check the text. All Quran text is bundled.
+2. On a fresh install, tap Today → Start reciting → Live recitation. Tap the microphone and allow access. Recite the opening of Al-Fatiha in Arabic, beginning with the basmala. The lightbulb reveals a word without microphone access. Recognition runs on device and may mishear speech. It never grades a user automatically.
+3. Stop recording. Review a draft here or in Today → My recordings. Practice with hidden ayat also supports recording. To save another attempt for a passage, keep or discard its pending draft first.
+4. For the optional widget, open Salat → Use My Location. Location is used for local calculation and Apple geocoding for a city label. Add Awdah · Salat from the widget gallery. The gear in Salat opens calculation methods, widget styles and local alerts. Quran review works without location, microphone or notification permissions.
+5. Today → info contains the privacy policy, support and data attribution. A listener is someone physically present. There is no online matching, messaging, upload or public profile.

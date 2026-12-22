@@ -1,0 +1,16 @@
+#!/bin/bash
+# No Apple account, provisioning changes or network access required.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+temp=$(mktemp -d "${TMPDIR:-/tmp}/awdah-check.XXXXXXXX")
+trap 'rm -r -- "$temp"' EXIT
+python3 Scripts/check-release.py
+swiftc -frontend -parse App/*.swift Shared/*.swift Widgets/*.swift Widgets/LockScreen/*.swift
+for suite in Murajaa Reader Voice Live; do
+    swiftc App/{MushafIndex,MurajaaPlan,WarshText,VoiceFiles,RecitationTracker}.swift \
+        "Tests/${suite}Checks.swift" -o "$temp/$suite"
+    "$temp/$suite"
+done
+swiftc Shared/{PrayerModels,PrayerSettings,SharedStore,LockScreenWidgetStyle,WidgetTheme}.swift \
+    Tests/WidgetStoreChecks.swift -o "$temp/WidgetStore"
+"$temp/WidgetStore"

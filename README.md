@@ -1,11 +1,13 @@
 # Awdah · عودة
 
-The app opens on a private, offline Moroccan Warsh review pilot. **Today** suggests
+Awdah offers private, offline Moroccan Warsh review. **Today** suggests
 one thumn per sitting. **My Quran** lets you pick any of the 30 juz and 60 hizb.
-**Read** opens the offline Warsh reader. **Salat** keeps the existing prayer schedule, settings and widgets. Review works without signing in or granting permissions. Only optional voice recording asks for microphone access. Prayer
+**Read** opens the offline Warsh reader. **Salat** keeps the existing prayer schedule, settings and widgets. Review works without signing in or granting permissions. Only optional voice practice asks for microphone access. Prayer
 calculations are local. The Salat tab uses Apple geocoding for city names.
 
-## Personal pilot
+[App Store release guide](AppStore/README.md) · [Privacy](PRIVACY.md) · [Support](SUPPORT.md)
+
+## How review works
 
 - Days 1–3: optionally try 20 short checks each day. One random thumn per hizb
   is saved on first launch. Spot checks inform priorities without certifying recall.
@@ -61,7 +63,7 @@ three takes, switching between first and latest, seeking, interruption, locking
 the screen, reopening drafts, and deleting clips. Check that the prayer journal
 and standalone reader never prompt for microphone access.
 
-## Live recitation (experimental)
+## Live recitation
 
 Open Today → Start reciting → Live recitation. Select an ayah before opening
 to start there. Tap the microphone and recite the selected thumn. The bulb
@@ -131,8 +133,7 @@ The app targets iOS 16+ and uses [Adhan-swift](https://github.com/batoulapps/adh
    - Both targets already declare the App Group `group.com.dahuum.salatwidget`.
      If your account can't use that exact group, change it in **both**
      `.entitlements` files and in `AppGroup.identifier` (`Shared/SharedStore.swift`).
-3. Run the **SalatWidget** scheme on a simulator or device. Open the Salat tab and grant location when
-   prompted. Then long-press the Home/Lock Screen → **Add Widget** → *Awdah*.
+3. Run the **SalatWidget** scheme on a simulator or device. Open Salat, choose Use My Location and grant access. Then long-press the Home/Lock Screen → **Add Widget** → *Awdah*.
 
 > Simulator note: to build without signing (e.g. from the command line) use
 > `xcodebuild -scheme SalatWidget -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO`.
@@ -143,7 +144,7 @@ The app targets iOS 16+ and uses [Adhan-swift](https://github.com/batoulapps/adh
 App/        Main SwiftUI app (entry point, screens, location, notifications)
 Widgets/    WidgetKit extension (timeline provider + widget views)
 Shared/     Code compiled into BOTH targets (prayer math, models, shared store)
-Resources/  Asset catalog + placeholder adhan sound
+Resources/  Icon, Warsh text, font, recitation model and licenses
 ```
 
 | File | Role |
@@ -153,7 +154,7 @@ Resources/  Asset catalog + placeholder adhan sound
 | `Shared/PrayerSettings.swift` | Codable settings: method, angles, offsets, theme, notifications |
 | `Shared/PrayerModels.swift` | `PrayerName`, `PrayerTime`, `DailyPrayerTimes` |
 | `App/LocationManager.swift` | CoreLocation (when-in-use), caches coords, reloads widgets |
-| `App/NotificationManager.swift` | Per-prayer local notifications with a custom adhan sound |
+| `App/NotificationManager.swift` | Per-prayer local notifications with the system sound |
 | `App/ContentView.swift` / `SettingsView.swift` | Main screen + settings sheet |
 | `Widgets/Provider.swift` | Timeline: one entry per prayer transition, rolls into tomorrow |
 | `Widgets/MinimalCardWidgetView.swift` | The default "Minimal Card" style for every family |
@@ -179,11 +180,10 @@ Add more styles as sibling views next to `MinimalCardWidgetView` and switch on
 `entry.theme` inside `SalatWidgetEntryView` (`Widgets/SalatWidget.swift`).
 The theme is stored in shared settings and picked in the app's Settings screen.
 
-## The adhan sound
+## Optional alerts
 
-`Resources/adhan.caf` is a **placeholder text file**. Replace it with a real
-short clip (CAF/AIFF/WAV, < 30 s) keeping the same filename, or update the
-reference in `NotificationManager.swift`. Until then iOS uses the default sound.
+Salat schedules five days of local prayer reminders with the system sound.
+Reopen Salat to refresh the schedule.
 
 ## Bundle identifiers
 

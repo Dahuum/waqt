@@ -1,0 +1,54 @@
+# Awdah 1.0 release guide
+
+Awdah is free, with no ads, subscription, purchase, sign-in or paid widget. Keep the existing bundle IDs to preserve the app’s data container and widget connection.
+
+## 1. Create the app record
+
+In [App Store Connect](https://appstoreconnect.apple.com/apps), choose **Apps → + → New App**. If a record already exists for this bundle ID, use it.
+
+| Field | Suggested entry |
+| --- | --- |
+| Platform | iOS (iPhone and iPad) |
+| App name | Awdah – Warsh Quran |
+| Primary language | English (U.S.) |
+| Bundle ID | `com.dahuum.salatwidget` |
+| SKU for a new record | `AWDAH-IOS-001` |
+| Version | 1.0 |
+| Price | Free |
+| Primary / secondary category | Education / Reference |
+| Privacy policy URL | https://github.com/Dahuum/waqt/blob/main/PRIVACY.md |
+| Support URL | https://github.com/Dahuum/waqt/blob/main/SUPPORT.md |
+| Release option | Manual release after approval |
+
+Apple checks name and SKU availability when you create the record. The on-device name is Awdah. Use your own legal rights-holder name for copyright. Choose availability and complete applicable agreements and business status in your account.
+
+The support page uses public GitHub Issues. [Apple’s support URL guidance](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/) calls for real contact details as required by local law. Add a monitored support address to the linked page if required. Keep the private App Review phone and email in App Store Connect.
+
+## 2. Archive from the Mac
+
+Sign in to Xcode with the enrolled team. Confirm that both targets use team `4AYT2S37NZ`, that `com.dahuum.salatwidget.widget` is the extension ID, and that both targets have `group.com.dahuum.salatwidget`. Use a current supported Xcode with the [required iOS SDK](https://developer.apple.com/support/upcoming-requirements/). The minimum device OS is iOS 16.
+
+From the project folder run
+
+```sh
+git pull --ff-only origin main
+./Scripts/archive.sh
+```
+
+The script runs the checks, allows Xcode to update automatic provisioning, verifies the signed app and extension, and opens the archive locally. It does not upload. The default build is 2. If that build has already been uploaded for this version, run the script with a higher unused build number, for example `BUILD_NUMBER=3 ./Scripts/archive.sh`. You can also select **SalatWidget → Any iOS Device → Product → Archive** in Xcode.
+
+In Organizer, validate the archive and check the generated privacy report. Choose **Distribute App → App Store Connect → Upload**. [Apple’s upload instructions](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/) cover processing and build selection.
+
+## 3. Check the build and listing
+
+- In TestFlight, verify a clean install and an update over your previous build. Check saved progress, draft playback and deletion, airplane-mode reading, repeated ayat, microphone denial, and background interruption. Compare Warsh text and split thumn markers with a trusted Moroccan mushaf before public release.
+- Test location denial, subsequent grant and revocation, local reminders and both widget families on a real device. Tap a widget to open Salat. Confirm the displayed schedule against the selected method and local timetable.
+- Copy [name](en-US/name.txt), [subtitle](en-US/subtitle.txt), [description](en-US/description.txt), [keywords](en-US/keywords.txt), [promotional text](en-US/promotional_text.txt) and [review notes](review-notes.txt) into the corresponding fields. Sign-in is not required.
+- Upload actual captures for iPhone and iPad. The [release check](https://github.com/Dahuum/waqt/actions/workflows/store-check.yml) can regenerate them in clean simulators. Inspect each image against [Apple’s screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/).
+- Complete the age rating questionnaire for the actual app. Confirm content rights for the licensed Warsh data, font, voice model and libraries listed in the [project notes](../README.md). No third-party recitation audio is distributed.
+- The proposed [App Privacy](https://developer.apple.com/app-store/app-privacy-details/) answer is **Data Not Collected**. Recordings, matching and review history are local. Apple handles city geocoding. There is no developer analytics or tracking service. Confirm this assessment using the archive, all linked SDKs and your support practices before publishing.
+- Answer export compliance in App Store Connect for the actual signed build. No legal declaration was hard-coded in the app. Confirm any regional requirements, including any trader details requested by Apple, directly in the account.
+
+## 4. Submit when ready
+
+Select the processed build, check that pricing is Free and that the release option is manual, then [add the version for review and submit](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/). After approval, release the version when ready.
