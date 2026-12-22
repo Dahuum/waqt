@@ -85,7 +85,7 @@ struct LockScreenPlaceholderView: View {
             } else {
                 HStack(spacing: 6) {
                     Image(systemName: "location.slash")
-                    Text("Open Salat to set location")
+                    Text("Open Awdah to set location")
                         .font(.caption2)
                         .minimumScaleFactor(0.7)
                 }

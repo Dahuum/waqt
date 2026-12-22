@@ -18,7 +18,7 @@ struct SalatWidget: Widget {
             SalatWidgetEntryView(entry: entry)
                 .widgetURL(URL(string: "salatwidget://prayers"))
         }
-        .configurationDisplayName("Salat")
+        .configurationDisplayName("Awdah · Salat")
         .description("Next prayer, a live countdown, and today's times.")
         .supportedFamilies([
             .systemSmall,

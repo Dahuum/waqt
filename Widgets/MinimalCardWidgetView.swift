@@ -181,7 +181,7 @@ struct MinimalCardWidgetView: View {
             Image(systemName: "location.slash")
                 .font(.title3)
                 .foregroundStyle(.secondary)
-            Text("Open Salat")
+            Text("Open Awdah")
                 .font(.caption).fontWeight(.medium)
             Text("to set your location")
                 .font(.caption2)

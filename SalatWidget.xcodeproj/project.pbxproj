@@ -11,6 +11,8 @@
 		DACABF003100000000000000 /* MurajaaPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE003100000000000000 /* MurajaaPlan.swift */; };
 		DACABF003200000000000000 /* MushafIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE003200000000000000 /* MushafIndex.swift */; };
 		DACABF003300000000000000 /* MurajaaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE003300000000000000 /* MurajaaView.swift */; };
+		DACABF003400000000000000 /* WarshText.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE003400000000000000 /* WarshText.swift */; };
+		DACABF003500000000000000 /* QuranReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE003500000000000000 /* QuranReader.swift */; };
 		DACABF000200000000000000 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE000200000000000000 /* ContentView.swift */; };
 		DACABF000300000000000000 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE000300000000000000 /* SettingsView.swift */; };
 		DACABF000400000000000000 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE000400000000000000 /* LocationManager.swift */; };
@@ -22,6 +24,9 @@
 		DACABF000A00000000000000 /* WidgetTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE000C00000000000000 /* WidgetTheme.swift */; };
 		DACABF000B00000000000000 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE000D00000000000000 /* Assets.xcassets */; };
 		DACABF000C00000000000000 /* adhan.caf in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE000E00000000000000 /* adhan.caf */; };
+		DACABF003600000000000000 /* Warsh.txt in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE003600000000000000 /* Warsh.txt */; };
+		DACABF003700000000000000 /* ScheherazadeNew-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE003700000000000000 /* ScheherazadeNew-Regular.ttf */; };
+		DACABF003800000000000000 /* ScheherazadeNew-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE003800000000000000 /* ScheherazadeNew-OFL.txt */; };
 		DACABF000D00000000000000 /* Adhan in Frameworks */ = {isa = PBXBuildFile; productRef = DACA5C000100000000000000 /* Adhan */; };
 		DACABF000E00000000000000 /* SalatWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DACAFE001000000000000000 /* SalatWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		DACABF001100000000000000 /* SalatWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE001100000000000000 /* SalatWidgetBundle.swift */; };
@@ -77,6 +82,8 @@
 		DACAFE003100000000000000 /* MurajaaPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MurajaaPlan.swift; sourceTree = "<group>"; };
 		DACAFE003200000000000000 /* MushafIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MushafIndex.swift; sourceTree = "<group>"; };
 		DACAFE003300000000000000 /* MurajaaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MurajaaView.swift; sourceTree = "<group>"; };
+		DACAFE003400000000000000 /* WarshText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WarshText.swift; sourceTree = "<group>"; };
+		DACAFE003500000000000000 /* QuranReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuranReader.swift; sourceTree = "<group>"; };
 		DACAFE000200000000000000 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		DACAFE000300000000000000 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		DACAFE000400000000000000 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
@@ -90,6 +97,9 @@
 		DACAFE000C00000000000000 /* WidgetTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetTheme.swift; sourceTree = "<group>"; };
 		DACAFE000D00000000000000 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DACAFE000E00000000000000 /* adhan.caf */ = {isa = PBXFileReference; lastKnownFileType = text; path = adhan.caf; sourceTree = "<group>"; };
+		DACAFE003600000000000000 /* Warsh.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Warsh.txt; sourceTree = "<group>"; };
+		DACAFE003700000000000000 /* ScheherazadeNew-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = ScheherazadeNew-Regular.ttf; sourceTree = "<group>"; };
+		DACAFE003800000000000000 /* ScheherazadeNew-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = ScheherazadeNew-OFL.txt; sourceTree = "<group>"; };
 		DACAFE000F00000000000000 /* SalatWidget.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SalatWidget.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DACAFE001000000000000000 /* SalatWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SalatWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		DACAFE001100000000000000 /* SalatWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalatWidgetBundle.swift; sourceTree = "<group>"; };
@@ -148,6 +158,8 @@
 				DACAFE003100000000000000 /* MurajaaPlan.swift */,
 				DACAFE003200000000000000 /* MushafIndex.swift */,
 				DACAFE003300000000000000 /* MurajaaView.swift */,
+				DACAFE003400000000000000 /* WarshText.swift */,
+				DACAFE003500000000000000 /* QuranReader.swift */,
 				DACAFE000200000000000000 /* ContentView.swift */,
 				DACAFE000300000000000000 /* SettingsView.swift */,
 				DACAFE000400000000000000 /* LocationManager.swift */,
@@ -190,6 +202,9 @@
 			children = (
 				DACAFE000D00000000000000 /* Assets.xcassets */,
 				DACAFE000E00000000000000 /* adhan.caf */,
+				DACAFE003600000000000000 /* Warsh.txt */,
+				DACAFE003700000000000000 /* ScheherazadeNew-Regular.ttf */,
+				DACAFE003800000000000000 /* ScheherazadeNew-OFL.txt */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -311,6 +326,9 @@
 			files = (
 				DACABF000B00000000000000 /* Assets.xcassets in Resources */,
 				DACABF000C00000000000000 /* adhan.caf in Resources */,
+				DACABF003600000000000000 /* Warsh.txt in Resources */,
+				DACABF003700000000000000 /* ScheherazadeNew-Regular.ttf in Resources */,
+				DACABF003800000000000000 /* ScheherazadeNew-OFL.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -333,6 +351,8 @@
 				DACABF003100000000000000 /* MurajaaPlan.swift in Sources */,
 				DACABF003200000000000000 /* MushafIndex.swift in Sources */,
 				DACABF003300000000000000 /* MurajaaView.swift in Sources */,
+				DACABF003400000000000000 /* WarshText.swift in Sources */,
+				DACABF003500000000000000 /* QuranReader.swift in Sources */,
 				DACABF000200000000000000 /* ContentView.swift in Sources */,
 				DACABF000300000000000000 /* SettingsView.swift in Sources */,
 				DACABF000400000000000000 /* LocationManager.swift in Sources */,

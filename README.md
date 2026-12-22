@@ -1,8 +1,8 @@
-# Muraja’a and Salat
+# Awdah · عودة
 
 The app opens on a private, offline Moroccan Warsh review pilot. **Today** suggests
 one thumn per sitting. **My Quran** lets you pick any of the 30 juz and 60 hizb.
-**Salat** keeps the existing prayer schedule, settings and widgets. No sign-in,
+**Read** opens the offline Warsh reader. **Salat** keeps the existing prayer schedule, settings and widgets. No sign-in,
 microphone, location or notification permission is needed for review. Prayer
 calculations are local. The Salat tab uses Apple geocoding for city names.
 
@@ -13,24 +13,43 @@ calculations are local. The Salat tab uses Apple geocoding for city names.
 - Days 4–14: try one full thumn a day with your own mushaf. Mark Firm, Rusty or
   Not yet. Paused passages resume at a chosen ayah. Missed days never add work.
 - **After prayer** logs a previously firm thumn and any difficult ayah. Prayer
-  assignments are deferred pending teacher review. No audio or Quran text is bundled.
+  assignments are deferred pending teacher review. No audio is bundled.
 - **Weekly listener** lets a person who heard all 16 firm thumns confirm a juz
   locally. This is an honor system. Later difficulties affect review priority
   while preserving that historical milestone.
 - The plan lives in Application Support/Murajaa, excluded from iOS backup and
   separate from the widget App Group. Deleting the app deletes the plan.
 
-The Warsh index adapts surah names, verse offsets and thumn boundaries from
+## Offline reader
+
+Search by Arabic name, transliteration or surah number. Switch between Read,
+First word and Hidden. Tap to reveal individual ayat. The bookmark in a surah
+saves a reading place separately from the bookmark in a thumn practice session.
+Use the text size menu to change type size or jump to an ayah.
+
+The reader reflows text and does not reproduce printed lines or pages.
+`Resources/Warsh.txt` contains the unmodified `text` field of each entry in
+`data/quran_muhammadi.json` in gid order (1–6214), one per line. Source SHA-256
+`351b4239156b8361d624fa23f1f348e79aa111a16164c2f953ec69dbd649f9ff`.
+The reader displays a separate basmala heading from the opening of the first
+source line except at Al-Fatiha (already present) and At-Tawba.
+
+The Warsh text, surah names, verse offsets and thumn boundaries come from
 [Noureddine El-Ahmadi’s Moroccan Muhammadi dataset v1.0.0](https://github.com/smartmaker-devs/nuralhifz-data/tree/4bea861db55490769e4b9952771d9e92b47732b5),
 © 2026 Noureddine El-Ahmadi, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Twelve boundaries fall inside an ayah. Follow the printed thumn marker there.
 Check against a Moroccan copy and review with a teacher before distribution.
 
-Run the planner checks on a machine with Swift:
+Arabic text uses [Scheherazade New](https://github.com/google/fonts/tree/main/ofl/scheherazadenew)
+© 1994–2026 SIL Global, [SIL OFL 1.1](Resources/ScheherazadeNew-OFL.txt).
+
+Run the planner and reader checks on a machine with Swift:
 
 ```sh
 swiftc App/MushafIndex.swift App/MurajaaPlan.swift Tests/MurajaaChecks.swift -o /tmp/murajaa-checks
 /tmp/murajaa-checks
+swiftc App/MushafIndex.swift App/MurajaaPlan.swift App/WarshText.swift Tests/ReaderChecks.swift -o /tmp/reader-checks
+/tmp/reader-checks
 ```
 
 The app targets iOS 16+ and uses [Adhan-swift](https://github.com/batoulapps/adhan-swift) (MIT).
@@ -45,8 +64,8 @@ The app targets iOS 16+ and uses [Adhan-swift](https://github.com/batoulapps/adh
    - Both targets already declare the App Group `group.com.dahuum.salatwidget`.
      If your account can't use that exact group, change it in **both**
      `.entitlements` files and in `AppGroup.identifier` (`Shared/SharedStore.swift`).
-3. Run the **SalatWidget** scheme on a simulator or device. Open Salat and grant location when
-   prompted. Then long-press the Home/Lock Screen → **Add Widget** → *Salat*.
+3. Run the **SalatWidget** scheme on a simulator or device. Open the Salat tab and grant location when
+   prompted. Then long-press the Home/Lock Screen → **Add Widget** → *Awdah*.
 
 > Simulator note: to build without signing (e.g. from the command line) use
 > `xcodebuild -scheme SalatWidget -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO`.

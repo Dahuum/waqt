@@ -1,0 +1,228 @@
+import SwiftUI
+
+struct QuranLibrary: View {
+    @EnvironmentObject private var store: ReviewStore
+    @State private var query = ""
+
+    var body: some View {
+        let matches = WarshText.matchingSurahs(query)
+        List {
+            if query.isEmpty, let saved = store.plan.readingPlace, (1...6214).contains(saved) {
+                Section("Your bookmark") {
+                    NavigationLink {
+                        QuranReader(surah: Passage.surah(saved), start: saved)
+                    } label: {
+                        Label(Passage.reference(saved), systemImage: "bookmark.fill")
+                            .foregroundStyle(.tint)
+                    }
+                }
+            }
+            Section("Moroccan Warsh · ورش عن نافع") {
+                if matches.isEmpty {
+                    Text("Try a surah name or number from 1 to 114.").foregroundStyle(.secondary)
+                }
+                ForEach(matches, id: \.self) { surah in
+                    NavigationLink {
+                        QuranReader(surah: surah)
+                    } label: {
+                        HStack(spacing: 12) {
+                            Text(String(surah + 1)).font(.caption.monospacedDigit())
+                                .foregroundStyle(.secondary).frame(minWidth: 24)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(MushafIndex.names[surah]).font(.headline)
+                                Text("\(WarshText.range(for: surah).count) ayat")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Text(MushafIndex.arabic[surah]).font(.title2)
+                        }.padding(.vertical, 4)
+                    }
+                }
+            }
+        }
+        .navigationTitle("Quran")
+        .searchable(text: $query, prompt: "Surah name or number")
+    }
+}
+
+private enum ReadingMode: String, CaseIterable {
+    case read = "Read"
+    case cue = "First word"
+    case recall = "Hidden"
+}
+
+struct QuranReader: View {
+    @EnvironmentObject private var store: ReviewStore
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AppStorage("reader.fontSize") private var fontSize = 32
+    @State private var mode: ReadingMode
+    @State private var revealed: Set<Int> = []
+    @State private var showJump = false
+    private let passage: Passage?
+    private let verses: ClosedRange<Int>
+    private let start: Int
+
+    init(surah: Int, start: Int? = nil) {
+        let range = WarshText.range(for: surah)
+        self.verses = range
+        self.start = start ?? range.lowerBound
+        passage = nil
+        _mode = State(initialValue: .read)
+    }
+
+    init(passage: Passage, start: Int? = nil) {
+        self.passage = passage
+        verses = passage.first...passage.last
+        self.start = start ?? passage.first
+        _mode = State(initialValue: .recall)
+    }
+
+    private var title: String {
+        if let p = passage { return "Hizb \(p.hizb) · Thumn \(p.position)" }
+        return MushafIndex.names[Passage.surah(start)]
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            if let corpus = WarshText.bundled {
+                Picker("Recitation mode", selection: $mode) {
+                    ForEach(ReadingMode.allCases, id: \.self) { Text($0.rawValue) }
+                }
+                .pickerStyle(.segmented).padding(.horizontal).padding(.vertical, 8)
+                .onChange(of: mode) { _ in revealed.removeAll() }
+                reader(corpus)
+            } else {
+                Text("The Warsh text couldn’t be loaded. Please use your printed mushaf.")
+                    .padding()
+            }
+        }
+        .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Menu {
+                    Button { showJump = true } label: { Label("Go to ayah", systemImage: "number") }
+                    Picker("Text size", selection: $fontSize) {
+                        ForEach([26, 32, 38, 44], id: \.self) { Text("\($0) pt").tag($0) }
+                    }
+                    if !revealed.isEmpty {
+                        Button("Hide revealed ayat") { revealed.removeAll() }
+                    }
+                } label: {
+                    Label("Reading options", systemImage: "textformat.size")
+                }
+            }
+        }
+    }
+
+    private func reader(_ corpus: WarshText) -> some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(spacing: 0) {
+                    if mode != .read {
+                        Text("Recite, then tap an ayah to check it. Tap again to hide it.")
+                            .font(.callout).foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical)
+                    }
+                    ForEach(Array(verses), id: \.self) { verse in
+                        row(verse, corpus: corpus)
+                            .id(verse)
+                    }
+                    if passage != nil {
+                        Button("Return to self-grading") { dismiss() }
+                            .buttonStyle(.borderedProminent).padding()
+                    }
+                }.padding(.horizontal, 20)
+            }
+            .task {
+                if start != verses.lowerBound {
+                    await Task.yield()
+                    proxy.scrollTo(start, anchor: .top)
+                }
+            }
+            .sheet(isPresented: $showJump) {
+                NavigationStack {
+                    List(Array(verses), id: \.self) { id in
+                        Button(Passage.reference(id)) {
+                            proxy.scrollTo(id, anchor: .top)
+                            showJump = false
+                        }
+                    }
+                    .navigationTitle("Go to ayah")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar { Button("Cancel") { showJump = false } }
+                }
+            }
+        }
+    }
+
+    private func row(_ id: Int, corpus: WarshText) -> some View {
+        let text = corpus.text(at: id, within: passage)
+        let visible = mode == .read || revealed.contains(id)
+        let saved = passage.map { store.plan.bookmarks[$0.id] == id } ?? (store.plan.readingPlace == id)
+        let surah = Passage.surah(id)
+        return VStack(spacing: 12) {
+            if id == MushafIndex.surahs[surah] {
+                Text(MushafIndex.arabic[surah]).font(.title.bold()).padding(.top)
+                if visible, let opening = corpus.opening(for: surah) {
+                    Text(verbatim: opening)
+                        .font(.custom("ScheherazadeNew-Regular", size: 26, relativeTo: .body))
+                        .multilineTextAlignment(.center)
+                }
+            }
+            HStack {
+                Text(Passage.reference(id)).font(.subheadline.weight(.medium))
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Button {
+                    if let p = passage {
+                        store.update { $0.resume(p, at: id) }
+                    } else {
+                        store.update { $0.readingPlace = saved ? nil : id }
+                    }
+                } label: {
+                    Image(systemName: saved ? "bookmark.fill" : "bookmark")
+                        .frame(width: 44, height: 44)
+                }
+                .accessibilityLabel(passage != nil ? "Resume review here" :
+                                    saved ? "Remove reading bookmark" : "Bookmark this ayah")
+            }
+            if mode == .read {
+                arabic(text)
+            } else {
+                Button {
+                    withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
+                        if visible { revealed.remove(id) } else { revealed.insert(id) }
+                    }
+                } label: {
+                    Group {
+                        if visible {
+                            arabic(text)
+                        } else if mode == .cue {
+                            arabic(WarshText.cue(for: text) + " …")
+                        } else {
+                            Label("Reveal ayah", systemImage: "eye")
+                                .foregroundStyle(.tint).padding()
+                                .frame(maxWidth: .infinity)
+                                .background(.quaternary, in: RoundedRectangle(cornerRadius: 16))
+                        }
+                    }.contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint(visible ? "Hide ayah" : "Show full ayah")
+            }
+            Divider().padding(.top, 8)
+        }
+    }
+
+    private func arabic(_ text: String) -> some View {
+        Text(verbatim: text)
+            .font(.custom("ScheherazadeNew-Regular", size: CGFloat(fontSize), relativeTo: .body))
+            .lineSpacing(8)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .environment(\.layoutDirection, .rightToLeft)
+    }
+}

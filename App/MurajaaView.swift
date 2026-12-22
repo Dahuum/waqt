@@ -56,6 +56,11 @@ struct MurajaaRoot: View {
                 else { Button("Retry opening plan") { store.load() } }
             }
             .tabItem { Label("My Quran", systemImage: "square.grid.3x3") }.tag(1)
+            NavigationStack {
+                if store.loaded { QuranLibrary() }
+                else { Button("Retry opening plan") { store.load() } }
+            }
+            .tabItem { Label("Read", systemImage: "text.book.closed") }.tag(3)
             ContentView()
                 .tabItem { Label("Salat", systemImage: "moon.stars") }.tag(2)
         }
@@ -126,7 +131,7 @@ private struct ReviewToday: View {
                         .primaryRecitationStyle().buttonBorderShape(.capsule)
                     }.padding(.vertical, 8)
                 } footer: {
-                    Text("Moroccan Warsh · Use your own mushaf. Choose a different passage in My Quran.")
+                    Text("Moroccan Warsh · Choose another thumn in My Quran or open Read to find a surah.")
                 }
 
                 if plan.nextSpot != nil {
@@ -155,7 +160,7 @@ private struct ReviewToday: View {
                 }
             }
         }
-        .navigationTitle("Muraja’a")
+        .navigationTitle("Awdah")
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 NavigationLink { ReviewGuide() } label: {
@@ -189,6 +194,7 @@ private struct SpotCheck: View {
                 Section("Hizb \(p.hizb) of 60") {
                     Text("Recite from the start of this thumn for a few ayat, then check your mushaf.")
                     PassageTitle(passage: p)
+                    NavigationLink("Check in the reader") { QuranReader(passage: p) }
                 }
                 Section {
                     ForEach(Recall.allCases, id: \.self) { grade in
@@ -233,7 +239,12 @@ private struct Recitation: View {
                     if let trouble = previous?.difficulty {
                         Text("Last difficult ayah · \(Passage.reference(trouble))")
                     }
-                    Text("Try from memory. Check your mushaf, cover the page and repeat. Mark Firm once you can recite the whole thumn cleanly.")
+                    NavigationLink {
+                        QuranReader(passage: passage, start: verse)
+                    } label: {
+                        Label("Practice with hidden ayat", systemImage: "eye.slash")
+                    }
+                    Text("Try from memory, then tap to check. Mark Firm once you can recite the whole thumn cleanly.")
                 }
             }
             Section {
@@ -443,10 +454,11 @@ private struct ReviewGuide: View {
                 Text("Each week · Recite to a friend, family member or teacher. A listener’s confirmation stays in your history even if you revisit a difficult section later.")
             }
             Section("Privacy") {
-                Text("Use your own mushaf. No microphone or account is needed. Your review history stays on this device and is excluded from backups. Deleting the app removes it.")
+                Text("The reader works offline. No microphone or account is needed. Your review history stays on this device and is excluded from backups. Deleting the app removes it.")
             }
             Section("Moroccan Warsh") {
-                Text("Surah names and thumn boundaries adapted from the Moroccan Muhammadi dataset v1.0.0, © 2026 Noureddine El-Ahmadi. Check against your printed copy.")
+                Text("Verse text preserved, with names and thumn boundaries adapted from the Moroccan Muhammadi dataset v1.0.0, © 2026 Noureddine El-Ahmadi. This reader reflows the text. Check against your printed copy.")
+                Text("Scheherazade New © 1994–2026 SIL Global. SIL Open Font License 1.1.")
                 Link("Source data", destination: URL(string: "https://github.com/smartmaker-devs/nuralhifz-data")!)
                 Link("CC BY 4.0", destination: URL(string: "https://creativecommons.org/licenses/by/4.0/")!)
             }

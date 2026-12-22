@@ -36,6 +36,7 @@ struct MurajaaPlan: Codable {
     private(set) var prayers: [PrayerLog] = []
     private(set) var bookmarks: [Int: Int] = [:]
     private(set) var active: Int?
+    var readingPlace: Int?
 
     var nextSpot: Passage? {
         spots.first { samples[$0] == nil && reviews[$0] == nil }.map(Passage.init)
