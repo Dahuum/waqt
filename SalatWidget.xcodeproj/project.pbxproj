@@ -16,6 +16,10 @@
 		DACABF004000000000000000 /* VoiceFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE004000000000000000 /* VoiceFiles.swift */; };
 		DACABF004100000000000000 /* PracticeAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE004100000000000000 /* PracticeAudio.swift */; };
 		DACABF004200000000000000 /* VoicePractice.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE004200000000000000 /* VoicePractice.swift */; };
+		DACABF004300000000000000 /* RecitationTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE004300000000000000 /* RecitationTracker.swift */; };
+		DACABF004400000000000000 /* RecitationArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE004400000000000000 /* RecitationArt.swift */; };
+		DACABF004500000000000000 /* LiveInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE004500000000000000 /* LiveInput.swift */; };
+		DACABF004600000000000000 /* LiveRecitation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE004600000000000000 /* LiveRecitation.swift */; };
 		DACABF000200000000000000 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE000200000000000000 /* ContentView.swift */; };
 		DACABF000300000000000000 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE000300000000000000 /* SettingsView.swift */; };
 		DACABF000400000000000000 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE000400000000000000 /* LocationManager.swift */; };
@@ -28,9 +32,15 @@
 		DACABF000B00000000000000 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE000D00000000000000 /* Assets.xcassets */; };
 		DACABF000C00000000000000 /* adhan.caf in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE000E00000000000000 /* adhan.caf */; };
 		DACABF003600000000000000 /* Warsh.txt in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE003600000000000000 /* Warsh.txt */; };
+		DACABF004700000000000000 /* QuranASR.onnx in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE004700000000000000 /* QuranASR.onnx */; };
+		DACABF004800000000000000 /* QuranTokens.txt in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE004800000000000000 /* QuranTokens.txt */; };
+		DACABF004900000000000000 /* QuranASR-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE004900000000000000 /* QuranASR-LICENSE.txt */; };
+		DACABF005000000000000000 /* Sherpa-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE005000000000000000 /* Sherpa-LICENSE.txt */; };
+		DACABF005100000000000000 /* ONNXRuntime-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE005100000000000000 /* ONNXRuntime-LICENSE.txt */; };
 		DACABF003700000000000000 /* ScheherazadeNew-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE003700000000000000 /* ScheherazadeNew-Regular.ttf */; };
 		DACABF003800000000000000 /* ScheherazadeNew-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE003800000000000000 /* ScheherazadeNew-OFL.txt */; };
 		DACABF000D00000000000000 /* Adhan in Frameworks */ = {isa = PBXBuildFile; productRef = DACA5C000100000000000000 /* Adhan */; };
+		DACABF005200000000000000 /* sherpa-onnx in Frameworks */ = {isa = PBXBuildFile; productRef = DACA5C000300000000000000 /* sherpa-onnx */; };
 		DACABF000E00000000000000 /* SalatWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DACAFE001000000000000000 /* SalatWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		DACABF001100000000000000 /* SalatWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE001100000000000000 /* SalatWidgetBundle.swift */; };
 		DACABF001200000000000000 /* SalatWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE001200000000000000 /* SalatWidget.swift */; };
@@ -90,6 +100,10 @@
 		DACAFE004000000000000000 /* VoiceFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceFiles.swift; sourceTree = "<group>"; };
 		DACAFE004100000000000000 /* PracticeAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeAudio.swift; sourceTree = "<group>"; };
 		DACAFE004200000000000000 /* VoicePractice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoicePractice.swift; sourceTree = "<group>"; };
+		DACAFE004300000000000000 /* RecitationTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecitationTracker.swift; sourceTree = "<group>"; };
+		DACAFE004400000000000000 /* RecitationArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecitationArt.swift; sourceTree = "<group>"; };
+		DACAFE004500000000000000 /* LiveInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveInput.swift; sourceTree = "<group>"; };
+		DACAFE004600000000000000 /* LiveRecitation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveRecitation.swift; sourceTree = "<group>"; };
 		DACAFE000200000000000000 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		DACAFE000300000000000000 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		DACAFE000400000000000000 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
@@ -104,6 +118,11 @@
 		DACAFE000D00000000000000 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DACAFE000E00000000000000 /* adhan.caf */ = {isa = PBXFileReference; lastKnownFileType = text; path = adhan.caf; sourceTree = "<group>"; };
 		DACAFE003600000000000000 /* Warsh.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Warsh.txt; sourceTree = "<group>"; };
+		DACAFE004700000000000000 /* QuranASR.onnx */ = {isa = PBXFileReference; lastKnownFileType = file; path = QuranASR.onnx; sourceTree = "<group>"; };
+		DACAFE004800000000000000 /* QuranTokens.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = QuranTokens.txt; sourceTree = "<group>"; };
+		DACAFE004900000000000000 /* QuranASR-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = QuranASR-LICENSE.txt; sourceTree = "<group>"; };
+		DACAFE005000000000000000 /* Sherpa-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Sherpa-LICENSE.txt; sourceTree = "<group>"; };
+		DACAFE005100000000000000 /* ONNXRuntime-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = ONNXRuntime-LICENSE.txt; sourceTree = "<group>"; };
 		DACAFE003700000000000000 /* ScheherazadeNew-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = ScheherazadeNew-Regular.ttf; sourceTree = "<group>"; };
 		DACAFE003800000000000000 /* ScheherazadeNew-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = ScheherazadeNew-OFL.txt; sourceTree = "<group>"; };
 		DACAFE000F00000000000000 /* SalatWidget.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SalatWidget.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -132,6 +151,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				DACABF000D00000000000000 /* Adhan in Frameworks */,
+				DACABF005200000000000000 /* sherpa-onnx in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -169,6 +189,10 @@
 				DACAFE004000000000000000 /* VoiceFiles.swift */,
 				DACAFE004100000000000000 /* PracticeAudio.swift */,
 				DACAFE004200000000000000 /* VoicePractice.swift */,
+				DACAFE004300000000000000 /* RecitationTracker.swift */,
+				DACAFE004400000000000000 /* RecitationArt.swift */,
+				DACAFE004500000000000000 /* LiveInput.swift */,
+				DACAFE004600000000000000 /* LiveRecitation.swift */,
 				DACAFE000200000000000000 /* ContentView.swift */,
 				DACAFE000300000000000000 /* SettingsView.swift */,
 				DACAFE000400000000000000 /* LocationManager.swift */,
@@ -212,6 +236,11 @@
 				DACAFE000D00000000000000 /* Assets.xcassets */,
 				DACAFE000E00000000000000 /* adhan.caf */,
 				DACAFE003600000000000000 /* Warsh.txt */,
+				DACAFE004700000000000000 /* QuranASR.onnx */,
+				DACAFE004800000000000000 /* QuranTokens.txt */,
+				DACAFE004900000000000000 /* QuranASR-LICENSE.txt */,
+				DACAFE005000000000000000 /* Sherpa-LICENSE.txt */,
+				DACAFE005100000000000000 /* ONNXRuntime-LICENSE.txt */,
 				DACAFE003700000000000000 /* ScheherazadeNew-Regular.ttf */,
 				DACAFE003800000000000000 /* ScheherazadeNew-OFL.txt */,
 			);
@@ -263,6 +292,7 @@
 			name = SalatWidget;
 			packageProductDependencies = (
 				DACA5C000100000000000000 /* Adhan */,
+				DACA5C000300000000000000 /* sherpa-onnx */,
 			);
 			productName = SalatWidget;
 			productReference = DACAFE000F00000000000000 /* SalatWidget.app */;
@@ -317,6 +347,7 @@
 			mainGroup = DACA6A000100000000000000;
 			packageReferences = (
 				DACA5B000100000000000000 /* XCRemoteSwiftPackageReference "adhan-swift" */,
+				DACA5B000200000000000000 /* XCRemoteSwiftPackageReference "sherpa-onnx" */,
 			);
 			productRefGroup = DACA6A000600000000000000 /* Products */;
 			projectDirPath = "";
@@ -336,6 +367,11 @@
 				DACABF000B00000000000000 /* Assets.xcassets in Resources */,
 				DACABF000C00000000000000 /* adhan.caf in Resources */,
 				DACABF003600000000000000 /* Warsh.txt in Resources */,
+				DACABF004700000000000000 /* QuranASR.onnx in Resources */,
+				DACABF004800000000000000 /* QuranTokens.txt in Resources */,
+				DACABF004900000000000000 /* QuranASR-LICENSE.txt in Resources */,
+				DACABF005000000000000000 /* Sherpa-LICENSE.txt in Resources */,
+				DACABF005100000000000000 /* ONNXRuntime-LICENSE.txt in Resources */,
 				DACABF003700000000000000 /* ScheherazadeNew-Regular.ttf in Resources */,
 				DACABF003800000000000000 /* ScheherazadeNew-OFL.txt in Resources */,
 			);
@@ -365,6 +401,10 @@
 				DACABF004000000000000000 /* VoiceFiles.swift in Sources */,
 				DACABF004100000000000000 /* PracticeAudio.swift in Sources */,
 				DACABF004200000000000000 /* VoicePractice.swift in Sources */,
+				DACABF004300000000000000 /* RecitationTracker.swift in Sources */,
+				DACABF004400000000000000 /* RecitationArt.swift in Sources */,
+				DACABF004500000000000000 /* LiveInput.swift in Sources */,
+				DACABF004600000000000000 /* LiveRecitation.swift in Sources */,
 				DACABF000200000000000000 /* ContentView.swift in Sources */,
 				DACABF000300000000000000 /* SettingsView.swift in Sources */,
 				DACABF000400000000000000 /* LocationManager.swift in Sources */,
@@ -550,6 +590,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = ("$(inherited)", "-framework", CoreML, "-framework", Accelerate, "-lc++",);
 				PRODUCT_BUNDLE_IDENTIFIER = com.dahuum.salatwidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -574,6 +615,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = ("$(inherited)", "-framework", CoreML, "-framework", Accelerate, "-lc++",);
 				PRODUCT_BUNDLE_IDENTIFIER = com.dahuum.salatwidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -674,6 +716,14 @@
 				minimumVersion = 1.0.0;
 			};
 		};
+		DACA5B000200000000000000 /* XCRemoteSwiftPackageReference "sherpa-onnx" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/k2-fsa/sherpa-onnx";
+			requirement = {
+				kind = exactVersion;
+				version = 2.0.4;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -686,6 +736,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = DACA5B000100000000000000 /* XCRemoteSwiftPackageReference "adhan-swift" */;
 			productName = Adhan;
+		};
+		DACA5C000300000000000000 /* sherpa-onnx */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DACA5B000200000000000000 /* XCRemoteSwiftPackageReference "sherpa-onnx" */;
+			productName = "sherpa-onnx";
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

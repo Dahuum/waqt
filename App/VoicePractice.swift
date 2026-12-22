@@ -100,7 +100,7 @@ struct VoiceLibrary: View {
     }
 }
 
-private struct AttemptList: View {
+struct AttemptList: View {
     let passage: Passage
     @StateObject private var audio = PracticeAudio()
     @State private var clips: [Clip] = []

@@ -224,6 +224,7 @@ private struct Recitation: View {
     var prayerMode = false
     @State private var prayer = "Sunnah"
     @State private var selectedVerse: Int?
+    @State private var live = false
 
     var body: some View {
         let previous = store.plan.reviews[passage.id]
@@ -242,6 +243,13 @@ private struct Recitation: View {
                     if let trouble = previous?.difficulty {
                         Text("Last difficult ayah · \(Passage.reference(trouble))")
                     }
+                    if WarshText.bundled != nil {
+                        Button { live = true } label: {
+                            Label("Live recitation", systemImage: "waveform")
+                                .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
+                        }
+                        .primaryRecitationStyle().buttonBorderShape(.capsule)
+                    }
                     NavigationLink {
                         QuranReader(passage: passage, start: verse, voicePractice: true)
                     } label: {
@@ -249,6 +257,17 @@ private struct Recitation: View {
                     }
                     Text("Try from memory, then tap to check. Mark Firm once you can recite the whole thumn cleanly.")
                 }
+            }
+            if !prayerMode, let checks = store.plan.liveChecks?[passage.id], !checks.isEmpty {
+                Section {
+                    ForEach(checks, id: \.self) { id in
+                        Button(Passage.reference(id)) {
+                            selectedVerse = id
+                            live = true
+                        }
+                    }
+                } header: { Text("Hints and possible gaps") }
+                footer: { Text("Tap to retry. Mark the full thumn Firm to clear these reminders.") }
             }
             Section {
                 Picker("Ayah", selection: $selectedVerse) {
@@ -273,6 +292,11 @@ private struct Recitation: View {
                     }
                 }
             } header: { Text(prayerMode ? "How did the full thumn go?" : "Rate this thumn") }
+        }
+        .fullScreenCover(isPresented: $live) {
+            if let corpus = WarshText.bundled {
+                LiveRecitation(passage: passage, start: verse, corpus: corpus)
+            }
         }
         .navigationTitle(prayerMode ? "After prayer" : "Recite")
         .navigationBarTitleDisplayMode(.inline)
@@ -458,6 +482,11 @@ private struct ReviewGuide: View {
             }
             Section("Privacy") {
                 Text("The reader works offline. Only optional voice practice uses the microphone. Recordings and review history stay on this device and are excluded from backups. Deleting the app removes both.")
+            }
+            Section("Live recitation") {
+                Text("Recognition runs on your device. Tap the bulb for a hint. Check gold words against your mushaf. Tracking may miss a word or mishear a correct recitation. Only you and your listener grade your hifz.")
+                Link("Quran ASR Tiny · Abdou (MIT)", destination: URL(string: "https://huggingface.co/Abdou/quran-asr-tiny")!)
+                Text("Powered by sherpa-onnx and ONNX Runtime.")
             }
             Section("Moroccan Warsh") {
                 Text("Verse text preserved, with names and thumn boundaries adapted from the Moroccan Muhammadi dataset v1.0.0, © 2026 Noureddine El-Ahmadi. This reader reflows the text. Check against your printed copy.")

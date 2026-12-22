@@ -7,6 +7,8 @@ final class PracticeAudio: ObservableObject {
     static let limit: TimeInterval = 600
     private let session = AVAudioSession.sharedInstance()
     private let files = VoiceFiles.local
+    private var live: LiveInput?
+    private var sessionID = UUID()
     private var recorder: AVAudioRecorder?
     private var player: AVAudioPlayer?
     private var task: Task<Void, Never>?
@@ -20,7 +22,8 @@ final class PracticeAudio: ObservableObject {
     @Published private(set) var permissionDenied = false
     @Published var issue: String?
 
-    func requestRecording(in passage: Passage) {
+    func requestRecording(in passage: Passage, save: Bool = true,
+                          follow: ((String) -> Void)? = nil) {
         guard !requesting, !recording, playing == nil else { return }
         permissionDenied = false
         requesting = true
@@ -51,7 +54,48 @@ final class PracticeAudio: ObservableObject {
             }
             // The permission sheet may still be dismissing. Never start in the background.
             guard UIApplication.shared.applicationState == .active else { return }
-            self.start(passage)
+            if let follow {
+                self.startLive(passage, save: save, follow: follow)
+            } else {
+                self.start(passage)
+            }
+        }
+    }
+
+    func resetWindow() { live?.resetWindow() }
+
+    private func startLive(_ passage: Passage, save: Bool, follow: @escaping (String) -> Void) {
+        let token = UUID()
+        sessionID = token
+        var draft: URL?
+        do {
+            if save { draft = try files.newDraft(in: passage) }
+            try session.setCategory(.record, mode: .measurement)
+            try? session.setPreferredSampleRate(48000)
+            try session.setActive(true)
+            let capture = try LiveInput { [weak self] event in
+                Task { @MainActor [weak self] in
+                    guard let self, self.sessionID == token, self.recording else { return }
+                    switch event {
+                    case .hypothesis(let text):
+                        follow(text)
+                    case .meter(let elapsed, let power):
+                        self.seconds = elapsed
+                        self.level = power
+                        if elapsed >= Self.limit { self.stop() }
+                    case .failed:
+                        self.stop()
+                        self.issue = "Live recitation stopped. Check storage and your microphone."
+                    }
+                }
+            }
+            try capture.start(draft: draft)
+            live = capture
+            recording = true
+        } catch {
+            if let draft { try? FileManager.default.removeItem(at: draft) }
+            deactivate()
+            issue = "Couldn’t start live recitation. Check your microphone, storage and any previous draft."
         }
     }
 
@@ -145,7 +189,10 @@ final class PracticeAudio: ObservableObject {
         task?.cancel()
         requesting = false
         timer?.cancel()
-        guard recorder != nil || player != nil else { return }
+        guard recorder != nil || player != nil || live != nil else { return }
+        sessionID = UUID()
+        live?.stop()
+        live = nil
         recorder?.stop()
         recorder = nil
         player?.stop()

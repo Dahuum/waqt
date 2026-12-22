@@ -54,14 +54,48 @@ Recordings are mono AAC, limited to ten minutes, stored in the app's private
 Application Support/VoicePractice directory and excluded from backups. Leaving
 practice, opening the ayah jump sheet or losing app activity stops capture.
 Recording is separate from self-grading, listener confirmation and prayer logging.
-There is no speech recognition or automatic grading.
+Regular voice practice records only. Live recognition is a separate opt-in mode.
 
 On an iPhone, test declining microphone access, enabling it in Settings, making
 three takes, switching between first and latest, seeking, interruption, locking
 the screen, reopening drafts, and deleting clips. Check that the prayer journal
 and standalone reader never prompt for microphone access.
 
-Run the planner, reader and file storage checks on a machine with Swift:
+## Live recitation (experimental)
+
+Open Today → Start reciting → Live recitation. Select an ayah before opening
+to start there. Tap the microphone and recite the selected thumn. The bulb
+reveals one word. The repeat arrow resets the current ayah. Use the menu to
+navigate if the tracker loses its place. Reduce Motion removes the moving
+effects. The session never marks a passage Firm or certifies a listener.
+
+Recognition runs locally. One AVAudioEngine tap feeds a six-second sliding
+window and an optional AAC draft. A busy decoder drops redundant windows
+without stopping recording. Existing drafts block another save until kept or
+discarded. The mic stops on exit, interruption, loss of app activity or after
+ten minutes. No speech service, network, transcript log or cloud model is used.
+
+The tracker matches normalized letters against the expected words in the
+current thumn, but always renders the bundled Warsh text. It may respond in
+bursts, especially during elongated sounds. Gold marks indicate hints or
+possible gaps after repeated results. They can be false positives. The app
+stores ayah references for retry until the user grades the thumn Firm.
+This is not a pronunciation, Tajweed or correctness assessment.
+
+- [Quran ASR Tiny](https://huggingface.co/Abdou/quran-asr-tiny/tree/a291b33fd5a31cc4f212363ee1ba2d56d9710b49)
+  © 2026 Abdou, [MIT](Resources/QuranASR-LICENSE.txt). The original
+  `model.int8.onnx` and `tokens.txt` are renamed to `QuranASR.onnx` and
+  `QuranTokens.txt`. Model SHA-256
+  `58de6db034bb4f6516b3bc1c68e7a0ac4e77abffe603a550ee87b39dcd0c7ac6`.
+- [sherpa-onnx 2.0.4](https://github.com/k2-fsa/sherpa-onnx/tree/v2.0.4)
+  ([Apache 2.0](Resources/Sherpa-LICENSE.txt)), with ONNX Runtime 1.28.2
+  ([MIT](Resources/ONNXRuntime-LICENSE.txt)). Linked only in the main app.
+
+On device, try Al-Fatiha in airplane mode. Check silence, repetition, a skipped
+word, resuming mid-thumn, scrolling on long ayat, recording playback, and a
+second attempt while a draft exists. Compare against your own mushaf.
+
+Run the planner, reader, tracker and file storage checks on a machine with Swift:
 
 ```sh
 swiftc App/MushafIndex.swift App/MurajaaPlan.swift Tests/MurajaaChecks.swift -o /tmp/murajaa-checks
@@ -70,6 +104,8 @@ swiftc App/MushafIndex.swift App/MurajaaPlan.swift App/WarshText.swift Tests/Rea
 /tmp/reader-checks
 swiftc App/MushafIndex.swift App/VoiceFiles.swift Tests/VoiceChecks.swift -o /tmp/voice-checks
 /tmp/voice-checks
+swiftc App/MushafIndex.swift App/WarshText.swift App/MurajaaPlan.swift App/RecitationTracker.swift Tests/LiveChecks.swift -o /tmp/live-checks
+/tmp/live-checks
 ```
 
 The app targets iOS 16+ and uses [Adhan-swift](https://github.com/batoulapps/adhan-swift) (MIT).
@@ -77,7 +113,7 @@ The app targets iOS 16+ and uses [Adhan-swift](https://github.com/batoulapps/adh
 ## Open & run
 
 1. Open `SalatWidget.xcodeproj` in Xcode. Swift Package Manager resolves
-   Adhan-swift automatically on first open (needs network once).
+   Adhan-swift, sherpa-onnx and ONNX Runtime on first open (needs network once).
 2. Select a **Development Team** for both targets so Xcode can sign them:
    - Select the project → **SalatWidget** target → *Signing & Capabilities* → pick your Team.
    - Repeat for the **SalatWidgetExtension** target.

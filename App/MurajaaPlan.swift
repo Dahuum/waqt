@@ -37,6 +37,15 @@ struct MurajaaPlan: Codable {
     private(set) var bookmarks: [Int: Int] = [:]
     private(set) var active: Int?
     var readingPlace: Int?
+    private(set) var liveChecks: [Int: [Int]]?
+
+    mutating func noteChecks(_ verses: [Int], for passage: Passage) {
+        let valid = verses.filter { (passage.first...passage.last).contains($0) }
+        guard !valid.isEmpty else { return }
+        var saved = liveChecks ?? [:]
+        saved[passage.id] = Set((saved[passage.id] ?? []) + valid).sorted()
+        liveChecks = saved
+    }
 
     var nextSpot: Passage? {
         spots.first { samples[$0] == nil && reviews[$0] == nil }.map(Passage.init)
@@ -72,6 +81,7 @@ struct MurajaaPlan: Codable {
             guard reviews[passage.id]?.grade == .firm else { return }
             prayers.append(PrayerLog(id: UUID(), passage: passage.id, prayer: prayer, review: review))
         } else {
+            if grade == .firm { liveChecks?[passage.id] = nil }
             bookmarks[passage.id] = nil
             if active == passage.id { active = nil }
         }
