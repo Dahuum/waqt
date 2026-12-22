@@ -149,6 +149,9 @@ private struct ReviewToday: View {
                     }
                 }
                 Section("After reciting") {
+                    NavigationLink { VoiceLibrary() } label: {
+                        Label("My recordings", systemImage: "waveform")
+                    }
                     NavigationLink { PrayerJournal() } label: {
                         Label("After prayer", systemImage: "moon")
                     }
@@ -240,7 +243,7 @@ private struct Recitation: View {
                         Text("Last difficult ayah · \(Passage.reference(trouble))")
                     }
                     NavigationLink {
-                        QuranReader(passage: passage, start: verse)
+                        QuranReader(passage: passage, start: verse, voicePractice: true)
                     } label: {
                         Label("Practice with hidden ayat", systemImage: "eye.slash")
                     }
@@ -454,7 +457,7 @@ private struct ReviewGuide: View {
                 Text("Each week · Recite to a friend, family member or teacher. A listener’s confirmation stays in your history even if you revisit a difficult section later.")
             }
             Section("Privacy") {
-                Text("The reader works offline. No microphone or account is needed. Your review history stays on this device and is excluded from backups. Deleting the app removes it.")
+                Text("The reader works offline. Only optional voice practice uses the microphone. Recordings and review history stay on this device and are excluded from backups. Deleting the app removes both.")
             }
             Section("Moroccan Warsh") {
                 Text("Verse text preserved, with names and thumn boundaries adapted from the Moroccan Muhammadi dataset v1.0.0, © 2026 Noureddine El-Ahmadi. This reader reflows the text. Check against your printed copy.")

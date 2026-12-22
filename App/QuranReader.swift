@@ -60,6 +60,7 @@ struct QuranReader: View {
     @State private var revealed: Set<Int> = []
     @State private var showJump = false
     private let passage: Passage?
+    private let voicePractice: Bool
     private let verses: ClosedRange<Int>
     private let start: Int
 
@@ -68,10 +69,12 @@ struct QuranReader: View {
         self.verses = range
         self.start = start ?? range.lowerBound
         passage = nil
+        voicePractice = false
         _mode = State(initialValue: .read)
     }
 
-    init(passage: Passage, start: Int? = nil) {
+    init(passage: Passage, start: Int? = nil, voicePractice: Bool = false) {
+        self.voicePractice = voicePractice
         self.passage = passage
         verses = passage.first...passage.last
         self.start = start ?? passage.first
@@ -92,6 +95,11 @@ struct QuranReader: View {
                 .pickerStyle(.segmented).padding(.horizontal).padding(.vertical, 8)
                 .onChange(of: mode) { _ in revealed.removeAll() }
                 reader(corpus)
+                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                        if voicePractice, let passage {
+                            VoicePracticeBar(passage: passage, readerCovered: showJump).id(passage.id)
+                        }
+                    }
             } else {
                 Text("The Warsh text couldn’t be loaded. Please use your printed mushaf.")
                     .padding()

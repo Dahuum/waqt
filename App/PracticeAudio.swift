@@ -1,0 +1,208 @@
+import AVFoundation
+import SwiftUI
+import UIKit
+
+@MainActor
+final class PracticeAudio: ObservableObject {
+    static let limit: TimeInterval = 600
+    private let session = AVAudioSession.sharedInstance()
+    private let files = VoiceFiles.local
+    private var recorder: AVAudioRecorder?
+    private var player: AVAudioPlayer?
+    private var task: Task<Void, Never>?
+    private var timer: Task<Void, Never>?
+    @Published private(set) var recording = false
+    @Published private(set) var requesting = false
+    @Published private(set) var playing: VoiceTake?
+    @Published private(set) var paused = false
+    @Published private(set) var seconds: TimeInterval = 0
+    @Published private(set) var level: Float = 0
+    @Published private(set) var permissionDenied = false
+    @Published var issue: String?
+
+    func requestRecording(in passage: Passage) {
+        guard !requesting, !recording, playing == nil else { return }
+        permissionDenied = false
+        requesting = true
+        task = Task { [weak self] in
+            let allowed: Bool
+            if #available(iOS 17, *) {
+                allowed = await AVAudioApplication.requestRecordPermission()
+            } else {
+                allowed = await withCheckedContinuation { response in
+                    AVAudioSession.sharedInstance().requestRecordPermission { response.resume(returning: $0) }
+                }
+            }
+            guard let self, !Task.isCancelled else { return }
+            // Allow a short interval for dismissal of the system permission dialog.
+            // Going to the background or leaving the reader cancels this task.
+            if allowed {
+                for _ in 0..<10 {
+                    guard UIApplication.shared.applicationState == .inactive else { break }
+                    do { try await Task.sleep(nanoseconds: 80_000_000) } catch { return }
+                }
+            }
+            guard !Task.isCancelled else { return }
+            self.requesting = false
+            guard allowed else {
+                self.permissionDenied = true
+                self.issue = "Allow microphone access in Settings to record. You can still practice without it."
+                return
+            }
+            // The permission sheet may still be dismissing. Never start in the background.
+            guard UIApplication.shared.applicationState == .active else { return }
+            self.start(passage)
+        }
+    }
+
+    private func start(_ passage: Passage) {
+        var newFile: URL?
+        do {
+            let url = try files.newDraft(in: passage)
+            newFile = url
+            try session.setCategory(.record, mode: .default)
+            try session.setActive(true)
+            let input = try AVAudioRecorder(url: url, settings: [
+                AVFormatIDKey: kAudioFormatMPEG4AAC,
+                AVSampleRateKey: 44100,
+                AVNumberOfChannelsKey: 1,
+                AVEncoderBitRateKey: 64000
+            ])
+            input.isMeteringEnabled = true
+            guard input.record(forDuration: Self.limit) else { throw CocoaError(.fileWriteUnknown) }
+            recorder = input
+            recording = true
+            monitor()
+        } catch {
+            if let newFile { try? FileManager.default.removeItem(at: newFile) }
+            deactivate()
+            issue = "Couldn’t start recording. Check your microphone and available storage."
+        }
+    }
+
+    func play(_ take: VoiceTake, in passage: Passage) {
+        if let player, playing == take {
+            if paused {
+                do {
+                    try session.setActive(true)
+                    guard player.play() else { throw CocoaError(.fileReadUnknown) }
+                    paused = false
+                    monitor()
+                } catch {
+                    stop()
+                    issue = "Couldn’t resume playback."
+                }
+            } else {
+                timer?.cancel()
+                player.pause()
+                paused = true
+                deactivate()
+            }
+            return
+        }
+        stop()
+        do {
+            let output = try AVAudioPlayer(contentsOf: files.url(for: take, in: passage))
+            try session.setCategory(.playback, mode: .spokenAudio)
+            try session.setActive(true)
+            guard output.play() else { throw CocoaError(.fileReadCorruptFile) }
+            player = output
+            playing = take
+            monitor()
+        } catch {
+            deactivate()
+            issue = "Couldn’t play this attempt. Check your audio output or try recording again."
+        }
+    }
+
+    func seek(to position: TimeInterval) {
+        guard let player else { return }
+        player.currentTime = min(max(position, 0), player.duration)
+        seconds = player.currentTime
+    }
+
+    private func monitor() {
+        timer?.cancel()
+        timer = Task { [weak self] in
+            while !Task.isCancelled {
+                do { try await Task.sleep(nanoseconds: 125_000_000) } catch { return }
+                guard let self else { return }
+                if let input = self.recorder, input.isRecording {
+                    input.updateMeters()
+                    self.level = max(0, min(1, (input.averagePower(forChannel: 0) + 55) / 55))
+                    self.seconds = input.currentTime
+                } else if let output = self.player, output.isPlaying {
+                    self.seconds = output.currentTime
+                } else {
+                    self.stop()
+                    return
+                }
+            }
+        }
+    }
+
+    func stop() {
+        task?.cancel()
+        requesting = false
+        timer?.cancel()
+        guard recorder != nil || player != nil else { return }
+        recorder?.stop()
+        recorder = nil
+        player?.stop()
+        player = nil
+        recording = false
+        playing = nil
+        paused = false
+        seconds = 0
+        level = 0
+        deactivate()
+    }
+
+    private func deactivate() {
+        try? session.setActive(false, options: .notifyOthersOnDeactivation)
+    }
+}
+
+/// Attach only to the view that owns the microphone or player.
+private struct AudioLifecycle: ViewModifier {
+    @ObservedObject var audio: PracticeAudio
+    @Environment(\.scenePhase) private var phase
+
+    func body(content: Content) -> some View {
+        content
+            .onDisappear { audio.stop() }
+            .onChange(of: phase) { newPhase in
+                // Permission dialogs briefly make a scene inactive.
+                if newPhase == .background || (newPhase == .inactive && !audio.requesting) {
+                    audio.stop()
+                }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { _ in
+                audio.stop()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.routeChangeNotification)) { event in
+                if let reason = event.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,
+                   reason == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue {
+                    audio.stop()
+                }
+            }
+            .alert("Voice practice", isPresented: Binding(
+                get: { audio.issue != nil }, set: { if !$0 { audio.issue = nil } }
+            )) {
+                if audio.permissionDenied {
+                    Button("Open Settings") {
+                        if let url = URL(string: UIApplication.openSettingsURLString) {
+                            UIApplication.shared.open(url)
+                        }
+                    }
+                }
+                Button("OK", role: .cancel) {}
+            } message: { Text(audio.issue ?? "") }
+    }
+}
+
+extension View {
+    func audioLifecycle(_ audio: PracticeAudio) -> some View {
+        modifier(AudioLifecycle(audio: audio))
+    }
+}

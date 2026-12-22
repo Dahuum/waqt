@@ -2,8 +2,7 @@
 
 The app opens on a private, offline Moroccan Warsh review pilot. **Today** suggests
 one thumn per sitting. **My Quran** lets you pick any of the 30 juz and 60 hizb.
-**Read** opens the offline Warsh reader. **Salat** keeps the existing prayer schedule, settings and widgets. No sign-in,
-microphone, location or notification permission is needed for review. Prayer
+**Read** opens the offline Warsh reader. **Salat** keeps the existing prayer schedule, settings and widgets. Review works without signing in or granting permissions. Only optional voice recording asks for microphone access. Prayer
 calculations are local. The Salat tab uses Apple geocoding for city names.
 
 ## Personal pilot
@@ -43,13 +42,34 @@ Check against a Moroccan copy and review with a teacher before distribution.
 Arabic text uses [Scheherazade New](https://github.com/google/fonts/tree/main/ofl/scheherazadenew)
 © 1994–2026 SIL Global, [SIL OFL 1.1](Resources/ScheherazadeNew-OFL.txt).
 
-Run the planner and reader checks on a machine with Swift:
+## Voice practice
+
+Open a full thumn from Today or My Quran → Practice with hidden ayat → Record.
+Stop to create a draft, then listen, seek, discard or keep it. Each thumn retains
+a first and latest saved take, plus at most one pending draft. Keeping a third
+attempt asks before replacing the latest. Today → My recordings lists all takes
+and allows deletion. Removing the first makes the surviving take the new baseline.
+
+Recordings are mono AAC, limited to ten minutes, stored in the app's private
+Application Support/VoicePractice directory and excluded from backups. Leaving
+practice, opening the ayah jump sheet or losing app activity stops capture.
+Recording is separate from self-grading, listener confirmation and prayer logging.
+There is no speech recognition or automatic grading.
+
+On an iPhone, test declining microphone access, enabling it in Settings, making
+three takes, switching between first and latest, seeking, interruption, locking
+the screen, reopening drafts, and deleting clips. Check that the prayer journal
+and standalone reader never prompt for microphone access.
+
+Run the planner, reader and file storage checks on a machine with Swift:
 
 ```sh
 swiftc App/MushafIndex.swift App/MurajaaPlan.swift Tests/MurajaaChecks.swift -o /tmp/murajaa-checks
 /tmp/murajaa-checks
 swiftc App/MushafIndex.swift App/MurajaaPlan.swift App/WarshText.swift Tests/ReaderChecks.swift -o /tmp/reader-checks
 /tmp/reader-checks
+swiftc App/MushafIndex.swift App/VoiceFiles.swift Tests/VoiceChecks.swift -o /tmp/voice-checks
+/tmp/voice-checks
 ```
 
 The app targets iOS 16+ and uses [Adhan-swift](https://github.com/batoulapps/adhan-swift) (MIT).
