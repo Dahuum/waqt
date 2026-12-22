@@ -35,16 +35,25 @@ git pull --ff-only origin main
 ./Scripts/archive.sh
 ```
 
-The script runs the checks, allows Xcode to update automatic provisioning, verifies the signed app and extension, and opens the archive locally. It does not upload. The default build is 2. If that build has already been uploaded for this version, run the script with a higher unused build number, for example `BUILD_NUMBER=3 ./Scripts/archive.sh`. You can also select **SalatWidget → Any iOS Device → Product → Archive** in Xcode.
+The script runs the checks, prepares the store materials, allows Xcode to update automatic provisioning, verifies the signed app and extension, and opens the archive locally. It does not upload. The default build is 2. If that build has already been uploaded for this version, run the script with a higher unused build number, for example `BUILD_NUMBER=3 ./Scripts/archive.sh`. You can also select **SalatWidget → Any iOS Device → Product → Archive** in Xcode.
 
 In Organizer, validate the archive and check the generated privacy report. Choose **Distribute App → App Store Connect → Upload**. [Apple’s upload instructions](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/) cover processing and build selection.
 
 ## 3. Check the build and listing
 
+Open `build/AppStore/index.html` on your Mac for copy buttons and the screenshot gallery. To prepare just these materials without signing, run the following from the project folder.
+
+```sh
+python3 Scripts/store-packet.py
+open build/AppStore/index.html
+```
+
+The output also includes `build/Awdah-AppStore.zip` for moving the listing and images between computers. The ZIP contains no app binary, signing credentials or personal contact details.
+
 - In TestFlight, verify a clean install and an update over your previous build. Check saved progress, draft playback and deletion, airplane-mode reading, repeated ayat, microphone denial, and background interruption. Compare Warsh text and split thumn markers with a trusted Moroccan mushaf before public release.
 - Test location denial, subsequent grant and revocation, local reminders and both widget families on a real device. Tap a widget to open Salat. Confirm the displayed schedule against the selected method and local timetable.
 - Copy [name](en-US/name.txt), [subtitle](en-US/subtitle.txt), [description](en-US/description.txt), [keywords](en-US/keywords.txt), [promotional text](en-US/promotional_text.txt) and [review notes](review-notes.txt) into the corresponding fields. Sign-in is not required.
-- Upload actual captures for iPhone and iPad. The [release check](https://github.com/Dahuum/waqt/actions/workflows/store-check.yml) can regenerate them in clean simulators. Inspect each image against [Apple’s screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/).
+- Drag the [screenshots](screenshots/) into the matching iPhone and iPad sections. Lead with the reader, then Today, Live recitation, the library and My Quran. Inspect each image against [Apple’s screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/).
 - Complete the age rating questionnaire for the actual app. Confirm content rights for the licensed Warsh data, font, voice model and libraries listed in the [project notes](../README.md). No third-party recitation audio is distributed.
 - The proposed [App Privacy](https://developer.apple.com/app-store/app-privacy-details/) answer is **Data Not Collected**. Recordings, matching and review history are local. Apple handles city geocoding. There is no developer analytics or tracking service. Confirm this assessment using the archive, all linked SDKs and your support practices before publishing.
 - Answer export compliance in App Store Connect for the actual signed build. No legal declaration was hard-coded in the app. Confirm any regional requirements, including any trader details requested by Apple, directly in the account.
@@ -52,3 +61,7 @@ In Organizer, validate the archive and check the generated privacy report. Choos
 ## 4. Submit when ready
 
 Select the processed build, check that pricing is Free and that the release option is manual, then [add the version for review and submit](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/). After approval, release the version when ready.
+
+## Refresh screenshots after UI changes
+
+Trigger the [release check](https://github.com/Dahuum/waqt/actions/workflows/store-check.yml). Download both simulator artifacts, place the PNGs together in `build/captures`, and run `Scripts/prepare-screenshots.sh build/captures` with ImageMagick installed. The simulator files have an alpha channel. The script checks every pixel is opaque, converts to RGB and compares all color values. Review the results in `build/store-ready` before replacing the corresponding files in `AppStore/screenshots`. Run `python3 Scripts/store-packet.py` again to refresh the upload materials.

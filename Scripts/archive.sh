@@ -12,6 +12,7 @@ if (( ${sdk%%.*} < 26 )); then
     exit 1
 fi
 Scripts/check-release.sh
+python3 Scripts/store-packet.py
 archive="$PWD/build/Awdah-$(date +%Y%m%d-%H%M%S).xcarchive"
 options=(-onlyUsePackageVersionsFromResolvedFile -allowProvisioningUpdates)
 if [[ -n "${BUILD_NUMBER:-}" ]]; then
@@ -35,4 +36,5 @@ for resource in Assets.car Warsh.txt ScheherazadeNew-Regular.ttf QuranASR.onnx Q
     test -s "$app/$resource"
 done
 echo "Signed archive ready at $archive"
+echo "Open build/AppStore/index.html for the listing and screenshots."
 open -a Xcode "$archive"
