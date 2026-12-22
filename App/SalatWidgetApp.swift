@@ -11,7 +11,7 @@ import SwiftUI
 struct SalatWidgetApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MurajaaRoot()
         }
     }
 }

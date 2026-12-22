@@ -15,6 +15,7 @@ struct ContentView: View {
     @State private var settings = SharedStore.shared.settings
     @State private var today: DailyPrayerTimes?
     @State private var showingSettings = false
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         NavigationStack {
@@ -44,20 +45,38 @@ struct ContentView: View {
         .onAppear {
             location.requestPermission()
             recompute()
-            Task { await NotificationManager.shared.requestAuthorization() }
         }
-        // Recompute whenever a new fix arrives or settings change.
-        .onReceive(location.$coordinate) { _ in recompute() }
+        .onChange(of: location.coordinate?.latitude) { _ in recompute() }
+        .onChange(of: location.coordinate?.longitude) { _ in recompute() }
         .onChange(of: settings) { _ in
             SharedStore.shared.settings = settings
             recompute()
             WidgetCenter.shared.reloadAllTimelines()
+        }
+        .task(id: reminderInputs) {
+            guard scenePhase == .active else { return }
+            if settings.notificationsEnabled {
+                guard await NotificationManager.shared.requestAuthorization() else { return }
+            }
+            guard !Task.isCancelled else { return }
             if let c = location.coordinate {
                 NotificationManager.shared.reschedule(using: settings,
                                                       latitude: c.latitude,
                                                       longitude: c.longitude)
             }
         }
+    }
+
+    private struct ReminderInputs: Equatable {
+        let settings: PrayerSettings
+        let latitude: Double?
+        let longitude: Double?
+        let phase: ScenePhase
+    }
+
+    private var reminderInputs: ReminderInputs {
+        ReminderInputs(settings: settings, latitude: location.coordinate?.latitude,
+                       longitude: location.coordinate?.longitude, phase: scenePhase)
     }
 
     // MARK: Subviews

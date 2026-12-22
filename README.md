@@ -1,11 +1,39 @@
-# SalatWidget
+# Muraja’a and Salat
 
-A free, fully open-source iOS prayer-times (Salat) app with Home Screen and
-Lock Screen widgets. Everything runs **100% on-device** — no backend, no API
-keys, no analytics, no ads. The only dependency is
-[Adhan-swift](https://github.com/batoulapps/adhan-swift) (MIT).
+The app opens on a private, offline Moroccan Warsh review pilot. **Today** suggests
+one thumn per sitting. **My Quran** lets you pick any of the 30 juz and 60 hizb.
+**Salat** keeps the existing prayer schedule, settings and widgets. No sign-in,
+microphone, location or notification permission is needed for review. Prayer
+calculations are local. The Salat tab uses Apple geocoding for city names.
 
-Built and verified against **Xcode 26**, deploying to **iOS 16+**.
+## Personal pilot
+
+- Days 1–3: optionally try 20 short checks each day. One random thumn per hizb
+  is saved on first launch. Spot checks inform priorities without certifying recall.
+- Days 4–14: try one full thumn a day with your own mushaf. Mark Firm, Rusty or
+  Not yet. Paused passages resume at a chosen ayah. Missed days never add work.
+- **After prayer** logs a previously firm thumn and any difficult ayah. Prayer
+  assignments are deferred pending teacher review. No audio or Quran text is bundled.
+- **Weekly listener** lets a person who heard all 16 firm thumns confirm a juz
+  locally. This is an honor system. Later difficulties affect review priority
+  while preserving that historical milestone.
+- The plan lives in Application Support/Murajaa, excluded from iOS backup and
+  separate from the widget App Group. Deleting the app deletes the plan.
+
+The Warsh index adapts surah names, verse offsets and thumn boundaries from
+[Noureddine El-Ahmadi’s Moroccan Muhammadi dataset v1.0.0](https://github.com/smartmaker-devs/nuralhifz-data/tree/4bea861db55490769e4b9952771d9e92b47732b5),
+© 2026 Noureddine El-Ahmadi, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Twelve boundaries fall inside an ayah. Follow the printed thumn marker there.
+Check against a Moroccan copy and review with a teacher before distribution.
+
+Run the planner checks on a machine with Swift:
+
+```sh
+swiftc App/MushafIndex.swift App/MurajaaPlan.swift Tests/MurajaaChecks.swift -o /tmp/murajaa-checks
+/tmp/murajaa-checks
+```
+
+The app targets iOS 16+ and uses [Adhan-swift](https://github.com/batoulapps/adhan-swift) (MIT).
 
 ## Open & run
 
@@ -17,7 +45,7 @@ Built and verified against **Xcode 26**, deploying to **iOS 16+**.
    - Both targets already declare the App Group `group.com.dahuum.salatwidget`.
      If your account can't use that exact group, change it in **both**
      `.entitlements` files and in `AppGroup.identifier` (`Shared/SharedStore.swift`).
-3. Run the **SalatWidget** scheme on a simulator or device. Grant location when
+3. Run the **SalatWidget** scheme on a simulator or device. Open Salat and grant location when
    prompted. Then long-press the Home/Lock Screen → **Add Widget** → *Salat*.
 
 > Simulator note: to build without signing (e.g. from the command line) use
@@ -57,10 +85,9 @@ All methods also support per-prayer minute offsets and Hanafi/Shafi Asr.
 
 ## Widgets
 
-One default style, **Minimal Card**, rendered for every family:
+The app supports five families:
 `systemSmall`, `systemMedium`, `systemLarge`, and the Lock Screen
-`accessoryRectangular` / `accessoryCircular`. It shows the next prayer, a live
-countdown, and a row of the day's five prayers with completed ones dimmed.
+`accessoryRectangular` / `accessoryCircular`. Home Screen widgets use Minimal Card. The Lock Screen has six rectangular and two circular designs.
 
 Add more styles as sibling views next to `MinimalCardWidgetView` and switch on
 `entry.theme` inside `SalatWidgetEntryView` (`Widgets/SalatWidget.swift`).

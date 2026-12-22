@@ -16,6 +16,7 @@ struct SalatWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: SalatTimelineProvider()) { entry in
             SalatWidgetEntryView(entry: entry)
+                .widgetURL(URL(string: "salatwidget://prayers"))
         }
         .configurationDisplayName("Salat")
         .description("Next prayer, a live countdown, and today's times.")

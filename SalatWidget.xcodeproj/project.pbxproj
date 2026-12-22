@@ -8,6 +8,9 @@
 
 /* Begin PBXBuildFile section */
 		DACABF000100000000000000 /* SalatWidgetApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE000100000000000000 /* SalatWidgetApp.swift */; };
+		DACABF003100000000000000 /* MurajaaPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE003100000000000000 /* MurajaaPlan.swift */; };
+		DACABF003200000000000000 /* MushafIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE003200000000000000 /* MushafIndex.swift */; };
+		DACABF003300000000000000 /* MurajaaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE003300000000000000 /* MurajaaView.swift */; };
 		DACABF000200000000000000 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE000200000000000000 /* ContentView.swift */; };
 		DACABF000300000000000000 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE000300000000000000 /* SettingsView.swift */; };
 		DACABF000400000000000000 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE000400000000000000 /* LocationManager.swift */; };
@@ -71,6 +74,9 @@
 
 /* Begin PBXFileReference section */
 		DACAFE000100000000000000 /* SalatWidgetApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalatWidgetApp.swift; sourceTree = "<group>"; };
+		DACAFE003100000000000000 /* MurajaaPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MurajaaPlan.swift; sourceTree = "<group>"; };
+		DACAFE003200000000000000 /* MushafIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MushafIndex.swift; sourceTree = "<group>"; };
+		DACAFE003300000000000000 /* MurajaaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MurajaaView.swift; sourceTree = "<group>"; };
 		DACAFE000200000000000000 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		DACAFE000300000000000000 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		DACAFE000400000000000000 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
@@ -139,6 +145,9 @@
 			isa = PBXGroup;
 			children = (
 				DACAFE000100000000000000 /* SalatWidgetApp.swift */,
+				DACAFE003100000000000000 /* MurajaaPlan.swift */,
+				DACAFE003200000000000000 /* MushafIndex.swift */,
+				DACAFE003300000000000000 /* MurajaaView.swift */,
 				DACAFE000200000000000000 /* ContentView.swift */,
 				DACAFE000300000000000000 /* SettingsView.swift */,
 				DACAFE000400000000000000 /* LocationManager.swift */,
@@ -321,6 +330,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				DACABF000100000000000000 /* SalatWidgetApp.swift in Sources */,
+				DACABF003100000000000000 /* MurajaaPlan.swift in Sources */,
+				DACABF003200000000000000 /* MushafIndex.swift in Sources */,
+				DACABF003300000000000000 /* MurajaaView.swift in Sources */,
 				DACABF000200000000000000 /* ContentView.swift in Sources */,
 				DACABF000300000000000000 /* SettingsView.swift in Sources */,
 				DACABF000400000000000000 /* LocationManager.swift in Sources */,

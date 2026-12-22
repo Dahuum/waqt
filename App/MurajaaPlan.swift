@@ -1,0 +1,133 @@
+import Foundation
+
+enum Recall: String, Codable, CaseIterable {
+    case firm = "Firm"
+    case rusty = "Rusty"
+    case notYet = "Not yet"
+
+    var prayerLabel: String {
+        switch self {
+        case .firm: return "Smooth"
+        case .rusty: return "I stumbled"
+        case .notYet: return "I got stuck"
+        }
+    }
+}
+
+struct MurajaaPlan: Codable {
+    struct Review: Codable {
+        let grade: Recall
+        let date: Date
+        let difficulty: Int?
+    }
+
+    struct PrayerLog: Codable, Identifiable {
+        let id: UUID
+        let passage: Passage.ID
+        let prayer: String
+        let review: Review
+    }
+
+    // One random thumn per hizb. A single spot check never certifies a whole passage.
+    private(set) var spots = (0..<60).map { $0 * 8 + Int.random(in: 1...8) }
+    private(set) var samples: [Int: Recall] = [:]
+    private(set) var reviews: [Int: Review] = [:]
+    private(set) var heard: [Int: Date] = [:]
+    private(set) var prayers: [PrayerLog] = []
+    private(set) var bookmarks: [Int: Int] = [:]
+    private(set) var active: Int?
+
+    var nextSpot: Passage? {
+        spots.first { samples[$0] == nil && reviews[$0] == nil }.map(Passage.init)
+    }
+
+    var spotsDone: Int {
+        spots.filter { samples[$0] != nil || reviews[$0] != nil }.count
+    }
+
+    mutating func sample(_ passage: Passage, grade: Recall) {
+        samples[passage.id] = grade
+    }
+
+    func firmCount(in juz: Int) -> Int {
+        ((juz - 1) * 16 + 1 ... juz * 16).filter { reviews[$0]?.grade == .firm }.count
+    }
+
+    mutating func confirmListener(juz: Int, at date: Date) {
+        guard firmCount(in: juz) == 16 else { return }
+        heard[juz] = date
+    }
+
+    mutating func resume(_ passage: Passage, at verse: Int) {
+        guard (passage.first...passage.last).contains(verse) else { return }
+        bookmarks[passage.id] = verse
+        active = passage.id
+    }
+
+    mutating func grade(_ passage: Passage, _ grade: Recall, at date: Date,
+                        difficulty: Int? = nil, prayer: String? = nil) {
+        let review = Review(grade: grade, date: date, difficulty: grade == .firm ? nil : difficulty)
+        if let prayer {
+            guard reviews[passage.id]?.grade == .firm else { return }
+            prayers.append(PrayerLog(id: UUID(), passage: passage.id, prayer: prayer, review: review))
+        } else {
+            bookmarks[passage.id] = nil
+            if active == passage.id { active = nil }
+        }
+        reviews[passage.id] = review
+    }
+
+    func completed(on date: Date, calendar: Calendar = .current) -> Bool {
+        reviews.values.contains { calendar.isDate($0.date, inSameDayAs: date) }
+    }
+
+    // Pick one sitting, never a queue of daily debts. Rest unfinished attempts until
+    // tomorrow when possible, then prefer rusty material. Rotate firm passages by age.
+    func next(at now: Date, calendar: Calendar = .current) -> Passage {
+        if let active { return Passage(id: active) }
+        func priority(_ p: Passage) -> (Int, Date, Int) {
+            let review = reviews[p.id]
+            let date = review?.date ?? .distantPast
+            let rank: Int
+            if calendar.isDate(date, inSameDayAs: now) {
+                rank = 6
+            } else if bookmarks[p.id] != nil {
+                rank = 0
+            } else if review?.grade == .firm {
+                rank = 5
+            } else {
+                switch review?.grade ?? samples[p.id] {
+                case .rusty: rank = 1
+                case nil: rank = 2
+                case .firm: rank = 3
+                case .notYet: rank = 4
+                }
+            }
+            return (rank, date, p.id)
+        }
+        return Passage.all.min { priority($0) < priority($1) }!
+    }
+}
+
+// Keep revision data in the main app's sandbox, outside the widget App Group.
+struct PlanFile {
+    let folder: URL
+
+    private var file: URL { folder.appendingPathComponent("murajaa-v1.json") }
+
+    func load() throws -> MurajaaPlan {
+        guard FileManager.default.fileExists(atPath: file.path) else { return MurajaaPlan() }
+        return try JSONDecoder().decode(MurajaaPlan.self, from: Data(contentsOf: file))
+    }
+
+    func save(_ plan: MurajaaPlan) throws {
+        var directory = folder
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        #if os(iOS)
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try directory.setResourceValues(values)
+        #endif
+        try JSONEncoder().encode(plan).write(to: file, options: .atomic)
+    }
+}
