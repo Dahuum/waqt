@@ -9,8 +9,10 @@ for device, sizes in {
     "iPhone": {(1320, 2868), (1290, 2796), (1284, 2778), (1242, 2688)},
     "iPad": {(2064, 2752), (2048, 2732)},
 }.items():
+    if len(sys.argv) > 2 and device != sys.argv[2]:
+        continue
     shots = sorted(folder.glob(device + "-*.png"))
-    assert 1 <= len(shots) <= 10, f"Check number of screenshots for {device}"
+    assert (len(shots) == 5 if len(sys.argv) > 2 else 1 <= len(shots) <= 10), f"Check number of screenshots for {device}"
     seen = set()
     for path in shots:
         data = path.read_bytes()

@@ -7,7 +7,7 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - name: Run release checks and Swift tests
@@ -34,35 +34,32 @@ jobs:
           for asset in Assets.car Warsh.txt QuranASR.onnx QuranTokens.txt ScheherazadeNew-Regular.ttf; do
             test -s "$app/$asset"
           done
+  screenshots:
+    runs-on: macos-26
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iPhone, iPad]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - name: Build the simulator release
-        id: simulator
         run: |
           xcodebuild -quiet -project SalatWidget.xcodeproj -scheme SalatWidget -configuration Release \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DerivedData \
             -onlyUsePackageVersionsFromResolvedFile ONLY_ACTIVE_ARCH=YES ARCHS=arm64 build
-      - name: Capture iPhone
-        if: success() || (failure() && steps.simulator.outcome == 'success')
-        timeout-minutes: 6
+      - name: Capture ${{ matrix.device }}
+        timeout-minutes: 17
         run: |
-          Scripts/store-screenshots.sh build/DerivedData/Build/Products/Release-iphonesimulator/SalatWidget.app build/store-screenshots iPhone
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: Awdah-iPhone
-          path: build/store-screenshots/iPhone-*.png
-          if-no-files-found: warn
-          retention-days: 14
-      - name: Capture iPad
-        if: success() || (failure() && steps.simulator.outcome == 'success')
-        timeout-minutes: 6
-        run: |
-          Scripts/store-screenshots.sh build/DerivedData/Build/Products/Release-iphonesimulator/SalatWidget.app build/store-screenshots iPad
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: Awdah-iPad
-          path: build/store-screenshots/iPad-*.png
-          if-no-files-found: warn
-          retention-days: 14
+          Scripts/store-screenshots.sh build/DerivedData/Build/Products/Release-iphonesimulator/SalatWidget.app build/store-screenshots ${{ matrix.device }}
       - name: Verify screenshot sizes
-        run: python3 Scripts/check-screenshots.py build/store-screenshots
+        run: python3 Scripts/check-screenshots.py build/store-screenshots ${{ matrix.device }}
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: Awdah-${{ matrix.device }}
+          path: build/store-screenshots/*.png
+          if-no-files-found: error
+          retention-days: 14

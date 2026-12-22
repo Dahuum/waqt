@@ -30,15 +30,21 @@ print(max((d for d in models if wanted in d["name"]),key=lambda d:d["minRuntimeV
     xcrun simctl bootstatus "$device"
     xcrun simctl status_bar "$device" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
     xcrun simctl install "$device" "$app"
-    xcrun simctl launch "$device" com.dahuum.salatwidget
-    sleep 6
-    for page in 01-Today 02-Library 03-Reader 04-Map; do
-        case $page in
-            02*) xcrun simctl openurl "$device" awdah://read ;;
-            03*) xcrun simctl openurl "$device" awdah://read/1 ;;
-            04*) xcrun simctl openurl "$device" awdah://map ;;
-        esac
-        sleep 3
+    bundle=com.dahuum.salatwidget
+    ready="$(xcrun simctl get_app_container "$device" "$bundle" data)/tmp/awdah-ready"
+    for page in 01-Today 02-Library 03-Reader 04-Map 05-Live; do
+        screen=${page#*-}
+        echo "Launching $screen"
+        SIMCTL_CHILD_AWDAH_CAPTURE="$screen" xcrun simctl launch --terminate-running-process "$device" "$bundle"
+        for attempt in {1..90}; do
+            if [[ -f "$ready" && "$(cat "$ready")" == "$screen" ]]; then break; fi
+            sleep 1
+        done
+        if [[ ! -f "$ready" || "$(cat "$ready")" != "$screen" ]]; then
+            echo "The simulator did not finish launching $screen" >&2
+            exit 1
+        fi
+        sleep 6
         xcrun simctl io "$device" screenshot "$output/$family-$page.png"
     done
     cleanup

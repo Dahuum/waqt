@@ -42,6 +42,22 @@ struct MurajaaRoot: View {
     @State private var tab = 0
     @State private var readerPath: [Int] = []
 
+    #if targetEnvironment(simulator)
+    // Start a clean simulator on a real screen without opening a URL through
+    // SpringBoard, which displays a confirmation dialog over the screenshot.
+    private let capture = ProcessInfo.processInfo.environment["AWDAH_CAPTURE"]
+    init() {
+        switch capture {
+        case "Library": _tab = State(initialValue: 3)
+        case "Reader":
+            _tab = State(initialValue: 3)
+            _readerPath = State(initialValue: [0])
+        case "Map": _tab = State(initialValue: 1)
+        default: break
+        }
+    }
+    #endif
+
     var body: some View {
         TabView(selection: $tab) {
             NavigationStack {
@@ -70,6 +86,18 @@ struct MurajaaRoot: View {
             ContentView()
                 .tabItem { Label("Salat", systemImage: "moon.stars") }.tag(2)
         }
+        #if targetEnvironment(simulator)
+        .fullScreenCover(isPresented: .constant(capture == "Live")) {
+            if let corpus = WarshText.bundled {
+                LiveRecitation(passage: Passage(id: 1), start: 1, corpus: corpus)
+            }
+        }
+        .onAppear {
+            guard let capture else { return }
+            let ready = FileManager.default.temporaryDirectory.appendingPathComponent("awdah-ready")
+            try? Data(capture.utf8).write(to: ready, options: .atomic)
+        }
+        #endif
         .environmentObject(store)
         .onOpenURL { url in
             switch (url.scheme, url.host) {
