@@ -1,3 +1,4 @@
+import WidgetKit
 import SwiftUI
 
 @MainActor
@@ -11,11 +12,30 @@ final class ReviewStore: ObservableObject {
 
     init() { load() }
 
+    func refreshCard() {
+        let enabled = UserDefaults.standard.bool(forKey: "review.showCard")
+        let focus = UserDefaults.standard.integer(forKey: "review.focus")
+        let now = Date()
+        var card: ReviewCard?
+        if loaded && enabled {
+            let next = plan.next(at: now, focus: focus)
+            let paused = plan.bookmarks[next.id] != nil
+            let done = !paused && plan.completed(on: now)
+            card = ReviewCard(day: Calendar.current.startOfDay(for: now),
+                              title: done ? "Review complete" : next.range,
+                              detail: done ? "Open Today" : paused ? "Resume · Hizb \(next.hizb)" : next.location)
+        }
+        if SharedStore.shared.setReviewCard(card) {
+            WidgetCenter.shared.reloadTimelines(ofKind: ReviewCard.kind)
+        }
+    }
+
     func load() {
         do {
             plan = try file.load()
             try file.save(plan)
             loaded = true
+            refreshCard()
         } catch {
             failure = "Couldn’t open your review plan. Your saved file has been left in place."
         }
@@ -29,6 +49,7 @@ final class ReviewStore: ObservableObject {
         do {
             try file.save(copy)
             plan = copy
+            refreshCard()
             return true
         } catch {
             failure = "Couldn’t save this change. Check available storage and try again."
@@ -99,6 +120,12 @@ struct MurajaaRoot: View {
         }
         #endif
         .environmentObject(store)
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+            store.refreshCard()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            store.refreshCard()
+        }
         .onOpenURL { url in
             switch (url.scheme, url.host) {
             case ("salatwidget", "prayers"): tab = 2
@@ -140,6 +167,8 @@ private extension View {
 private struct ReviewToday: View {
     @EnvironmentObject var store: ReviewStore
     private var plan: MurajaaPlan { store.plan }
+    @AppStorage("review.focus") private var focus = 0
+    @AppStorage("review.showCard") private var showCard = false
 
     private func heading(paused: Bool, done: Bool) -> String {
         if paused { return "Continue your recitation" }
@@ -152,7 +181,7 @@ private struct ReviewToday: View {
 
     var body: some View {
         TimelineView(.everyMinute) { context in
-            let next = plan.next(at: context.date)
+            let next = plan.next(at: context.date, focus: focus)
             let paused = plan.bookmarks[next.id] != nil
             let done = plan.completed(on: context.date) && !paused
             List {
@@ -197,6 +226,21 @@ private struct ReviewToday: View {
                             }
                         }
                     }
+                }
+                Section {
+                    Picker("Focus", selection: $focus) {
+                        Text("All 30 juz").tag(0)
+                        ForEach(1...30, id: \.self) { juz in
+                            Text("Juz \(juz) · \(plan.firmCount(in: juz))/16 firm").tag(juz)
+                        }
+                    }
+                    .onChange(of: focus) { _ in store.refreshCard() }
+                    Toggle("Show passage on widget", isOn: $showCard)
+                        .onChange(of: showCard) { _ in store.refreshCard() }
+                } header: {
+                    Text("My daily plan")
+                } footer: {
+                    Text("Focus changes suggestions only. Your bookmarks stay saved. The Daily review widget opens Today. Turn on passage details only if you want your review visible on the Home Screen.")
                 }
                 Section("After reciting") {
                     NavigationLink { VoiceLibrary() } label: {
@@ -562,7 +606,7 @@ private struct ReviewGuide: View {
                 Text("Powered by sherpa-onnx and ONNX Runtime.")
             }
             Section("Moroccan Warsh") {
-                Text("Verse text preserved, with names and thumn boundaries adapted from the Moroccan Muhammadi dataset v1.0.0, © 2026 Noureddine El-Ahmadi. This reader reflows the text. Check against your printed copy.")
+                Text("Verse text preserved, with names, page references and thumn boundaries adapted from the Moroccan Muhammadi dataset v1.0.0, © 2026 Noureddine El-Ahmadi. This reader reflows the text. Check against your printed copy.")
                 Text("Scheherazade New © 1994–2026 SIL Global. SIL Open Font License 1.1.")
                 Link("Source data", destination: URL(string: "https://github.com/smartmaker-devs/nuralhifz-data")!)
                 Link("CC BY 4.0", destination: URL(string: "https://creativecommons.org/licenses/by/4.0/")!)

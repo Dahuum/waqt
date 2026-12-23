@@ -1,6 +1,6 @@
 # Awdah privacy policy
 
-Effective December 22, 2026 · Awdah for iPhone and iPad and its Salat widgets
+Effective December 22, 2026 · Awdah for iPhone and iPad and its widgets
 
 Awdah is free. It has no account, advertising, tracking, analytics service or developer-operated server. The developer does not receive your recitations, review history, prayer times or location through the app. There is no sale of personal information.
 
@@ -11,6 +11,10 @@ Your reading place, recall ratings, review plan, listener confirmations, prayer 
 If you choose voice practice, Awdah asks for microphone permission. Live recitation compares your voice with the passage on the device using bundled recognition software. Audio used for matching and the resulting text are processed in memory. No speech is uploaded and transcripts are not saved. Recognition may make mistakes. The app stores references to ayat for review.
 
 Recording creates a local audio draft for playback. In live practice you can turn off saving before starting. A thumn can hold one draft, a first recording and a latest recording. Use **Today → My recordings** to listen to or delete takes. Marking a thumn Firm clears its live review reminders.
+
+## Daily review widget
+
+The widget opens Today. If you enable **Show passage on widget**, Awdah shares a dated label with the widget through shared device preferences. It can show a passage reference and position, a resume prompt or a completion message. These details may be visible to anyone who can see your screen. The widget falls back to a shortcut at midnight until Awdah refreshes it. Turning the option off clears the shared label and requests a widget refresh. iOS controls when the displayed widget updates.
 
 ## Salat and widgets
 

@@ -9,6 +9,15 @@ enum WidgetStoreChecks {
         let app = SharedStore(defaults: shared)
         let widget = SharedStore(defaults: shared)
         precondition(widget.coordinates == nil)
+        let now = Date()
+        let card = ReviewCard(day: now, title: "Example", detail: "Hizb 1")
+        precondition(widget.reviewCard(on: now) == nil)
+        precondition(app.setReviewCard(card))
+        precondition(!app.setReviewCard(card))
+        precondition(widget.reviewCard(on: now) == card)
+        precondition(widget.reviewCard(on: Calendar.current.date(byAdding: .day, value: 1, to: now)!) == nil)
+        precondition(app.setReviewCard(nil))
+        precondition(widget.reviewCard(on: now) == nil && !app.setReviewCard(nil))
         var settings = app.settings
         settings.lockScreenStyle = .compactGrid
         settings.notifyIsha = false

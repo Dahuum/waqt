@@ -25,6 +25,14 @@ enum MurajaaChecks {
         let today = Date(timeIntervalSince1970: 1_800_000_000)
         let tomorrow = today.addingTimeInterval(86_400)
         let later = today.addingTimeInterval(40 * 86_400)
+        var focusPlan = MurajaaPlan()
+        focusPlan.resume(all[4], at: all[4].last)
+        for juz in 1...30 {
+            precondition(focusPlan.next(at: today, focus: juz).juz == juz)
+        }
+        precondition(focusPlan.next(at: today, focus: 31) == all[4])
+        precondition(focusPlan.next(at: today) == all[4])
+
         var retry = MurajaaPlan()
         let hard = all[37]
         retry.sample(hard, grade: .notYet)

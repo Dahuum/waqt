@@ -17,6 +17,13 @@ struct QuranLibrary: View {
                     }
                 }
             }
+            if query.isEmpty {
+                NavigationLink {
+                    PageLibrary()
+                } label: {
+                    Label("Find a mushaf page", systemImage: "book.closed")
+                }
+            }
             Section("Moroccan Warsh · ورش عن نافع") {
                 if matches.isEmpty {
                     Text("Try a surah name or number from 1 to 114.").foregroundStyle(.secondary)
@@ -45,6 +52,39 @@ struct QuranLibrary: View {
     }
 }
 
+private struct PageLibrary: View {
+    @EnvironmentObject private var store: ReviewStore
+    @State private var query = ""
+
+    var body: some View {
+        let pages = MuhammadiPages.numbers.filter { query.isEmpty || String($0) == query }
+        List {
+            Section {
+                if query.isEmpty, let saved = store.plan.readingPlace, (1...6214).contains(saved) {
+                    NavigationLink("Bookmark · " + Passage.reference(saved)) {
+                        QuranReader(page: MuhammadiPages.page(containing: saved), start: saved)
+                    }
+                }
+                Text("Mushaf.ma pages 3–640. Complete ayat are grouped by page and reflow to fit your screen.")
+                    .font(.callout).foregroundStyle(.secondary)
+            }
+            if pages.isEmpty { Text("Enter a page number from 3 to 640.") }
+            ForEach(pages, id: \.self) { page in
+                NavigationLink {
+                    QuranReader(page: page)
+                } label: {
+                    HStack {
+                        Text(String(page)).monospacedDigit().foregroundStyle(.tint).frame(width: 44)
+                        Text(Passage.reference(MuhammadiPages.verses(page).lowerBound))
+                    }
+                }
+            }
+        }
+        .navigationTitle("Mushaf pages")
+        .searchable(text: $query, prompt: "Page number")
+    }
+}
+
 private enum ReadingMode: String, CaseIterable {
     case read = "Read"
     case cue = "First word"
@@ -61,12 +101,23 @@ struct QuranReader: View {
     @State private var showJump = false
     private let passage: Passage?
     private let voicePractice: Bool
-    private let verses: ClosedRange<Int>
+    @State private var page: Int? = nil
+    private let initialVerses: ClosedRange<Int>
+    private var verses: ClosedRange<Int> { page.map(MuhammadiPages.verses) ?? initialVerses }
+
+    init(page: Int, start: Int? = nil) {
+        _page = State(initialValue: page)
+        initialVerses = MuhammadiPages.verses(page)
+        self.start = start ?? initialVerses.lowerBound
+        passage = nil
+        voicePractice = false
+        _mode = State(initialValue: .read)
+    }
     private let start: Int
 
     init(surah: Int, start: Int? = nil) {
         let range = WarshText.range(for: surah)
-        self.verses = range
+        initialVerses = range
         self.start = start ?? range.lowerBound
         passage = nil
         voicePractice = false
@@ -76,12 +127,13 @@ struct QuranReader: View {
     init(passage: Passage, start: Int? = nil, voicePractice: Bool = false) {
         self.voicePractice = voicePractice
         self.passage = passage
-        verses = passage.first...passage.last
+        initialVerses = passage.first...passage.last
         self.start = start ?? passage.first
         _mode = State(initialValue: .recall)
     }
 
     private var title: String {
+        if let page { return "Page \(page)" }
         if let p = passage { return "Hizb \(p.hizb) · Thumn \(p.position)" }
         return MushafIndex.names[Passage.surah(start)]
     }
@@ -95,11 +147,23 @@ struct QuranReader: View {
                 .pickerStyle(.segmented).padding(.horizontal).padding(.vertical, 8)
                 .onChange(of: mode) { _ in revealed.removeAll() }
                 reader(corpus)
+                    .id(page)
                     .safeAreaInset(edge: .bottom, spacing: 0) {
                         if voicePractice, let passage {
                             VoicePracticeBar(passage: passage, readerCovered: showJump).id(passage.id)
                         }
                     }
+                if let page {
+                    HStack {
+                        Button("Previous") { movePage(page - 1) }
+                            .disabled(page == MuhammadiPages.numbers.lowerBound)
+                        Spacer()
+                        Text("Page \(page)").monospacedDigit().font(.subheadline)
+                        Spacer()
+                        Button("Next") { movePage(page + 1) }
+                            .disabled(page == MuhammadiPages.numbers.upperBound)
+                    }.padding(.horizontal).padding(.vertical, 8)
+                }
             } else {
                 Text("The Warsh text couldn’t be loaded. Please use your printed mushaf.")
                     .padding()
@@ -124,6 +188,12 @@ struct QuranReader: View {
         }
     }
 
+    private func movePage(_ target: Int) {
+        guard MuhammadiPages.numbers.contains(target) else { return }
+        revealed.removeAll()
+        page = target
+    }
+
     private func reader(_ corpus: WarshText) -> some View {
         ScrollViewReader { proxy in
             ScrollView {
@@ -144,7 +214,7 @@ struct QuranReader: View {
                 }.padding(.horizontal, 20)
             }
             .task {
-                if start != verses.lowerBound {
+                if verses.contains(start), start != verses.lowerBound {
                     await Task.yield()
                     proxy.scrollTo(start, anchor: .top)
                 }

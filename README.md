@@ -38,7 +38,7 @@ The reader reflows text and does not reproduce printed lines or pages.
 The reader displays a separate basmala heading from the opening of the first
 source line except at Al-Fatiha (already present) and At-Tawba.
 
-The Warsh text, surah names, verse offsets and thumn boundaries come from
+The Warsh text, surah names, page references, verse offsets and thumn boundaries come from
 [Noureddine El-Ahmadi’s Moroccan Muhammadi dataset v1.0.0](https://github.com/smartmaker-devs/nuralhifz-data/tree/4bea861db55490769e4b9952771d9e92b47732b5),
 © 2026 Noureddine El-Ahmadi, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Twelve boundaries fall inside an ayah. Follow the printed thumn marker there.
@@ -193,3 +193,15 @@ Reopen Salat to refresh the schedule.
 - App: `com.dahuum.salatwidget`
 - Widget: `com.dahuum.salatwidget.widget`
 - App Group: `group.com.dahuum.salatwidget`
+
+## 1.1 development
+
+See [the roadmap](ROADMAP.md). Read → Find a mushaf page uses the source's
+`page_mushafma` references (3–640). These are whole ayat with adaptive
+line wrapping. Rebuild the index with `python3 Scripts/index-pages.py PATH`
+using the pinned quran_muhammadi.json above. Every source verse must match
+the bundled text before generation.
+
+Today → My daily plan can focus suggestions on one juz. The independent
+Daily review widget opens Today and shows no personal details by default.
+Opting in shares a dated display label, never the review file or audio.

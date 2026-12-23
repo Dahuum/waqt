@@ -7,6 +7,14 @@ enum ReaderChecks {
         guard let corpus = WarshText(source: raw) else { fatalError("Invalid Warsh resource") }
         let lines = raw.split(separator: "\n")
         precondition(lines.count == 6214)
+        var expected = 1
+        for page in MuhammadiPages.numbers {
+            for verse in MuhammadiPages.verses(page) {
+                precondition(verse == expected && MuhammadiPages.page(containing: verse) == page)
+                expected += 1
+            }
+        }
+        precondition(expected == 6215 && MuhammadiPages.verses(3) == 1...7)
         precondition(WarshText(source: String(raw.dropFirst(500))) == nil)
         precondition(WarshText(source: raw.replacingOccurrences(of: "﴿3﴾", with: "﴿4﴾")) == nil)
         precondition(WarshText.matchingSurahs("Al Mulk") == [66])

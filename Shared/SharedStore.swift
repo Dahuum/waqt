@@ -82,3 +82,33 @@ struct SharedStore {
         }
     }
 }
+
+/// Only an optional display label crosses the sandbox boundary.
+struct ReviewCard: Codable, Equatable {
+    static let kind = "AwdahReview"
+    let day: Date
+    let title: String
+    let detail: String
+}
+
+extension SharedStore {
+    func reviewCard(on date: Date, calendar: Calendar = .current) -> ReviewCard? {
+        guard let data = defaults.data(forKey: ReviewCard.kind),
+              let card = try? JSONDecoder().decode(ReviewCard.self, from: data),
+              calendar.isDate(card.day, inSameDayAs: date) else { return nil }
+        return card
+    }
+
+    @discardableResult
+    func setReviewCard(_ card: ReviewCard?) -> Bool {
+        guard let card else {
+            guard defaults.object(forKey: ReviewCard.kind) != nil else { return false }
+            defaults.removeObject(forKey: ReviewCard.kind)
+            return true
+        }
+        guard reviewCard(on: card.day) != card,
+              let data = try? JSONEncoder().encode(card) else { return false }
+        defaults.set(data, forKey: ReviewCard.kind)
+        return true
+    }
+}

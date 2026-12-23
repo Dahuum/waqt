@@ -94,8 +94,9 @@ struct MurajaaPlan: Codable {
 
     // Pick one sitting, never a queue of daily debts. Rest unfinished attempts until
     // tomorrow when possible, then prefer rusty material. Rotate firm passages by age.
-    func next(at now: Date, calendar: Calendar = .current) -> Passage {
-        if let active { return Passage(id: active) }
+    func next(at now: Date, calendar: Calendar = .current, focus: Int = 0) -> Passage {
+        let focused = (1...30).contains(focus)
+        if let active, !focused || Passage(id: active).juz == focus { return Passage(id: active) }
         // Only a current prayer result can promote a passage. A later
         // practice grade supersedes it, even when the prayer log is retained.
         let prayerRetries = Set(prayers.compactMap { log -> Int? in
@@ -128,7 +129,8 @@ struct MurajaaPlan: Codable {
             }
             return (rank, date, p.id)
         }
-        return Passage.all.min { priority($0) < priority($1) }!
+        let candidates = focused ? Passage.all.filter { $0.juz == focus } : Passage.all
+        return candidates.min { priority($0) < priority($1) }!
     }
 }
 
