@@ -167,6 +167,8 @@ private struct ReviewToday: View {
                         PassageTitle(passage: next)
                         if let verse = plan.bookmarks[next.id] {
                             Text("Resume at \(Passage.reference(verse))")
+                        } else if let trouble = plan.reviews[next.id]?.difficulty {
+                            Text("Give \(Passage.reference(trouble)) another try. Then recite the whole thumn.")
                         } else if (plan.reviews[next.id]?.grade ?? plan.samples[next.id]) == .rusty {
                             Text("You marked this passage rusty. Try it again from memory.")
                         }
@@ -293,7 +295,15 @@ private struct Recitation: View {
                         Text("Resume at \(Passage.reference(resume))").bold()
                     }
                     if let trouble = previous?.difficulty {
-                        Text("Last difficult ayah · \(Passage.reference(trouble))")
+                        if WarshText.bundled != nil {
+                            NavigationLink {
+                                QuranReader(passage: passage, start: trouble, voicePractice: true)
+                            } label: {
+                                Label("Practice from \(Passage.reference(trouble))", systemImage: "repeat")
+                            }
+                        } else {
+                            Text("Last difficult ayah · \(Passage.reference(trouble))")
+                        }
                     }
                 }
             }

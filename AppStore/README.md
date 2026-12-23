@@ -1,4 +1,4 @@
-# Awdah 1.0 release guide
+# Awdah 1.1 release guide
 
 Awdah is free, with no ads, subscription, purchase, sign-in or paid widget. Keep the existing bundle IDs to preserve the app’s data container and widget connection.
 
@@ -13,7 +13,7 @@ In [App Store Connect](https://appstoreconnect.apple.com/apps), choose **Apps �
 | Primary language | English (U.S.) |
 | Bundle ID | `com.dahuum.salatwidget` |
 | SKU for a new record | `AWDAH-IOS-001` |
-| Version | 1.0 |
+| Version | 1.1 |
 | Price | Free |
 | Primary / secondary category | Education / Reference |
 | Privacy policy URL | https://github.com/Dahuum/waqt/blob/main/PRIVACY.md |
@@ -37,7 +37,7 @@ git pull --ff-only origin main
 ./Scripts/archive.sh
 ```
 
-The script runs the checks, prepares the store materials, allows Xcode to update automatic provisioning, verifies the signed app and extension, and opens the archive locally. It does not upload. The default build is 2. If that build has already been uploaded for this version, run the script with a higher unused build number, for example `BUILD_NUMBER=3 ./Scripts/archive.sh`. You can also select **SalatWidget → Any iOS Device → Product → Archive** in Xcode.
+The script runs the checks, prepares the store materials, allows Xcode to update automatic provisioning, verifies the signed app and extension, and opens the archive locally. It does not upload. The default build is 3. If that build has already been uploaded for this version, run the script with a higher unused build number, for example `BUILD_NUMBER=4 ./Scripts/archive.sh`. You can also select **SalatWidget → Any iOS Device → Product → Archive** in Xcode.
 
 In Organizer, validate the archive and check the generated privacy report. Choose **Distribute App → App Store Connect → Upload**. [Apple’s upload instructions](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/) cover processing and build selection.
 

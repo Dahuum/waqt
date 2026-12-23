@@ -25,6 +25,20 @@ enum MurajaaChecks {
         let today = Date(timeIntervalSince1970: 1_800_000_000)
         let tomorrow = today.addingTimeInterval(86_400)
         let later = today.addingTimeInterval(40 * 86_400)
+        var retry = MurajaaPlan()
+        let hard = all[37]
+        retry.sample(hard, grade: .notYet)
+        precondition(retry.next(at: later) != hard)
+        retry.grade(hard, .firm, at: today)
+        retry.grade(hard, .notYet, at: today, difficulty: hard.last, prayer: "Sunnah")
+        precondition(retry.next(at: today) != hard)
+        precondition(retry.next(at: tomorrow) == hard)
+        retry.grade(hard, .notYet, at: tomorrow, difficulty: hard.last)
+        precondition(retry.next(at: tomorrow.addingTimeInterval(2 * 86400)) != hard)
+        precondition(retry.next(at: tomorrow.addingTimeInterval(3 * 86400)) == hard)
+        retry.grade(hard, .firm, at: later)
+        precondition(retry.next(at: later.addingTimeInterval(86400)) != hard)
+
         var plan = MurajaaPlan()
         precondition(plan.next(at: today).id == 1)
         for hizb in 1...60 {

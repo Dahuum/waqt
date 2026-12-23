@@ -96,6 +96,15 @@ struct MurajaaPlan: Codable {
     // tomorrow when possible, then prefer rusty material. Rotate firm passages by age.
     func next(at now: Date, calendar: Calendar = .current) -> Passage {
         if let active { return Passage(id: active) }
+        // Only a current prayer result can promote a passage. A later
+        // practice grade supersedes it, even when the prayer log is retained.
+        let prayerRetries = Set(prayers.compactMap { log -> Int? in
+            guard log.review.grade == .notYet,
+                  reviews[log.passage]?.date == log.review.date else { return nil }
+            return log.passage
+        })
+        let today = calendar.startOfDay(for: now)
+        let restUntil = calendar.date(byAdding: .day, value: -2, to: today) ?? today
         func priority(_ p: Passage) -> (Int, Date, Int) {
             let review = reviews[p.id]
             let date = review?.date ?? .distantPast
@@ -111,7 +120,10 @@ struct MurajaaPlan: Codable {
                 case .rusty: rank = 1
                 case nil: rank = 2
                 case .firm: rank = 3
-                case .notYet: rank = 4
+                case .notYet:
+                    // Give hard practice attempts two rest days. Spot checks
+                    // alone do not interrupt the first pass through the Quran.
+                    rank = prayerRetries.contains(p.id) || (review != nil && date < restUntil) ? 1 : 4
                 }
             }
             return (rank, date, p.id)

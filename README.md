@@ -13,6 +13,9 @@ calculations are local. The Salat tab uses Apple geocoding for city names.
   is saved on first launch. Spot checks inform priorities without certifying recall.
 - Days 4–14: try one full thumn a day with your own mushaf. Mark Firm, Rusty or
   Not yet. Paused passages resume at a chosen ayah. Missed days never add work.
+  After “I got stuck” in prayer, that thumn joins rusty passages the next day.
+  A “Not yet” practice grade joins that group after two intervening rest days.
+  A spot check alone never triggers that promotion.
 - **After prayer** logs a previously firm thumn and any difficult ayah. Prayer
   assignments are deferred pending teacher review. No audio is bundled.
 - **Weekly listener** lets a person who heard all 16 firm thumns confirm a juz
@@ -74,7 +77,7 @@ effects. The session never marks a passage Firm or certifies a listener.
 Recognition runs locally. The model loads on a background queue when the live
 screen opens. One AVAudioEngine tap feeds the recognizer and an optional AAC
 draft. During speech the decoder samples the latest 3.6 seconds at most once
-per 240 ms. After five results without progress, the decoder alternates pairs
+per 200 ms. After five results without progress, the decoder alternates pairs
 of six-second and short windows until a match is found. Token timestamps help keep
 overlapping audio from revealing a repeated phrase twice. Restarting the mic
 or retrying an ayah resets the timing and any unconfirmed gap.
