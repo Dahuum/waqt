@@ -60,6 +60,22 @@ enum LiveChecks {
     }
 
     static func main() throws {
+        var rolling = RecentAudio()
+        var reference = [Float]()
+        for size in [3, 5, 0, 12, 4, 23, 1, 7, 10] {
+            let chunk = (0..<size).map { Float(reference.count + $0) }
+            reference += chunk
+            rolling.append(chunk, capacity: 17)
+            for length in 0...17 {
+                precondition(rolling.latest(length) == Array(reference.suffix(length)))
+            }
+        }
+        rolling = RecentAudio()
+        precondition(rolling.latest(17).isEmpty)
+        for burst in 2...32 {
+            let delay = RevealTiming.wordDelay(backlog: burst, reduceMotion: false)
+            precondition(delay * UInt64(burst - 1) <= 160_000_000)
+        }
         let corpus = WarshText(source: try String(contentsOfFile: "Resources/Warsh.txt"))!
         checkOverlappingAudio(corpus)
         let p = Passage(id: 1)

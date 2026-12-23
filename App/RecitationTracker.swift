@@ -1,5 +1,39 @@
 import Foundation
 
+/// Writer-owned rolling PCM. Keep tap chunks intact so trimming old audio
+/// never moves several seconds of samples on the recording queue.
+struct RecentAudio {
+    private var chunks = [[Float]]()
+    private(set) var count = 0
+
+    mutating func append(_ chunk: [Float], capacity: Int) {
+        guard !chunk.isEmpty else { return }
+        chunks.append(chunk)
+        count += chunk.count
+        while let first = chunks.first, count - first.count >= capacity {
+            count -= first.count
+            chunks.removeFirst()
+        }
+    }
+
+    func latest(_ requested: Int) -> [Float] {
+        let length = min(count, requested)
+        var output = [Float]()
+        output.reserveCapacity(length)
+        var skip = count - length
+        for chunk in chunks {
+            if skip >= chunk.count {
+                skip -= chunk.count
+            } else {
+                output.append(contentsOf: chunk.dropFirst(skip))
+                skip = 0
+            }
+        }
+        return output
+    }
+}
+
+
 /// Keep the short, responsive window while words are arriving. If the
 /// tracker stalls, try longer windows in pairs so the second result can
 /// corroborate a gap in the first without switching context in between.
@@ -237,11 +271,11 @@ struct RecitationTracker {
 enum RevealTiming {
     static func wordDelay(backlog: Int, reduceMotion: Bool) -> UInt64 {
         guard !reduceMotion, backlog > 1 else { return 0 }
-        return UInt64(min(62, 180 / backlog)) * 1_000_000
+        return UInt64(min(55, 160 / (backlog - 1))) * 1_000_000
     }
 
     static func boundaryDelay(ahead: Bool, reduceMotion: Bool) -> UInt64 {
         if reduceMotion { return 120_000_000 }
-        return ahead ? 180_000_000 : 360_000_000
+        return ahead ? 140_000_000 : 300_000_000
     }
 }

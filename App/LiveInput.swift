@@ -36,7 +36,7 @@ final class LiveInput {
     // Only writer mutates the following after start.
     private var file: AVAudioFile?
     private var scratch: AVAudioPCMBuffer?
-    private var samples = [Float]()
+    private var samples = RecentAudio()
     private var context = RecitationWindow()
     private var frames = 0
     private var lastDecode = 0
@@ -99,16 +99,15 @@ final class LiveInput {
             lastMeter = frames
             report(.meter(Double(frames) / Double(rate), min(1, sqrt(rms) * 3)))
         }
-        samples.append(contentsOf: chunk)
         // Bound context and skip stale inference during silence. Leave a
         // short tail so the last word still gets a second observation.
         let capacity = rate * RecitationWindow.maximumSeconds
-        if samples.count > capacity + rate / 2 { samples.removeFirst(samples.count - capacity) }
-        guard samples.count >= rate * 4 / 10, frames - lastDecode >= rate * 24 / 100,
+        samples.append(chunk, capacity: capacity)
+        guard samples.count >= rate * 32 / 100, frames - lastDecode >= rate * 20 / 100,
               lastSpeech > 0, frames - lastSpeech < rate * 65 / 100,
               available.wait(timeout: .now()) == .success else { return }
         lastDecode = frames
-        let window = Array(samples.suffix(context.frames(rate: rate)))
+        let window = samples.latest(context.frames(rate: rate))
         let windowStart = Double(frames - window.count) / Double(rate)
         let stamp = generation
         Self.decoder.async { [weak self] in
@@ -136,7 +135,7 @@ final class LiveInput {
         writer.sync {
             generation += 1
             context = RecitationWindow()
-            samples.removeAll(keepingCapacity: true)
+            samples = RecentAudio()
             lastSpeech = 0
             return generation
         }
@@ -153,7 +152,7 @@ final class LiveInput {
         writer.sync {
             accepting = false
             file = nil
-            samples.removeAll()
+            samples = RecentAudio()
         }
     }
 }

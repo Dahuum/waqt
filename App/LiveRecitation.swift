@@ -135,7 +135,7 @@ struct LiveRecitation: View {
                 ScrollViewReader { proxy in
                     ScrollView(showsIndicators: false) {
                         AyahLines {
-                            ForEach(Array(range), id: \.self) { index in
+                            ForEach(range, id: \.self) { index in
                                 RevealingWord(text: tracker.words[index].text,
                                               visible: index < shown,
                                               uncertain: tracker.checks.contains(index),
@@ -259,19 +259,29 @@ struct LiveRecitation: View {
     // This only animates words already matched by the model or requested as
     // hints. It never estimates a reader's speed or advances through silence.
     @MainActor private func revealMatches() async {
+        // Keep a burst on one cadence instead of slowing down at its tail.
+        var cadence = UInt64.max
         while !Task.isCancelled && !finished {
             if shown < tracker.cursor && shown < range.upperBound {
                 let backlog = tracker.cursor - shown
-                let delay = RevealTiming.wordDelay(backlog: backlog, reduceMotion: reduce)
+                cadence = min(cadence, RevealTiming.wordDelay(backlog: backlog, reduceMotion: reduce))
                 shown += 1
-                if delay > 0 && shown < range.upperBound {
-                    do { try await Task.sleep(nanoseconds: delay) } catch { return }
+                if cadence > 0 && shown < range.upperBound {
+                    do { try await Task.sleep(nanoseconds: cadence) } catch { return }
                 }
             } else if shown == range.upperBound {
                 // Wait briefly for the last word to settle. When the reciter
                 // is already in the next ayah, use a shorter crossfade.
-                let delay = RevealTiming.boundaryDelay(ahead: tracker.cursor > shown, reduceMotion: reduce)
-                do { try await Task.sleep(nanoseconds: delay) } catch { return }
+                cadence = UInt64.max
+                let minimum = RevealTiming.boundaryDelay(ahead: true, reduceMotion: reduce)
+                let hold = RevealTiming.boundaryDelay(ahead: false, reduceMotion: reduce)
+                do {
+                    try await Task.sleep(nanoseconds: minimum)
+                    // New speech may have arrived while the last word faded in.
+                    if tracker.cursor == shown && hold > minimum {
+                        try await Task.sleep(nanoseconds: hold - minimum)
+                    }
+                } catch { return }
                 guard !Task.isCancelled else { return }
                 if verse == passage.last {
                     audio.stop()
@@ -279,9 +289,6 @@ struct LiveRecitation: View {
                     remember()
                 } else {
                     withAnimation(reduce ? nil : .easeInOut(duration: 0.2)) { verse += 1 }
-                    if !reduce && tracker.cursor > shown {
-                        do { try await Task.sleep(nanoseconds: 50_000_000) } catch { return }
-                    }
                 }
             } else { return }
         }
