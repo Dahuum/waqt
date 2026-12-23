@@ -33,7 +33,9 @@ Sign in to Xcode with the enrolled team. Confirm that both targets use team `4AY
 From the project folder run
 
 ```sh
-git pull --ff-only origin main
+git fetch origin
+git switch feature/awdah-1.1
+git pull --ff-only origin feature/awdah-1.1
 ./Scripts/archive.sh
 ```
 
@@ -42,6 +44,14 @@ The script runs the checks, prepares the store materials, allows Xcode to update
 In Organizer, validate the archive and check the generated privacy report. Choose **Distribute App → App Store Connect → Upload**. [Apple’s upload instructions](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/) cover processing and build selection.
 
 ## 3. Check the build and listing
+
+Before submitting 1.1, publish the reviewed support and privacy changes on main. The App Store URLs and in-app links reference main. Keep the pending 1.0 submission separate. Check the [update notes](en-US/whats_new.txt) against the exact signed build.
+
+- Install over a test copy of 1.0 with an existing plan, both widgets configured for Salat, a bookmark and a saved take. Verify each item before grading any new attempts. Deleting the app removes the private files.
+- In Today, focus on Juz 30, resume from a difficult ayah, then switch back to All 30 juz. Compare the recommendation with the saved place. Verify the Daily review widget starts with no passage, respects the display toggle, and returns to the shortcut at midnight.
+- Open Read → Find a mushaf page. Try 3, ٤, 640 and an out-of-range number. Test previous and next, a bookmarked ayah, hidden ayat and the largest type size. Compare page references against the Moroccan Muhammadi edition.
+- Compare live recitation to build 2 with the same passage, room and iPhone. Test silence, fast transitions, repeated phrases, Reduce Motion and recording interrupted by an incoming call. Do not send personal recordings to support.
+
 
 Open `build/AppStore/index.html` on your Mac for copy buttons and the screenshot gallery. To prepare just these materials without signing, run the following from the project folder.
 
