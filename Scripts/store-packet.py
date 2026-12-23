@@ -18,6 +18,7 @@ fields = [
     ("Promotional text", "promotional_text"),
     ("Description", "description"),
     ("Keywords", "keywords"),
+    ("What’s New in This Version", "whats_new"),
 ]
 items = [(label, (store / "en-US" / f"{key}.txt").read_text().strip()) for label, key in fields]
 items += [

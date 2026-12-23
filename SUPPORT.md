@@ -30,3 +30,15 @@ Open **Today → My recordings**. Keep or discard a pending draft before saving 
 ## How do I set up Salat?
 
 Open **Salat → Use My Location**, then choose the calculation method and offsets in Settings. Check the device's time zone and compare times with your local mosque. Add **Awdah · Salat** from the Home Screen or Lock Screen widget gallery. Reopen Salat when you travel or change permissions. Optional alerts use the system sound. Visit Salat at least every five days to renew them.
+
+## Where are the page numbers?
+
+Open **Read → Find a mushaf page**. The Moroccan Muhammadi index uses Mushaf.ma references from 3 to 640. Each page shows complete ayat, with line breaks that adapt to your screen. Other editions may use different numbers.
+
+## Can I focus on one juz?
+
+Under **Today → My daily plan**, change **Focus**. Choose **All 30 juz** to return to the full rotation. Your bookmarks and listener confirmations stay saved.
+
+## How do I use the Daily review widget?
+
+Add **Awdah · Daily review** from the Home Screen widget gallery. Tap it to open Today. The widget works without location or microphone access. Enable **Show passage on widget** under **My daily plan** to show your passage or completion status. Open Awdah to refresh it after midnight. Turning the option off requests a refresh from iOS. Remove the widget if you need to hide its contents immediately.

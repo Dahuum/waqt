@@ -57,7 +57,8 @@ private struct PageLibrary: View {
     @State private var query = ""
 
     var body: some View {
-        let pages = MuhammadiPages.numbers.filter { query.isEmpty || String($0) == query }
+        let digits = query.compactMap(\.wholeNumberValue).map(String.init).joined()
+        let pages = MuhammadiPages.numbers.filter { query.isEmpty || String($0) == digits }
         List {
             Section {
                 if query.isEmpty, let saved = store.plan.readingPlace, (1...6214).contains(saved) {
@@ -154,15 +155,8 @@ struct QuranReader: View {
                         }
                     }
                 if let page {
-                    HStack {
-                        Button("Previous") { movePage(page - 1) }
-                            .disabled(page == MuhammadiPages.numbers.lowerBound)
-                        Spacer()
-                        Text("Page \(page)").monospacedDigit().font(.subheadline)
-                        Spacer()
-                        Button("Next") { movePage(page + 1) }
-                            .disabled(page == MuhammadiPages.numbers.upperBound)
-                    }.padding(.horizontal).padding(.vertical, 8)
+                    pageControls(page)
+                        .padding(.horizontal).padding(.vertical, 8)
                 }
             } else {
                 Text("The Warsh text couldn’t be loaded. Please use your printed mushaf.")
@@ -186,6 +180,33 @@ struct QuranReader: View {
                 }
             }
         }
+    }
+
+    @ViewBuilder
+    private func pageControls(_ current: Int) -> some View {
+        let controls = HStack {
+            Button { movePage(current - 1) } label: {
+                Label("Previous page", systemImage: "chevron.backward")
+                    .labelStyle(.iconOnly).frame(minWidth: 34, minHeight: 30)
+            }.disabled(current == MuhammadiPages.numbers.lowerBound)
+            Spacer()
+            Text(Passage.reference(verses.lowerBound))
+                .font(.subheadline.weight(.medium)).lineLimit(2)
+            Spacer()
+            Button { movePage(current + 1) } label: {
+                Label("Next page", systemImage: "chevron.forward")
+                    .labelStyle(.iconOnly).frame(minWidth: 34, minHeight: 30)
+            }.disabled(current == MuhammadiPages.numbers.upperBound)
+        }
+        #if compiler(>=6.2)
+        if #available(iOS 26.0, *) {
+            controls.buttonStyle(.glass)
+        } else {
+            controls.buttonStyle(.bordered)
+        }
+        #else
+        controls.buttonStyle(.bordered)
+        #endif
     }
 
     private func movePage(_ target: Int) {
