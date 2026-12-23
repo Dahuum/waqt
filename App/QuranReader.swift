@@ -7,7 +7,8 @@ struct QuranLibrary: View {
     @State private var results = Concordance()
     @State private var sameLetters = false
     @State private var selectedSurah: Int?
-    private var searchKey: String { (sameLetters ? "1" : "0") + query }
+    @State private var position = MatchPosition.anywhere
+    private var searchKey: String { position.rawValue + (sameLetters ? "1" : "0") + query }
     @State private var completedQuery = ""
 
     var body: some View {
@@ -24,6 +25,11 @@ struct QuranLibrary: View {
                 }
             }
             if query.isEmpty {
+                NavigationLink {
+                    RepetitionMap(source: nil)
+                } label: {
+                    Label("Repeated wording", systemImage: "square.stack.3d.up")
+                }
                 NavigationLink {
                     PageLibrary()
                 } label: {
@@ -56,6 +62,7 @@ struct QuranLibrary: View {
             }
             if !query.contains(":") && !RecitationTracker.normalize(query).isEmpty {
                 Section {
+                    PositionPicker(position: $position)
                     Picker("Spelling", selection: $sameLetters) {
                         Text("Flexible").tag(false)
                         Text("Same letters").tag(true)
@@ -88,7 +95,7 @@ struct QuranLibrary: View {
                 return
             }
             do { try await Task.sleep(nanoseconds: 160_000_000) } catch { return }
-            let found = await WarshLookup.shared.results(for: input, sameLetters: sameLetters)
+            let found = await WarshLookup.shared.results(for: input, sameLetters: sameLetters, position: position)
             guard !Task.isCancelled, key == searchKey else { return }
             results = found
             completedQuery = key
@@ -176,6 +183,101 @@ private struct VerseResults: View {
     }
 }
 
+private struct PositionPicker: View {
+    @Binding var position: MatchPosition
+
+    var body: some View {
+        Picker("Match", selection: $position) {
+            ForEach(MatchPosition.allCases, id: \.self) { item in
+                Text(item.rawValue).tag(item)
+            }
+        }
+    }
+}
+
+private struct RepetitionMap: View {
+    let source: Int?
+    @State private var position = MatchPosition.whole
+    @State private var length = 3
+    @State private var groups: [RepeatGroup]?
+    private var key: String { position.rawValue + String(length) }
+
+    var body: some View {
+        List {
+            Section {
+                if let source {
+                    Text(Passage.reference(source)).font(.headline)
+                    if let corpus = WarshText.bundled {
+                        Text(verbatim: corpus.text(at: source))
+                            .font(.custom("ScheherazadeNew-Regular", size: 24, relativeTo: .body))
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                    }
+                }
+                PositionPicker(position: $position)
+                if position != .whole {
+                    Picker("Words in a row", selection: $length) {
+                        ForEach(1...24, id: \.self) { count in
+                            Text(String(count)).tag(count)
+                        }
+                    }
+                }
+            } footer: {
+                Text("Same letters in at least two ayat. Vowel marks and ayah numbers are ignored. Counts include the selected ayah.")
+            }
+            if let groups {
+                if groups.isEmpty {
+                    Text("No repeats here. Try a shorter phrase or another match type.")
+                } else {
+                    Section(String(groups.count) + (groups.count == 1 ? " group" : " groups")) {
+                        ForEach(groups) { group in
+                            NavigationLink {
+                                RepetitionDetail(group: group)
+                            } label: {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    if let corpus = WarshText.bundled {
+                                        Text(verbatim: group.phrase(in: corpus))
+                                            .font(.custom("ScheherazadeNew-Regular", size: 25, relativeTo: .body))
+                                            .frame(maxWidth: .infinity, alignment: .trailing)
+                                    }
+                                    Text("\(group.total) occurrences · \(group.hits.count) ayat")
+                                        .font(.subheadline).foregroundStyle(.secondary)
+                                }.padding(.vertical, 4)
+                            }
+                        }
+                    }
+                }
+            } else {
+                ProgressView("Finding repeated wording…")
+            }
+        }
+        .navigationTitle("Repeated wording")
+        .navigationBarTitleDisplayMode(.inline)
+        .task(id: key) {
+            groups = nil
+            let found = await WarshLookup.shared.groups(position, length: length, source: source)
+            if !Task.isCancelled { groups = found }
+        }
+    }
+}
+
+private struct RepetitionDetail: View {
+    let group: RepeatGroup
+    @State private var selected: Int?
+
+    var body: some View {
+        List {
+            if let corpus = WarshText.bundled {
+                Text(verbatim: group.phrase(in: corpus))
+                    .font(.custom("ScheherazadeNew-Regular", size: 28, relativeTo: .body))
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+            }
+            ConcordanceResults(result: Concordance(group.hits), selected: $selected)
+        }
+        .navigationTitle("All occurrences")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
 private struct SharedWording: View {
     let source: Int
     @State private var matches: [VerseHit]?
@@ -186,6 +288,11 @@ private struct SharedWording: View {
                     Text(verbatim: corpus.text(at: source))
                         .font(.custom("ScheherazadeNew-Regular", size: 26, relativeTo: .body))
                         .frame(maxWidth: .infinity, alignment: .trailing)
+                }
+                NavigationLink {
+                    RepetitionMap(source: source)
+                } label: {
+                    Label("Explore repeats in this ayah", systemImage: "square.stack.3d.up")
                 }
                 Text("Matches share at least three consecutive words after spelling normalization. The longest matches appear first.")
                     .font(.footnote).foregroundStyle(.secondary)

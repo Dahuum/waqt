@@ -78,6 +78,34 @@ struct WarshText {
     }
 }
 
+enum MatchPosition: String, CaseIterable {
+    case whole = "Whole ayah"
+    case opening = "Beginning"
+    case ending = "Ending"
+    case anywhere = "Anywhere"
+
+    func accepts(_ span: Range<Int>, count: Int) -> Bool {
+        switch self {
+        case .whole: return span.count == count
+        case .opening: return span.lowerBound == 0
+        case .ending: return span.upperBound == count
+        case .anywhere: return true
+        }
+    }
+}
+
+struct RepeatGroup: Identifiable {
+    let hits: [VerseHit]
+    let total: Int
+    var id: Int { hits[0].id * 1000 + hits[0].spans[0].lowerBound }
+
+    func phrase(in corpus: WarshText) -> String {
+        let first = hits[0]
+        let words = WarshIndex.words(corpus.text(at: first.id))
+        return words[first.spans[0]].joined(separator: " ")
+    }
+}
+
 struct VerseHit: Identifiable {
     let id: Int
     let spans: [Range<Int>]
@@ -106,6 +134,7 @@ struct WarshIndex {
     private var dictionary = [String: Int]()
     private var aliases = [String: Set<Int>]()
     private var rows = [[Int]]()
+    private var exactRows = [[Int]]()
     private var postings = [[Int]]()
 
     private static func fold(_ raw: String) -> String {
@@ -129,13 +158,20 @@ struct WarshIndex {
 
     init(_ corpus: WarshText) {
         self.corpus = corpus
+        var spellingIDs = [String: Int]()
         rows.reserveCapacity(6214)
+        exactRows.reserveCapacity(6214)
         for id in 1...6214 {
             var row = [Int]()
+            var exact = [Int]()
             for word in corpus.text(at: id).split(whereSeparator: { $0.isWhitespace || $0.isPunctuation }) {
                 let raw = String(word)
                 let key = Self.fold(raw)
                 guard !key.isEmpty else { continue }
+                let spelling = Self.letters(word)
+                let spellingID = spellingIDs[spelling] ?? spellingIDs.count
+                spellingIDs[spelling] = spellingID
+                exact.append(spellingID)
                 let token = dictionary[key] ?? postings.count
                 if token == postings.count {
                     dictionary[key] = token
@@ -151,6 +187,7 @@ struct WarshIndex {
                 row.append(token)
             }
             rows.append(row)
+            exactRows.append(exact)
         }
     }
 
@@ -172,7 +209,7 @@ struct WarshIndex {
         occurrences(text).map(\.id)
     }
 
-    func occurrences(_ text: String, sameLetters: Bool = false) -> [VerseHit] {
+    func occurrences(_ text: String, sameLetters: Bool = false, position: MatchPosition = .anywhere) -> [VerseHit] {
         if text.contains(":") { return Self.reference(text).map { [VerseHit(id: $0, spans: [])] } ?? [] }
         let spelling = sameLetters ? Self.words(text).map(Self.letters) : []
         var terms = [Set<Int>]()
@@ -198,11 +235,62 @@ struct WarshIndex {
             var spans = [Range<Int>]()
             for start in 0...(row.count - terms.count) {
                 let range = start..<(start + terms.count)
+                guard position.accepts(range, count: row.count) else { continue }
                 guard terms.indices.allSatisfy({ terms[$0].contains(row[start + $0]) }) else { continue }
                 if sameLetters && original[range].map(Self.letters) != spelling { continue }
                 spans.append(range)
             }
             return spans.isEmpty ? nil : VerseHit(id: id, spans: spans)
+        }
+    }
+
+    // Group equal slices, retaining every occurrence but requiring two distinct ayat.
+    // A source filter limits the keys we index to phrases present in that ayah.
+    func groups(_ position: MatchPosition, length: Int, source: Int? = nil) -> [RepeatGroup] {
+        guard length > 0 else { return [] }
+        func starts(_ row: [Int]) -> Range<Int> {
+            if position == .whole { return 0..<1 }
+            guard row.count >= length else { return 0..<0 }
+            let last = row.count - length
+            switch position {
+            case .opening: return 0..<1
+            case .ending: return last..<(last + 1)
+            default: return 0..<(last + 1)
+            }
+        }
+        var buckets = [ArraySlice<Int>: [VerseHit]]()
+        if let source {
+            guard (1...exactRows.count).contains(source) else { return [] }
+            let row = exactRows[source - 1]
+            for start in starts(row) {
+                let width = position == .whole ? row.count : length
+                buckets[row[start..<(start + width)]] = []
+            }
+            if buckets.isEmpty { return [] }
+        }
+        for (offset, row) in exactRows.enumerated() {
+            if Task.isCancelled { return [] }
+            let width = position == .whole ? row.count : length
+            for start in starts(row) {
+                let span = start..<(start + width)
+                let key = row[span]
+                if source != nil && buckets[key] == nil { continue }
+                let id = offset + 1
+                if buckets[key]?.last?.id == id {
+                    let previous = buckets[key]!.removeLast()
+                    buckets[key]!.append(VerseHit(id: id, spans: previous.spans + [span]))
+                } else {
+                    buckets[key, default: []].append(VerseHit(id: id, spans: [span]))
+                }
+            }
+        }
+        let groups = buckets.values.compactMap { hits -> RepeatGroup? in
+            guard hits.count > 1 else { return nil }
+            let total = hits.reduce(0) { $0 + $1.spans.count }
+            return RepeatGroup(hits: hits, total: total)
+        }
+        return groups.sorted { lhs, rhs in
+            lhs.hits.count == rhs.hits.count ? lhs.id < rhs.id : lhs.hits.count > rhs.hits.count
         }
     }
 
@@ -245,11 +333,15 @@ actor WarshLookup {
         return Task.isCancelled ? nil : cached
     }
 
-    func results(for query: String, sameLetters: Bool) -> Concordance {
+    func results(for query: String, sameLetters: Bool, position: MatchPosition) -> Concordance {
         if query.contains(":") {
             return Concordance(WarshIndex.reference(query).map { [VerseHit(id: $0, spans: [])] } ?? [])
         }
-        return Concordance(index()?.occurrences(query, sameLetters: sameLetters) ?? [])
+        return Concordance(index()?.occurrences(query, sameLetters: sameLetters, position: position) ?? [])
+    }
+
+    func groups(_ position: MatchPosition, length: Int, source: Int?) -> [RepeatGroup] {
+        index()?.groups(position, length: length, source: source) ?? []
     }
 
     func related(to id: Int) -> [VerseHit] { index()?.sharedRuns(to: id) ?? [] }
