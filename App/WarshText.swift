@@ -78,8 +78,31 @@ struct WarshText {
     }
 }
 
+struct VerseHit: Identifiable {
+    let id: Int
+    let spans: [Range<Int>]
+}
+
+// A match count includes every starting position, even inside a single ayah.
+struct Concordance {
+    let hits: [VerseHit]
+    let counts: [Int: Int]
+    let total: Int
+
+    init(_ hits: [VerseHit] = []) {
+        self.hits = hits
+        var counts = [Int: Int]()
+        for hit in hits {
+            counts[Passage.surah(hit.id), default: 0] += hit.spans.count
+        }
+        self.counts = counts
+        total = counts.values.reduce(0, +)
+    }
+}
+
 /// Token IDs and postings only. Display text always comes from WarshText.
 struct WarshIndex {
+    private let corpus: WarshText
     private var dictionary = [String: Int]()
     private var aliases = [String: Set<Int>]()
     private var rows = [[Int]]()
@@ -89,7 +112,23 @@ struct WarshIndex {
         RecitationTracker.normalize(raw).replacingOccurrences(of: "ءا", with: "ا")
     }
 
+    static func words(_ text: String) -> [Substring] {
+        text.split(whereSeparator: { $0.isWhitespace || $0.isPunctuation })
+            .filter { !fold(String($0)).isEmpty }
+    }
+
+    // Preserve letter distinctions including hamza, ta marbuta and alif maqsura.
+    private static func letters(_ word: Substring) -> String {
+        String(String.UnicodeScalarView(word.unicodeScalars.filter {
+            switch $0.value {
+            case 0x621...0x63A, 0x641...0x64A, 0x671, 0x6CC, 0x6D2: return true
+            default: return false
+            }
+        }))
+    }
+
     init(_ corpus: WarshText) {
+        self.corpus = corpus
         rows.reserveCapacity(6214)
         for id in 1...6214 {
             var row = [Int]()
@@ -130,7 +169,12 @@ struct WarshIndex {
     }
 
     func search(_ text: String) -> [Int] {
-        if text.contains(":") { return Self.reference(text).map { [$0] } ?? [] }
+        occurrences(text).map(\.id)
+    }
+
+    func occurrences(_ text: String, sameLetters: Bool = false) -> [VerseHit] {
+        if text.contains(":") { return Self.reference(text).map { [VerseHit(id: $0, spans: [])] } ?? [] }
+        let spelling = sameLetters ? Self.words(text).map(Self.letters) : []
         var terms = [Set<Int>]()
         for part in text.split(whereSeparator: { $0.isWhitespace || $0.isPunctuation }) {
             let key = Self.fold(String(part))
@@ -146,22 +190,30 @@ struct WarshIndex {
         // Start from the least frequent term, then verify order within each ayah.
         func cost(_ term: Set<Int>) -> Int { term.reduce(0) { $0 + postings[$1].count } }
         guard let rare = terms.min(by: { cost($0) < cost($1) }) else { return [] }
-        if terms.count == 1, let first = rare.first, rare.count == 1 { return postings[first] }
-        return Set(rare.flatMap { postings[$0] }).sorted().filter { id in
+        let candidates = rare.count == 1 ? postings[rare.first!] : Set(rare.flatMap { postings[$0] }).sorted()
+        return candidates.compactMap { id -> VerseHit? in
             let row = rows[id - 1]
-            guard row.count >= terms.count else { return false }
-            return (0...(row.count - terms.count)).contains { start in
-                terms.indices.allSatisfy { terms[$0].contains(row[start + $0]) }
+            guard row.count >= terms.count else { return nil }
+            let original = sameLetters ? Self.words(corpus.text(at: id)) : []
+            var spans = [Range<Int>]()
+            for start in 0...(row.count - terms.count) {
+                let range = start..<(start + terms.count)
+                guard terms.indices.allSatisfy({ terms[$0].contains(row[start + $0]) }) else { continue }
+                if sameLetters && original[range].map(Self.letters) != spelling { continue }
+                spans.append(range)
             }
+            return spans.isEmpty ? nil : VerseHit(id: id, spans: spans)
         }
     }
 
     /// Rank by longest shared consecutive run, with stable Quran order for ties.
-    func related(to id: Int) -> [Int] {
+    func related(to id: Int) -> [Int] { sharedRuns(to: id).map(\.id) }
+
+    func sharedRuns(to id: Int) -> [VerseHit] {
         guard id > 0, rows.indices.contains(id - 1) else { return [] }
         let source = rows[id - 1]
         guard source.count >= 3 else { return [] }
-        var scores = [Int: Int]()
+        var scores = [Int: Range<Int>]()
         for i in 0...(source.count - 3) {
             let anchor = (i...i+2).min { postings[source[$0]].count < postings[source[$1]].count }!
             for other in postings[source[anchor]] where other != id {
@@ -170,11 +222,15 @@ struct WarshIndex {
                     var length = 1
                     while i + length < source.count && j + length < row.count &&
                             source[i + length] == row[j + length] { length += 1 }
-                    if length >= 3 { scores[other] = max(length, scores[other] ?? 0) }
+                    if length >= 3, length > (scores[other]?.count ?? 0) {
+                        scores[other] = j..<(j + length)
+                    }
                 }
             }
         }
-        return scores.keys.sorted { (-(scores[$0]!), $0) < (-(scores[$1]!), $1) }
+        return scores.map { VerseHit(id: $0.key, spans: [$0.value]) }.sorted {
+            (-$0.spans[0].count, $0.id) < (-$1.spans[0].count, $1.id)
+        }
     }
 }
 
@@ -183,12 +239,18 @@ actor WarshLookup {
     static let shared = WarshLookup()
     private var cached: WarshIndex?
 
-    func results(for query: String, relatedTo id: Int? = nil) -> [Int] {
-        guard !Task.isCancelled else { return [] }
-        if query.contains(":") { return WarshIndex.reference(query).map { [$0] } ?? [] }
+    private func index() -> WarshIndex? {
+        guard !Task.isCancelled else { return nil }
         if cached == nil, let corpus = WarshText.bundled { cached = WarshIndex(corpus) }
-        guard !Task.isCancelled, let cached else { return [] }
-        if let id { return cached.related(to: id) }
-        return cached.search(query)
+        return Task.isCancelled ? nil : cached
     }
+
+    func results(for query: String, sameLetters: Bool) -> Concordance {
+        if query.contains(":") {
+            return Concordance(WarshIndex.reference(query).map { [VerseHit(id: $0, spans: [])] } ?? [])
+        }
+        return Concordance(index()?.occurrences(query, sameLetters: sameLetters) ?? [])
+    }
+
+    func related(to id: Int) -> [VerseHit] { index()?.sharedRuns(to: id) ?? [] }
 }

@@ -4,7 +4,10 @@ struct QuranLibrary: View {
     @EnvironmentObject private var store: ReviewStore
     @State private var query = ""
 
-    @State private var results: [Int] = []
+    @State private var results = Concordance()
+    @State private var sameLetters = false
+    @State private var selectedSurah: Int?
+    private var searchKey: String { (sameLetters ? "1" : "0") + query }
     @State private var completedQuery = ""
 
     var body: some View {
@@ -27,9 +30,9 @@ struct QuranLibrary: View {
                     Label("Find a mushaf page", systemImage: "book.closed")
                 }
             }
-            if !matches.isEmpty || (completedQuery == query && results.isEmpty) {
+            if !matches.isEmpty || (completedQuery == searchKey && results.hits.isEmpty) {
                 Section("Moroccan Warsh · ورش عن نافع") {
-                    if matches.isEmpty && completedQuery == query && results.isEmpty {
+                    if matches.isEmpty && completedQuery == searchKey && results.hits.isEmpty {
                         Text("No match. Try an Arabic phrase, a surah name or a Warsh reference like 2:1.").foregroundStyle(.secondary)
                     }
                     ForEach(matches, id: \.self) { surah in
@@ -51,36 +54,108 @@ struct QuranLibrary: View {
                     }
                 }
             }
-            if !query.isEmpty && completedQuery != query {
+            if !query.contains(":") && !RecitationTracker.normalize(query).isEmpty {
+                Section {
+                    Picker("Spelling", selection: $sameLetters) {
+                        Text("Flexible").tag(false)
+                        Text("Same letters").tag(true)
+                    }.pickerStyle(.segmented)
+                } footer: {
+                    Text(sameLetters
+                         ? "Counts whole words with the same letters. Vowel marks and elongation marks are ignored."
+                         : "Groups some spelling variants. Matches stay within one ayah and include repeated words.")
+                }
+            }
+            if !query.isEmpty && completedQuery != searchKey {
                 ProgressView("Searching offline…")
-            } else if !query.isEmpty && !results.isEmpty {
-                Section("Ayat · " + String(results.count)) {
-                    VerseResults(ids: results)
+            } else if !query.isEmpty && !results.hits.isEmpty {
+                if query.contains(":") {
+                    VerseResults(hits: results.hits)
+                } else {
+                    ConcordanceResults(result: results, selected: $selectedSurah)
                 }
             }
         }
         .navigationTitle("Quran")
         .searchable(text: $query, prompt: "Surah, Arabic words or 2:1")
-        .task(id: query) {
+        .task(id: searchKey) {
+            let key = searchKey
             let input = query
+            selectedSurah = nil
             guard input.contains(":") || !RecitationTracker.normalize(input).isEmpty else {
-                results = []
-                completedQuery = input
+                results = Concordance()
+                completedQuery = key
                 return
             }
             do { try await Task.sleep(nanoseconds: 160_000_000) } catch { return }
-            let found = await WarshLookup.shared.results(for: input)
-            guard !Task.isCancelled, input == query else { return }
+            let found = await WarshLookup.shared.results(for: input, sameLetters: sameLetters)
+            guard !Task.isCancelled, key == searchKey else { return }
             results = found
-            completedQuery = input
+            completedQuery = key
         }
     }
 }
 
-private struct VerseResults: View {
-    let ids: [Int]
+private struct ConcordanceResults: View {
+    let result: Concordance
+    @Binding var selected: Int?
+
     var body: some View {
-        ForEach(ids, id: \.self) { id in
+        let visible = selected.map { number in
+            result.hits.filter { Passage.surah($0.id) == number }
+        } ?? result.hits
+        let count = selected.flatMap { result.counts[$0] } ?? result.total
+        Section {
+            HStack {
+                statistic(count, count == 1 ? "Occurrence" : "Occurrences")
+                Divider()
+                statistic(visible.count, visible.count == 1 ? "Ayah" : "Ayat")
+                Divider()
+                let surahs = selected == nil ? result.counts.count : 1
+                statistic(surahs, surahs == 1 ? "Surah" : "Surahs")
+            }.padding(.vertical, 4)
+            Picker("Show", selection: $selected) {
+                Text("All surahs").tag(nil as Int?)
+                ForEach(result.counts.keys.sorted(), id: \.self) { surah in
+                    Text("\(MushafIndex.names[surah]) · \(result.counts[surah] ?? 0)").tag(Optional(surah))
+                }
+            }
+        }
+        Section("Matching ayat") { VerseResults(hits: visible) }
+    }
+
+    private func statistic(_ value: Int, _ title: String) -> some View {
+        VStack(spacing: 3) {
+            Text(String(value)).font(.title2.bold().monospacedDigit())
+            Text(title).font(.caption).foregroundStyle(.secondary)
+        }.frame(maxWidth: .infinity)
+    }
+}
+
+private struct VerseResults: View {
+    let hits: [VerseHit]
+
+    private func highlighted(_ text: String, hit: VerseHit) -> Text {
+        guard !hit.spans.isEmpty else { return Text(verbatim: text) }
+        let words = WarshIndex.words(text)
+        var output = AttributedString()
+        var cursor = text.startIndex
+        for span in hit.spans {
+            let start = max(cursor, words[span.lowerBound].startIndex)
+            let end = words[span.upperBound - 1].endIndex
+            guard start < end else { continue }
+            output += AttributedString(String(text[cursor..<start]))
+            var match = AttributedString(String(text[start..<end]))
+            match.backgroundColor = Color.yellow.opacity(0.32)
+            output += match
+            cursor = end
+        }
+        output += AttributedString(String(text[cursor...]))
+        return Text(output)
+    }
+    var body: some View {
+        ForEach(hits) { hit in
+            let id = hit.id
             NavigationLink {
                 QuranReader(surah: Passage.surah(id), start: id)
             } label: {
@@ -88,9 +163,12 @@ private struct VerseResults: View {
                     Text("\(Passage.reference(id)) · p. \(MuhammadiPages.page(containing: id))")
                         .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
                     if let corpus = WarshText.bundled {
-                        Text(verbatim: corpus.text(at: id))
+                        if hit.spans.count > 1 {
+                            Text("\(hit.spans.count) occurrences").font(.caption.bold()).foregroundStyle(.tint)
+                        }
+                        highlighted(corpus.text(at: id), hit: hit)
                             .font(.custom("ScheherazadeNew-Regular", size: 24, relativeTo: .body))
-                            .lineLimit(3).frame(maxWidth: .infinity, alignment: .trailing)
+                            .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .trailing)
                     }
                 }.padding(.vertical, 4)
             }
@@ -100,7 +178,7 @@ private struct VerseResults: View {
 
 private struct SharedWording: View {
     let source: Int
-    @State private var matches: [Int]?
+    @State private var matches: [VerseHit]?
     var body: some View {
         List {
             Section(Passage.reference(source)) {
@@ -114,13 +192,15 @@ private struct SharedWording: View {
             }
             if let matches {
                 if matches.isEmpty { Text("No other ayah shares a phrase of this length.") }
-                VerseResults(ids: matches)
+                Section("Other ayat · " + String(matches.count)) {
+                    VerseResults(hits: matches)
+                }
             } else {
                 ProgressView("Comparing ayat…")
             }
         }
         .navigationTitle("Shared wording")
-        .task { matches = await WarshLookup.shared.results(for: "", relatedTo: source) }
+        .task { matches = await WarshLookup.shared.related(to: source) }
     }
 }
 
