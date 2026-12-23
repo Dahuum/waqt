@@ -47,6 +47,10 @@ Add **Awdah · Daily review** from the Home Screen widget gallery. Tap it to ope
 
 Search in **Read** using consecutive Arabic words or a Moroccan Warsh reference such as **٥٥:١١**. Open a result for the original ayah. In Read mode, tap the magnifying glass beside a verse to compare other ayat sharing three or more consecutive words after spelling normalization. Results compare wording only. When in doubt, check your mushaf or ask your teacher.
 
+## How do I count a word or phrase?
+
+In **Read**, enter Arabic words. The count includes each occurrence, even several in one ayah. Choose **Show** to filter by surah. **Same letters** ignores vowel marks and preserves differences between letters. **Flexible** also groups some spelling variants. Both modes count whole words within one ayah. A word with an attached prefix counts as a different word. The search uses the bundled Warsh text and excludes the extra opening headings displayed in the reader.
+
 ## Which Quran widget should I choose?
 
 **Finish the ayah** gives two opening words each day. Recite the rest from memory and tap the widget to check it. The practice screen starts with a first-word cue. Tap the ayah to reveal it. This exercise never changes your grade.

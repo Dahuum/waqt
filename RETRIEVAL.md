@@ -1,10 +1,21 @@
-# Awdah · Moroccan Warsh retrieval
+# Awdah · Moroccan Warsh concordance
 
 ## What works today
 
 The source of display text is the pinned Moroccan Muhammadi Warsh resource. All 6,214 ayat have a one-based global ID within this edition. Read accepts a surah name, a Warsh reference such as 55:11 or ٥٥:١١, and Arabic word sequences. A reference goes directly to the verse without building the phrase index. The first phrase lookup builds an in-memory index on a separate actor. Later searches reuse it. Search is debounced and cancelled results cannot replace the current query.
 
-Search strips vocalization, folds selected letter forms, and recognizes some dagger alif spellings. It matches consecutive words within one ayah. Spelling normalization can merge distinct forms. It does not find every spelling, inflection, interpretation or cross-verse continuation. Open the result to read the source. A verse's magnifier compares runs of three or more normalized words. Longer runs rank first, then Quran order. Treat them as practice suggestions. They have no teacher endorsement.
+## Counting rules
+
+All counts come from the bundled edition. Each occurrence starts at a specific word position. A repeated phrase inside one ayah can have several occurrences, including overlapping ones. The ayah and surah counters count distinct locations. Each ayah appears once, even if it spans two thumns. Only the text in the source is indexed. The extra opening headings shown in the reader are excluded.
+
+Both modes match consecutive whole words within one ayah. Attached prefixes remain part of the word. Neither mode performs stemming or interpretation.
+
+- **Same letters** preserves base Arabic letters including hamza forms. Vowel marks, dagger alif, tatweel and recitation annotations do not contribute letters. This is a spelling count and does not distinguish different vocalizations.
+- **Flexible** also groups selected letter variants including alif forms and allows some dagger alifs to match a typed full alif. This can merge different spellings. Use it to find passages when unsure how a word is written.
+
+Choose a surah in Show to narrow the results. The number beside each surah is its occurrence count. Yellow marks locate matches in the original Arabic. For example, ربكما تكذبان has 31 occurrences in 31 ayat of Ar-Rahman in this source.
+
+The magnifier next to an ayah finds other ayat sharing three or more consecutive normalized words. It highlights one longest shared run per result, with the longest runs first and Quran order for ties. This measures common wording, without classifying meaning or certifying mutashabihat.
 
 ## Rebuild the dataset
 
@@ -19,13 +30,13 @@ The first command creates `build/warsh-corpus/verses.jsonl` and `manifest.json`.
 
 Source © 2026 Noureddine El-Ahmadi, [Moroccan Muhammadi v1.0.0](https://github.com/smartmaker-devs/nuralhifz-data/tree/4bea861db55490769e4b9952771d9e92b47732b5), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Metadata is adapted. Widget prompts contain selected opening words.
 
-## Next retrieval experiments
+## Future index tools
 
-1. **Find my place.** Use the previous matched verse and local speech tokens to retrieve candidates. Prefer the current passage. When a refrain repeats, offer references and request a few more words. Never move the cursor or grade solely on a fuzzy match.
-2. **Compare similar passages.** Show shared words and the first point of divergence with original Arabic intact. Keep suggested matches separate from teacher-reviewed mutashabihat. Measure false positives using repeated phrases in Ar-Rahman and distinct endings.
-3. **Search by meaning.** Build a separate vector index keyed by edition-specific IDs. Benchmark Arabic queries against the existing lexical search before shipping a model. Compare retrieval quality, size, cold-start memory, battery and latency on the oldest supported phone. Keep translation and tafsir sources independently attributed, licensed and versioned.
-4. **Optional grounded explanations.** Return cited IDs and evidence from approved sources. Resolve every Quran quotation from the local bundle. Reject nonexistent IDs and edition mismatches. Keep commentary visually separate and abstain when evidence is missing. No model-generated recitation grades or rulings. Keep recordings, prayer habits and search history out of any external index.
+1. Select part of an ayah to search directly from the reader.
+2. Compare two passages and highlight the first word where their endings diverge.
+3. Filter by juz, hizb and page. Show both thumn references at split ayat and count each occurrence once.
+4. List common openings and endings, with every result linked to its original verse.
 
 ## Release checks
 
-Use `Scripts/check-release.sh` on macOS. Test each canonical ayah retrieving itself, negative and out-of-range references, Arabic digits, repeated phrases, page coverage and split memberships. A successful self-lookup verifies source coverage only. Before enabling semantic search, evaluate teacher-labeled questions and hard negatives, including prompts with no supported answer. Report recall at five, unsupported citations and exact quotation fidelity separately.
+Run `Scripts/check-release.sh` on macOS. The checks cover self-lookup of all 6,214 ayat, Arabic numerals, passage boundaries, repeated phrases, multiple occurrences within one ayah, spelling differences, verse highlighting offsets, page coverage and split memberships.

@@ -2,5 +2,5 @@
 • Find a Moroccan Muhammadi page by number and move between pages offline. Text still adapts to your chosen size.
 • Open Today from the new Daily review widget. Passage details stay hidden unless you turn them on.
 • Live recitation checks for new speech more frequently and reveals groups of words at a steadier pace.
-• Search offline by Arabic phrase or Warsh reference. Compare ayat that share wording.
+• Search offline by Arabic phrase or Warsh reference. Count occurrences, filter by surah and compare highlighted phrases.
 • Practice with Finish the ayah or open your bookmark with Quran shortcuts.

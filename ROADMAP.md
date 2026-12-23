@@ -26,4 +26,4 @@ Obtain licensed reciter audio and timings. Test synchronization at split thumns.
 - **Listener preparation.** Open a private list of passages ready to recite to a listener. Confirm completion in the app only.
 - **After prayer.** Provide a shortcut to voluntary reflection. Keep the phone out of salah and leave prayer history inside the app.
 
-The next AI milestones and checks are in [Warsh retrieval](RETRIEVAL.md).
+The [Warsh concordance](RETRIEVAL.md) documents offline word indexing, counting rules and planned comparison tools. Keep all search and similarity features deterministic and local.
