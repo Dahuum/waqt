@@ -27,33 +27,35 @@ struct QuranLibrary: View {
                     Label("Find a mushaf page", systemImage: "book.closed")
                 }
             }
+            if !matches.isEmpty || (completedQuery == query && results.isEmpty) {
+                Section("Moroccan Warsh · ورش عن نافع") {
+                    if matches.isEmpty && completedQuery == query && results.isEmpty {
+                        Text("No match. Try an Arabic phrase, a surah name or a Warsh reference like 2:1.").foregroundStyle(.secondary)
+                    }
+                    ForEach(matches, id: \.self) { surah in
+                        NavigationLink {
+                            QuranReader(surah: surah)
+                        } label: {
+                            HStack(spacing: 12) {
+                                Text(String(surah + 1)).font(.caption.monospacedDigit())
+                                    .foregroundStyle(.secondary).frame(minWidth: 24)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(MushafIndex.names[surah]).font(.headline)
+                                    Text("\(WarshText.range(for: surah).count) ayat")
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Text(MushafIndex.arabic[surah]).font(.title2)
+                            }.padding(.vertical, 4)
+                        }
+                    }
+                }
+            }
             if !query.isEmpty && completedQuery != query {
                 ProgressView("Searching offline…")
             } else if !query.isEmpty && !results.isEmpty {
                 Section("Ayat · " + String(results.count)) {
                     VerseResults(ids: results)
-                }
-            }
-            Section("Moroccan Warsh · ورش عن نافع") {
-                if matches.isEmpty && completedQuery == query && results.isEmpty {
-                    Text("No match. Try an Arabic phrase, a surah name or a Warsh reference like 2:1.").foregroundStyle(.secondary)
-                }
-                ForEach(matches, id: \.self) { surah in
-                    NavigationLink {
-                        QuranReader(surah: surah)
-                    } label: {
-                        HStack(spacing: 12) {
-                            Text(String(surah + 1)).font(.caption.monospacedDigit())
-                                .foregroundStyle(.secondary).frame(minWidth: 24)
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(MushafIndex.names[surah]).font(.headline)
-                                Text("\(WarshText.range(for: surah).count) ayat")
-                                    .font(.caption).foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            Text(MushafIndex.arabic[surah]).font(.title2)
-                        }.padding(.vertical, 4)
-                    }
                 }
             }
         }

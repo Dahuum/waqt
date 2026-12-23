@@ -55,16 +55,25 @@ struct WarshText {
         return words.first.map(String.init) ?? ""
     }
 
+    private static func nameKey(_ input: String) -> String {
+        let folded = input.folding(options: [.diacriticInsensitive, .caseInsensitive],
+                                   locale: Locale(identifier: "ar"))
+        return folded.compactMap { character -> String? in
+            if let digit = character.wholeNumberValue { return String(digit) }
+            return character.isLetter ? String(character) : nil
+        }.joined()
+    }
+
+    private static let names = MushafIndex.names.map(nameKey)
+    private static let arabic = MushafIndex.arabic.map(nameKey)
+
     static func matchingSurahs(_ query: String) -> [Int] {
-        func key(_ input: String) -> String {
-            input.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "ar"))
-                .filter { $0.isLetter || $0.isNumber }
-        }
-        let search = key(query)
-        return MushafIndex.names.indices.filter { index in
-            search.isEmpty || String(index + 1) == search ||
-            key(MushafIndex.names[index]).contains(search) ||
-            key(MushafIndex.arabic[index]).contains(search)
+        if query.isEmpty { return Array(names.indices) }
+        guard !query.contains(":") else { return [] }
+        let search = nameKey(query)
+        guard !search.isEmpty else { return [] }
+        return names.indices.filter { index in
+            String(index + 1) == search || names[index].contains(search) || arabic[index].contains(search)
         }
     }
 }
@@ -176,7 +185,7 @@ actor WarshLookup {
 
     func results(for query: String, relatedTo id: Int? = nil) -> [Int] {
         guard !Task.isCancelled else { return [] }
-        if let reference = WarshIndex.reference(query) { return [reference] }
+        if query.contains(":") { return WarshIndex.reference(query).map { [$0] } ?? [] }
         if cached == nil, let corpus = WarshText.bundled { cached = WarshIndex(corpus) }
         guard !Task.isCancelled, let cached else { return [] }
         if let id { return cached.related(to: id) }

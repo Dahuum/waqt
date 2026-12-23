@@ -1,18 +1,8 @@
 """Build or verify one opening cue per thumn against the pinned Warsh corpus."""
-from pathlib import Path
-import ast
 import bisect
-import re
 import sys
+from warsh_source import root, lines, starts, surahs, names, splits
 
-root = Path(__file__).resolve().parents[1]
-index = (root / "App/MushafIndex.swift").read_text()
-lines = (root / "Resources/Warsh.txt").read_text().splitlines()
-def array(field):
-    return ast.literal_eval(re.search(r"static let " + field + r"[^=]*= (\[.*?\])", index, re.S)[1])
-
-starts, surahs, names = map(array, ["starts", "surahs", "names"])
-splits = set(array("splitStarts"))
 cues = []
 used = set()
 for thumn, (start, end) in enumerate(zip(starts, starts[1:]), 1):

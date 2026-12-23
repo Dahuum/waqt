@@ -36,6 +36,8 @@ enum ReaderChecks {
         precondition(WarshText(source: raw.replacingOccurrences(of: "﴿3﴾", with: "﴿4﴾")) == nil)
         precondition(WarshText.matchingSurahs("Al Mulk") == [66])
         precondition(WarshText.matchingSurahs("الملك").contains(66))
+        precondition(WarshText.matchingSurahs("١١٤") == [113])
+        precondition(WarshText.matchingSurahs("1:1").isEmpty)
         precondition(WarshText.matchingSurahs("114") == [113])
         precondition(WarshText.matchingSurahs("").count == 114)
         precondition(corpus.opening(for: 0) == nil && corpus.opening(for: 8) == nil)
