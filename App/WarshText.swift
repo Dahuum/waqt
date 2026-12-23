@@ -68,3 +68,118 @@ struct WarshText {
         }
     }
 }
+
+/// Token IDs and postings only. Display text always comes from WarshText.
+struct WarshIndex {
+    private var dictionary = [String: Int]()
+    private var aliases = [String: Set<Int>]()
+    private var rows = [[Int]]()
+    private var postings = [[Int]]()
+
+    private static func fold(_ raw: String) -> String {
+        RecitationTracker.normalize(raw).replacingOccurrences(of: "ءا", with: "ا")
+    }
+
+    init(_ corpus: WarshText) {
+        rows.reserveCapacity(6214)
+        for id in 1...6214 {
+            var row = [Int]()
+            for word in corpus.text(at: id).split(whereSeparator: { $0.isWhitespace || $0.isPunctuation }) {
+                let raw = String(word)
+                let key = Self.fold(raw)
+                guard !key.isEmpty else { continue }
+                let token = dictionary[key] ?? postings.count
+                if token == postings.count {
+                    dictionary[key] = token
+                    postings.append([])
+                }
+                // A typed full alif may correspond to a dagger alif in the mushaf.
+                if raw.unicodeScalars.contains("\u{0670}") {
+                    let expanded = Self.fold(raw.replacingOccurrences(of: "\u{0670}", with: "ا",
+                                                                                      options: .literal))
+                    if expanded != key { aliases[expanded, default: []].insert(token) }
+                }
+                if postings[token].last != id { postings[token].append(id) }
+                row.append(token)
+            }
+            rows.append(row)
+        }
+    }
+
+    static func reference(_ query: String) -> Int? {
+        let parts = query.split(separator: ":", omittingEmptySubsequences: false)
+        func number(_ piece: Substring) -> Int? {
+            let digits = piece.trimmingCharacters(in: .whitespaces)
+            guard (1...3).contains(digits.count), digits.allSatisfy({ $0.isNumber }) else { return nil }
+            return Int(digits.compactMap(\.wholeNumberValue).map(String.init).joined())
+        }
+        guard parts.count == 2, let surah = number(parts[0]), (1...114).contains(surah),
+              let ayah = number(parts[1]) else { return nil }
+        let range = WarshText.range(for: surah - 1)
+        guard (1...range.count).contains(ayah) else { return nil }
+        return range.lowerBound + ayah - 1
+    }
+
+    func search(_ text: String) -> [Int] {
+        if text.contains(":") { return Self.reference(text).map { [$0] } ?? [] }
+        var terms = [Set<Int>]()
+        for part in text.split(whereSeparator: { $0.isWhitespace || $0.isPunctuation }) {
+            let key = Self.fold(String(part))
+            guard !key.isEmpty else {
+                if part.contains(where: { $0.isLetter }) { return [] }
+                continue
+            }
+            var tokens = aliases[key] ?? []
+            if let token = dictionary[key] { tokens.insert(token) }
+            guard !tokens.isEmpty else { return [] }
+            terms.append(tokens)
+        }
+        // Start from the least frequent term, then verify order within each ayah.
+        func cost(_ term: Set<Int>) -> Int { term.reduce(0) { $0 + postings[$1].count } }
+        guard let rare = terms.min(by: { cost($0) < cost($1) }) else { return [] }
+        if terms.count == 1, let first = rare.first, rare.count == 1 { return postings[first] }
+        return Set(rare.flatMap { postings[$0] }).sorted().filter { id in
+            let row = rows[id - 1]
+            guard row.count >= terms.count else { return false }
+            return (0...(row.count - terms.count)).contains { start in
+                terms.indices.allSatisfy { terms[$0].contains(row[start + $0]) }
+            }
+        }
+    }
+
+    /// Rank by longest shared consecutive run, with stable Quran order for ties.
+    func related(to id: Int) -> [Int] {
+        guard id > 0, rows.indices.contains(id - 1) else { return [] }
+        let source = rows[id - 1]
+        guard source.count >= 3 else { return [] }
+        var scores = [Int: Int]()
+        for i in 0...(source.count - 3) {
+            let anchor = (i...i+2).min { postings[source[$0]].count < postings[source[$1]].count }!
+            for other in postings[source[anchor]] where other != id {
+                let row = rows[other - 1]
+                for j in row.indices where row[j] == source[i] {
+                    var length = 1
+                    while i + length < source.count && j + length < row.count &&
+                            source[i + length] == row[j + length] { length += 1 }
+                    if length >= 3 { scores[other] = max(length, scores[other] ?? 0) }
+                }
+            }
+        }
+        return scores.keys.sorted { (-(scores[$0]!), $0) < (-(scores[$1]!), $1) }
+    }
+}
+
+/// Build once, off the main actor and only when the reader asks for it.
+actor WarshLookup {
+    static let shared = WarshLookup()
+    private var cached: WarshIndex?
+
+    func results(for query: String, relatedTo id: Int? = nil) -> [Int] {
+        guard !Task.isCancelled else { return [] }
+        if let reference = WarshIndex.reference(query) { return [reference] }
+        if cached == nil, let corpus = WarshText.bundled { cached = WarshIndex(corpus) }
+        guard !Task.isCancelled, let cached else { return [] }
+        if let id { return cached.related(to: id) }
+        return cached.search(query)
+    }
+}

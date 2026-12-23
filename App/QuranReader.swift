@@ -4,6 +4,9 @@ struct QuranLibrary: View {
     @EnvironmentObject private var store: ReviewStore
     @State private var query = ""
 
+    @State private var results: [Int] = []
+    @State private var completedQuery = ""
+
     var body: some View {
         let matches = WarshText.matchingSurahs(query)
         List {
@@ -24,9 +27,16 @@ struct QuranLibrary: View {
                     Label("Find a mushaf page", systemImage: "book.closed")
                 }
             }
+            if !query.isEmpty && completedQuery != query {
+                ProgressView("Searching offline…")
+            } else if !query.isEmpty && !results.isEmpty {
+                Section("Ayat · " + String(results.count)) {
+                    VerseResults(ids: results)
+                }
+            }
             Section("Moroccan Warsh · ورش عن نافع") {
-                if matches.isEmpty {
-                    Text("Try a surah name or number from 1 to 114.").foregroundStyle(.secondary)
+                if matches.isEmpty && completedQuery == query && results.isEmpty {
+                    Text("No match. Try an Arabic phrase, a surah name or a Warsh reference like 2:1.").foregroundStyle(.secondary)
                 }
                 ForEach(matches, id: \.self) { surah in
                     NavigationLink {
@@ -48,7 +58,67 @@ struct QuranLibrary: View {
             }
         }
         .navigationTitle("Quran")
-        .searchable(text: $query, prompt: "Surah name or number")
+        .searchable(text: $query, prompt: "Surah, Arabic words or 2:1")
+        .task(id: query) {
+            let input = query
+            guard input.contains(":") || !RecitationTracker.normalize(input).isEmpty else {
+                results = []
+                completedQuery = input
+                return
+            }
+            do { try await Task.sleep(nanoseconds: 160_000_000) } catch { return }
+            let found = await WarshLookup.shared.results(for: input)
+            guard !Task.isCancelled, input == query else { return }
+            results = found
+            completedQuery = input
+        }
+    }
+}
+
+private struct VerseResults: View {
+    let ids: [Int]
+    var body: some View {
+        ForEach(ids, id: \.self) { id in
+            NavigationLink {
+                QuranReader(surah: Passage.surah(id), start: id)
+            } label: {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("\(Passage.reference(id)) · p. \(MuhammadiPages.page(containing: id))")
+                        .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+                    if let corpus = WarshText.bundled {
+                        Text(verbatim: corpus.text(at: id))
+                            .font(.custom("ScheherazadeNew-Regular", size: 24, relativeTo: .body))
+                            .lineLimit(3).frame(maxWidth: .infinity, alignment: .trailing)
+                    }
+                }.padding(.vertical, 4)
+            }
+        }
+    }
+}
+
+private struct SharedWording: View {
+    let source: Int
+    @State private var matches: [Int]?
+    var body: some View {
+        List {
+            Section(Passage.reference(source)) {
+                if let corpus = WarshText.bundled {
+                    Text(verbatim: corpus.text(at: source))
+                        .font(.custom("ScheherazadeNew-Regular", size: 26, relativeTo: .body))
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                }
+                Text("Matches share at least three consecutive words after spelling normalization. The longest matches appear first.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+            if let matches {
+                if matches.isEmpty { Text("No other ayah shares a phrase of this length.") }
+                VerseResults(ids: matches)
+            } else {
+                ProgressView("Comparing ayat…")
+            }
+        }
+        .navigationTitle("Shared wording")
+        .task { matches = await WarshLookup.shared.results(for: "", relatedTo: source) }
     }
 }
 
@@ -274,6 +344,13 @@ struct QuranReader: View {
                 Text(Passage.reference(id)).font(.subheadline.weight(.medium))
                     .foregroundStyle(.secondary)
                 Spacer()
+                if mode == .read && passage == nil {
+                    NavigationLink {
+                        SharedWording(source: id)
+                    } label: {
+                        Image(systemName: "text.magnifyingglass").frame(width: 44, height: 44)
+                    }.accessibilityLabel("Find shared wording for " + Passage.reference(id))
+                }
                 Button {
                     if let p = passage {
                         store.update { $0.resume(p, at: id) }

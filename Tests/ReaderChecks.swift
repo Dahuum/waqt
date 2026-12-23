@@ -7,6 +7,23 @@ enum ReaderChecks {
         guard let corpus = WarshText(source: raw) else { fatalError("Invalid Warsh resource") }
         let lines = raw.split(separator: "\n")
         precondition(lines.count == 6214)
+        let index = WarshIndex(corpus)
+        precondition(index.search("٢:١") == [8])
+        precondition(index.search("114:6") == [6214])
+        precondition(index.search("1:8").isEmpty && index.search("0:0").isEmpty)
+        precondition(index.search("الحمد لله رب العالمين").contains(1))
+        precondition(index.search("بِسْمِ الله").contains(1))
+        precondition(index.search("الرحيم الحمد").contains(1))
+        precondition(!index.search("العالمين الرحمن").contains(1))
+        precondition(index.search("ربكمَا تكذبان").count == 31)
+        precondition(index.search("فبأي آلاء ربكما تكذبان").count == 31)
+        let refrain = index.search("55:11")[0]
+        let related = index.related(to: refrain)
+        precondition(!related.contains(refrain) && related.count >= 30)
+        precondition(index.search("test").isEmpty && index.search("    ").isEmpty)
+        for id in 1...6214 {
+            precondition(index.search(corpus.text(at: id)).contains(id), "Missing verse \(id)")
+        }
         var expected = 1
         for page in MuhammadiPages.numbers {
             for verse in MuhammadiPages.verses(page) {

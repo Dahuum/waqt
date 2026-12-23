@@ -118,7 +118,7 @@ Run the planner, reader, tracker and file storage checks on a machine with Swift
 ```sh
 swiftc App/MushafIndex.swift App/MurajaaPlan.swift Tests/MurajaaChecks.swift -o /tmp/murajaa-checks
 /tmp/murajaa-checks
-swiftc App/MushafIndex.swift App/MurajaaPlan.swift App/WarshText.swift Tests/ReaderChecks.swift -o /tmp/reader-checks
+swiftc App/MushafIndex.swift App/MurajaaPlan.swift App/WarshText.swift App/RecitationTracker.swift Tests/ReaderChecks.swift -o /tmp/reader-checks
 /tmp/reader-checks
 swiftc App/MushafIndex.swift App/VoiceFiles.swift Tests/VoiceChecks.swift -o /tmp/voice-checks
 /tmp/voice-checks
