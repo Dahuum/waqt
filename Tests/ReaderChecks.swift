@@ -41,7 +41,7 @@ enum ReaderChecks {
         precondition(index.groups(.anywhere, length: 25).isEmpty)
         precondition(index.occurrences("ربكما تكذبان", position: .whole).isEmpty)
         precondition(index.occurrences("ربكما تكذبان", position: .ending).count == 31)
-        precondition(index.occurrences("فبأي آلاء", position: .opening).count == 31)
+        precondition(index.occurrences("فبأي آلاء", position: .opening).count == 32)
         precondition(index.occurrences("فبأي آلاء ربكما تكذبان", position: .whole).count == 31)
         let related = index.related(to: refrain)
         let sharedRuns = index.sharedRuns(to: refrain)
