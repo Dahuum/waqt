@@ -56,3 +56,9 @@ In **Read**, enter Arabic words. The count includes each occurrence, even severa
 **Finish the ayah** gives two opening words each day. Recite the rest from memory and tap the widget to check it. The practice screen starts with a first-word cue. Tap the ayah to reveal it. This exercise never changes your grade.
 
 **Quran shortcuts** opens your reading bookmark from the Lock Screen. Save one with the bookmark icon in Read. Without a bookmark, the shortcut opens the Quran library. The medium Home Screen widget adds Today and My Quran. Neither widget displays your personal review history.
+
+## How do I find repeated whole ayat or similar beginnings?
+
+Open **Read → Repeated wording**. Start with **Whole ayah**, or choose **Beginning**, **Ending** or **Anywhere** and a word count. The map shows wording found in at least two different ayat. Open a group to see every reference and highlight, then filter by surah. The map compares the same base letters while ignoring vowel marks and verse numbers.
+
+For a particular ayah, tap the magnifier beside it in Read mode and choose **Explore repeats in this ayah**. To look up your own phrase, type it in Read and choose its position under **Match**. Typed search also finds wording that occurs only once.

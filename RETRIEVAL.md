@@ -17,6 +17,12 @@ Choose a surah in Show to narrow the results. The number beside each surah is it
 
 The magnifier next to an ayah finds other ayat sharing three or more consecutive normalized words. It highlights one longest shared run per result, with the longest runs first and Quran order for ties. This measures common wording, without classifying meaning or certifying mutashabihat.
 
+## Repetition map
+
+Open **Read → Repeated wording** for the entire edition. Use the magnifier beside any ayah and choose **Explore repeats in this ayah** to restrict groups to ones containing it. Select a whole ayah or a run of 1–24 words at the beginning, ending or anywhere. The map requires the same letters and at least two distinct ayat. Search also offers these positions for typed text and includes unique results.
+
+See [the counts and counting rules](Reference/README.md), [all repeated whole ayat](Reference/whole-ayat.csv) and [the full export](Reference/warsh-repeats.zip).
+
 ## Rebuild the dataset
 
 Run from the repository root with Python 3.
@@ -24,6 +30,8 @@ Run from the repository root with Python 3.
 ```sh
 python3 -B Scripts/warsh-corpus.py
 python3 -B Scripts/widget-cues.py
+python3 -B Scripts/map-repeats.py
+python3 -B Scripts/pack-repeats.py
 ```
 
 The first command creates `build/warsh-corpus/verses.jsonl` and `manifest.json`. Keep the two files together. The export contains only the public text and its metadata. It is excluded from the app bundle. IDs include edition, surah and ayah. Each record includes the untouched Arabic line, page reference, both surah names, global ID, adjacent IDs within that surah and an array of thumn, hizb and juz locations. Twelve records belong to two thumns. Reconstruct practice slices via the existing WarshText split marker logic. The second command checks the 480 widget excerpts against the same source. Pass `--generate` to rebuild excerpts after a reviewed edition update.
@@ -35,7 +43,7 @@ Source © 2026 Noureddine El-Ahmadi, [Moroccan Muhammadi v1.0.0](https://github.
 1. Select part of an ayah to search directly from the reader.
 2. Compare two passages and highlight the first word where their endings diverge.
 3. Filter by juz, hizb and page. Show both thumn references at split ayat and count each occurrence once.
-4. List common openings and endings, with every result linked to its original verse.
+
 
 ## Release checks
 
