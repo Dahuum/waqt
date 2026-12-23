@@ -7,7 +7,7 @@ trap 'rm -r -- "$temp"' EXIT
 python3 Scripts/check-release.py
 python3 Scripts/support-email.py
 swiftc -frontend -parse App/*.swift Shared/*.swift Widgets/*.swift Widgets/LockScreen/*.swift
-for suite in Murajaa Reader Voice Live; do
+for suite in Murajaa Reader Voice Live Backup; do
     swiftc App/{MushafIndex,MurajaaPlan,WarshText,VoiceFiles,RecitationTracker}.swift \
         "Tests/${suite}Checks.swift" -o "$temp/$suite"
     "$temp/$suite"

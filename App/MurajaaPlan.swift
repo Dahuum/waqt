@@ -156,3 +156,71 @@ struct PlanFile {
         try JSONEncoder().encode(plan).write(to: file, options: .atomic)
     }
 }
+
+// Format 1 of awdah_review_backups.progress. Keep this explicit so that
+// additions to the local model never silently become remote data.
+extension MurajaaPlan {
+    private struct Snapshot: Codable {
+        let spots: [Int]
+        let samples: [Int: Recall]
+        let reviews: [Int: Review]
+        let heard: [Int: Date]
+        let bookmarks: [Int: Int]
+        let active: Int?
+        let readingPlace: Int?
+        let liveChecks: [Int: [Int]]?
+    }
+
+    enum BackupError: Error { case invalidProgress }
+
+    func backupProgress() throws -> Data {
+        let value = Snapshot(spots: spots, samples: samples, reviews: reviews, heard: heard,
+                             bookmarks: bookmarks, active: active, readingPlace: readingPlace,
+                             liveChecks: liveChecks)
+        return try JSONEncoder().encode(value)
+    }
+
+    /// Construct a candidate only. A caller must preview and confirm before saving.
+    func previewRestore(_ data: Data, format: Int) throws -> MurajaaPlan {
+        guard format == 1, data.count <= 1_048_576 else { throw BackupError.invalidProgress }
+        let value = try JSONDecoder().decode(Snapshot.self, from: data)
+        func valid(_ id: Int) -> Bool { (1...480).contains(id) }
+        func contains(_ id: Int, _ verse: Int) -> Bool {
+            guard valid(id) else { return false }
+            let passage = Passage(id: id)
+            return (passage.first...passage.last).contains(verse)
+        }
+        func plausible(_ date: Date) -> Bool {
+            (0...253402300799).contains(date.timeIntervalSince1970)
+        }
+        guard value.spots.count == 60,
+              value.spots.enumerated().allSatisfy({ valid($0.element) && Passage(id: $0.element).hizb == $0.offset + 1 }),
+              value.samples.keys.allSatisfy(valid),
+              value.heard.allSatisfy({ (1...30).contains($0.key) && plausible($0.value) }),
+              value.bookmarks.allSatisfy({ contains($0.key, $0.value) }),
+              value.active.map({ value.bookmarks[$0] != nil }) ?? true,
+              value.readingPlace.map({ (1...6214).contains($0) }) ?? true else {
+            throw BackupError.invalidProgress
+        }
+        for (id, review) in value.reviews {
+            guard valid(id), plausible(review.date) else { throw BackupError.invalidProgress }
+            if let difficulty = review.difficulty {
+                guard review.grade != .firm, contains(id, difficulty) else { throw BackupError.invalidProgress }
+            }
+        }
+        for (id, verses) in value.liveChecks ?? [:] {
+            guard valid(id), verses.allSatisfy({ contains(id, $0) }),
+                  verses == Set(verses).sorted() else { throw BackupError.invalidProgress }
+        }
+        var candidate = self
+        candidate.spots = value.spots
+        candidate.samples = value.samples
+        candidate.reviews = value.reviews
+        candidate.heard = value.heard
+        candidate.bookmarks = value.bookmarks
+        candidate.active = value.active
+        candidate.readingPlace = value.readingPlace
+        candidate.liveChecks = value.liveChecks
+        return candidate
+    }
+}
