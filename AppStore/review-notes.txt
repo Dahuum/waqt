@@ -7,3 +7,5 @@ No account, purchase or sign-in is required. The app opens on Today. The interfa
 5. Today → How it works and Salat → Settings both link to support and privacy. Today → How it works also lists the data sources. A listener is someone physically present. There is no online matching, messaging, upload or public profile.
 6. Read → Find a mushaf page opens the offline Muhammadi page index. Try page 3 and tap Next. The page references group complete verses with adaptive line wrapping.
 7. Today → My daily plan provides an optional juz focus. Add Awdah · Daily review from the Home Screen widget gallery. The widget opens Today. To show details, enable Show passage on widget. This widget works without location access.
+8. In Read, search 55:11 or ربكما تكذبان. Tap the magnifier by an ayah in Read mode to compare repeated wording. Search runs offline.
+9. Add Finish the ayah to practice a daily opening or Quran shortcuts to open a reading bookmark. Neither widget requires permission or changes a grade.

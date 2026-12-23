@@ -42,3 +42,13 @@ Under **Today → My daily plan**, change **Focus**. Choose **All 30 juz** to re
 ## How do I use the Daily review widget?
 
 Add **Awdah · Daily review** from the Home Screen widget gallery. Tap it to open Today. The widget works without location or microphone access. Enable **Show passage on widget** under **My daily plan** to show your passage or completion status. Open Awdah to refresh it after midnight. Turning the option off requests a refresh from iOS. Remove the widget if you need to hide its contents immediately.
+
+## What if I remember only a few words?
+
+Search in **Read** using consecutive Arabic words or a Moroccan Warsh reference such as **٥٥:١١**. Open a result for the original ayah. In Read mode, tap the magnifying glass beside a verse to compare other ayat sharing three or more consecutive words after spelling normalization. Results compare wording only. When in doubt, check your mushaf or ask your teacher.
+
+## Which Quran widget should I choose?
+
+**Finish the ayah** gives two opening words each day. Recite the rest from memory and tap the widget to check it. The practice screen starts with a first-word cue. Tap the ayah to reveal it. This exercise never changes your grade.
+
+**Quran shortcuts** opens your reading bookmark from the Lock Screen. Save one with the bookmark icon in Read. Without a bookmark, the shortcut opens the Quran library. The medium Home Screen widget adds Today and My Quran. Neither widget displays your personal review history.

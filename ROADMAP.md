@@ -17,3 +17,13 @@ Start with a versioned whitelist and local round-trip tests. Preserve the local 
 ## Later work
 
 Obtain licensed reciter audio and timings. Test synchronization at split thumns. Add teacher-reviewed similar-verse drills and an upkeep rotation after all 30 listener confirmations. Keep experimental recognition out of prayer. Assess progress with volunteer returners using consensual feedback instead of background tracking.
+
+## Widget experiments after the first four widget types
+
+- **Where do the verses diverge?** Show a common opening, then let the reader pick between two references in the app. Use teacher-reviewed pairs before making it a quiz.
+- **Continue the page.** Start from the saved Muhammadi page with the text hidden. Resolve the bookmark inside the app so the widget never needs the page number.
+- **Hizb compass.** Offer eight dots for the selected hizb, one per thumn. Share only an opt-in progress summary. Avoid missed-day counts.
+- **Listener preparation.** Open a private list of passages ready to recite to a listener. Confirm completion in the app only.
+- **After prayer.** Provide a shortcut to voluntary reflection. Keep the phone out of salah and leave prayer history inside the app.
+
+The next AI milestones and checks are in [Warsh retrieval](RETRIEVAL.md).

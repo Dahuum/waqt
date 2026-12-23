@@ -207,3 +207,6 @@ the bundled text before generation.
 Today → My daily plan can focus suggestions on one juz. The independent
 Daily review widget opens Today and shows no personal details by default.
 Opting in shares a dated display label, never the review file or audio.
+
+For offline Arabic search, shared wording, widget cues and the reproducible
+corpus export, see [Warsh retrieval](RETRIEVAL.md).
