@@ -15,7 +15,9 @@ calculations are local. The Salat tab uses Apple geocoding for city names.
   Not yet. Paused passages resume at a chosen ayah. Missed days never add work.
   After “I got stuck” in prayer, that thumn joins rusty passages the next day.
   A “Not yet” practice grade joins that group after two intervening rest days.
-  A spot check alone never triggers that promotion.
+  A spot check alone never triggers that promotion. After two repeat practice
+  sessions, the planner favors an unreviewed thumn in the selected scope.
+  Resuming a saved place still takes priority.
 - **After prayer** logs a previously firm thumn and any difficult ayah. Prayer
   assignments are deferred pending teacher review. No audio is bundled.
 - **Weekly listener** lets a person who heard all 16 firm thumns confirm a juz

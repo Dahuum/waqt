@@ -84,6 +84,20 @@ enum MurajaaChecks {
         saved.grade(paused, .firm, at: later)
         precondition(saved.bookmarks.isEmpty && saved.next(at: later) == rusty)
 
+        // Even a long run of difficult sessions must explore the entire Quran.
+        var rotation = MurajaaPlan()
+        let legacy = try JSONEncoder().encode(rotation)
+        precondition(!String(decoding: legacy, as: UTF8.self).contains("repeatSessions"))
+        rotation = try JSONDecoder().decode(MurajaaPlan.self, from: legacy)
+        for day in 0..<(480 * 3) {
+            let date = today.addingTimeInterval(Double(day) * 86400)
+            let p = rotation.next(at: date)
+            rotation.grade(p, day % 2 == 0 ? .rusty : .notYet, at: date)
+            if rotation.reviews.count == 480 { break }
+        }
+        precondition(rotation.reviews.count == 480 && rotation.heard.isEmpty)
+        precondition(rotation.reviews.values.allSatisfy { $0.grade != .firm })
+
         var full = MurajaaPlan()
         for p in all {
             full.grade(p, .firm, at: p.id == 23 ? today : tomorrow)

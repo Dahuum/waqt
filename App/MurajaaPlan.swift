@@ -37,6 +37,8 @@ struct MurajaaPlan: Codable {
     private(set) var bookmarks: [Int: Int] = [:]
     private(set) var active: Int?
     var readingPlace: Int?
+    // Optional for plans saved by 1.0. This is a rotation counter, never a streak.
+    private var repeatSessions: Int?
     private(set) var liveChecks: [Int: [Int]]?
 
     mutating func noteChecks(_ verses: [Int], for passage: Passage) {
@@ -81,6 +83,7 @@ struct MurajaaPlan: Codable {
             guard reviews[passage.id]?.grade == .firm else { return }
             prayers.append(PrayerLog(id: UUID(), passage: passage.id, prayer: prayer, review: review))
         } else {
+            repeatSessions = reviews[passage.id] == nil ? 0 : min(2, (repeatSessions ?? 0) + 1)
             if grade == .firm { liveChecks?[passage.id] = nil }
             bookmarks[passage.id] = nil
             if active == passage.id { active = nil }
@@ -106,6 +109,8 @@ struct MurajaaPlan: Codable {
         })
         let today = calendar.startOfDay(for: now)
         let restUntil = calendar.date(byAdding: .day, value: -2, to: today) ?? today
+        let candidates = focused ? Passage.all.filter { $0.juz == focus } : Passage.all
+        let explore = repeatSessions == 2 && candidates.contains { reviews[$0.id] == nil }
         func priority(_ p: Passage) -> (Int, Date, Int) {
             let review = reviews[p.id]
             let date = review?.date ?? .distantPast
@@ -114,6 +119,8 @@ struct MurajaaPlan: Codable {
                 rank = 6
             } else if bookmarks[p.id] != nil {
                 rank = 0
+            } else if explore && review != nil {
+                rank = 5
             } else if review?.grade == .firm {
                 rank = 5
             } else {
@@ -129,8 +136,16 @@ struct MurajaaPlan: Codable {
             }
             return (rank, date, p.id)
         }
-        let candidates = focused ? Passage.all.filter { $0.juz == focus } : Passage.all
-        return candidates.min { priority($0) < priority($1) }!
+        var best = candidates[0]
+        var bestPriority = priority(best)
+        for p in candidates.dropFirst() {
+            let candidate = priority(p)
+            if candidate < bestPriority {
+                best = p
+                bestPriority = candidate
+            }
+        }
+        return best
     }
 }
 
@@ -213,6 +228,7 @@ extension MurajaaPlan {
                   verses == Set(verses).sorted() else { throw BackupError.invalidProgress }
         }
         var candidate = self
+        candidate.repeatSessions = nil
         candidate.spots = value.spots
         candidate.samples = value.samples
         candidate.reviews = value.reviews
