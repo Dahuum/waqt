@@ -176,6 +176,14 @@ struct QuranReader: View {
     private let initialVerses: ClosedRange<Int>
     private var verses: ClosedRange<Int> { page.map(MuhammadiPages.verses) ?? initialVerses }
 
+    init(cue: Int) {
+        initialVerses = cue...cue
+        start = cue
+        passage = nil
+        voicePractice = false
+        _mode = State(initialValue: .cue)
+    }
+
     init(page: Int, start: Int? = nil) {
         _page = State(initialValue: page)
         initialVerses = MuhammadiPages.verses(page)

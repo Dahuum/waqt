@@ -3,6 +3,19 @@ import Foundation
 @main
 enum WidgetStoreChecks {
     static func main() {
+        let cues = DailyCue.parse(try! String(contentsOfFile: "Resources/WarshCues.tsv", encoding: .utf8))
+        precondition(cues.count == 480 && Set(cues.map(\.verse)).count == 480)
+        precondition(DailyCue.parse("0\tx\tx\n9999\tz\tz").isEmpty)
+        var civil = Calendar(identifier: .gregorian)
+        civil.timeZone = TimeZone(identifier: "Africa/Casablanca")!
+        let first = civil.date(from: DateComponents(year: 2025, month: 12, day: 1))!
+        var seen = Set<Int>()
+        for offset in 0..<480 {
+            let date = civil.date(byAdding: .day, value: offset, to: first)!
+            let index = DailyCue.index(on: date, calendar: civil)
+            precondition(index == DailyCue.index(on: date.addingTimeInterval(43200), calendar: civil))
+            precondition(cues.indices.contains(index) && seen.insert(index).inserted)
+        }
         let suite = "Awdah.Test.\(UUID().uuidString)"
         let shared = UserDefaults(suiteName: suite)!
         defer { shared.removePersistentDomain(forName: suite) }

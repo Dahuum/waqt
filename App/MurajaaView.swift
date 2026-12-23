@@ -61,7 +61,12 @@ final class ReviewStore: ObservableObject {
 struct MurajaaRoot: View {
     @StateObject private var store = ReviewStore()
     @State private var tab = 0
-    @State private var readerPath: [Int] = []
+    private enum ReaderDestination: Hashable {
+        case surah(Int)
+        case bookmark(Int)
+        case cue(Int)
+    }
+    @State private var readerPath: [ReaderDestination] = []
 
     #if targetEnvironment(simulator)
     // Start a clean simulator on a real screen without opening a URL through
@@ -72,7 +77,7 @@ struct MurajaaRoot: View {
         case "Library": _tab = State(initialValue: 3)
         case "Reader":
             _tab = State(initialValue: 3)
-            _readerPath = State(initialValue: [0])
+            _readerPath = State(initialValue: [.surah(0)])
         case "Map": _tab = State(initialValue: 1)
         default: break
         }
@@ -99,8 +104,12 @@ struct MurajaaRoot: View {
                     if store.loaded { QuranLibrary() }
                     else { Button("Retry opening plan") { store.load() } }
                 }
-                .navigationDestination(for: Int.self) { surah in
-                    QuranReader(surah: surah)
+                .navigationDestination(for: ReaderDestination.self) { route in
+                    switch route {
+                    case .surah(let surah): QuranReader(surah: surah)
+                    case .bookmark(let id): QuranReader(surah: Passage.surah(id), start: id)
+                    case .cue(let id): QuranReader(cue: id)
+                    }
                 }
             }
             .tabItem { Label("Read", systemImage: "text.book.closed") }.tag(3)
@@ -131,13 +140,24 @@ struct MurajaaRoot: View {
             case ("salatwidget", "prayers"): tab = 2
             case ("awdah", "today"): tab = 0
             case ("awdah", "map"): tab = 1
+            case ("awdah", "bookmark"):
+                guard store.loaded else { return }
+                if let saved = store.plan.readingPlace, (1...6214).contains(saved) {
+                    readerPath = [.bookmark(saved)]
+                } else { readerPath = [] }
+                tab = 3
+            case ("awdah", "cue"):
+                guard store.loaded, url.pathComponents.count == 2,
+                      let id = Int(url.lastPathComponent), (1...6214).contains(id) else { return }
+                readerPath = [.cue(id)]
+                tab = 3
             case ("awdah", "read"):
                 guard store.loaded else { return }
                 if url.path.isEmpty || url.path == "/" {
                     readerPath = []
                 } else if url.pathComponents.count == 2, let number = Int(url.lastPathComponent),
                           (1...MushafIndex.surahs.count).contains(number) {
-                    readerPath = [number - 1]
+                    readerPath = [.surah(number - 1)]
                 } else { return }
                 tab = 3
             default: break

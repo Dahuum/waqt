@@ -112,3 +112,27 @@ extension SharedStore {
         return true
     }
 }
+
+/// The widget's public corpus excerpt, independent of the user's progress.
+struct DailyCue {
+    let verse: Int
+    let reference: String
+    let opening: String
+
+    static func parse(_ text: String) -> [DailyCue] {
+        text.split(separator: "\n").compactMap { line in
+            let fields = line.split(separator: "\t")
+            guard fields.count == 3, let id = Int(fields[0]), (1...6214).contains(id) else { return nil }
+            return DailyCue(verse: id, reference: String(fields[1]), opening: String(fields[2]))
+        }
+    }
+
+    static func index(on date: Date, calendar: Calendar = .current) -> Int {
+        // Walk the 480 thumns in steps of 17, coprime to 480.
+        var civil = Calendar(identifier: .gregorian)
+        civil.timeZone = calendar.timeZone
+        let epoch = civil.date(from: DateComponents(year: 2026, month: 1, day: 1))!
+        let day = civil.dateComponents([.day], from: epoch, to: civil.startOfDay(for: date)).day ?? 0
+        return ((day % 480 + 480) * 17) % 480
+    }
+}
