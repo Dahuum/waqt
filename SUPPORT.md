@@ -62,3 +62,9 @@ In **Read**, enter Arabic words. The count includes each occurrence, even severa
 Open **Read → Repeated wording**. Start with **Whole ayah**, or choose **Beginning**, **Ending** or **Anywhere** and a word count. The map shows wording found in at least two different ayat. Open a group to see every reference and highlight, then filter by surah. The map compares the same base letters while ignoring vowel marks and verse numbers.
 
 For a particular ayah, tap the magnifier beside it in Read mode and choose **Explore repeats in this ayah**. To look up your own phrase, type it in Read and choose its position under **Match**. Typed search also finds wording that occurs only once.
+
+## How are letters counted?
+
+In **Read → Letter explorer**, choose a written form and optionally narrow to a surah. Open an ayah and expand a word to see its letters and following marks. You can also tap the magnifier beside a verse in Read mode and choose **Word and letter details**.
+
+Counts use the base letters as encoded in this Moroccan Warsh edition. For example, ا and أ have separate entries. Shadda, dagger alif, small letters, spacing and recitation signs are kept separately. A shadda adds no extra written base. Differences in editions or counting conventions can change totals.

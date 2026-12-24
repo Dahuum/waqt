@@ -35,3 +35,24 @@ python3 -B Scripts/verify_letters.py build/letters/warsh.sqlite
 The builder checks the pinned source digest, builds a temporary database and verifies all rows before replacing the output. Files are in build/letters. No personal app data is accessed.
 
 Source © 2026 Noureddine El-Ahmadi, [Moroccan Muhammadi v1.0.0](https://github.com/smartmaker-devs/nuralhifz-data/tree/4bea861db55490769e4b9952771d9e92b47732b5), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Awdah preserved the Arabic lines and adapted structural metadata into a positional index and statistical summaries.
+
+## Query without SQL
+
+Unzip the archive and open a terminal in the extracted folder. These examples use the included read-only Python tool. It prints CSV to standard output and counts to standard error. A limit affects only printed rows.
+
+```sh
+python3 warsh-query.py --verse 2:139
+python3 warsh-query.py --letter م --surah 1
+python3 warsh-query.py --letter ل --position initial --with-mark U+0651 --limit 10
+python3 warsh-query.py --character U+0651 --juz 30 --limit 5
+python3 warsh-query.py --word الله --limit 5
+python3 warsh-query.py --letter ب --position final --hizb 2 > final-ba.csv
+```
+
+Letter position is within the written word. A one-letter word is both initial and final. The word option compares the exact base spelling, ignoring marks and retaining attached prefixes. A verse query returns one row per base. For the full scalar stream use character_locations in SQL. Use the section filters individually or together. With the repository checkout, add `--db build/letters/warsh.sqlite` when running Scripts/warsh-query.py.
+
+## iPhone and iPad
+
+Open Read → Letter explorer. Choose a form, optionally narrow to one surah and select an ayah. Expand a word for the base units and their Unicode codes. The magnifier in the normal reader also links to Word and letter details. The app computes counts on device when first requested. Its release tests compare the Swift counts for every form in every ayah against SQLite, and check word boundaries against the reader.
+
+The research archive is independent of the installed app. Neither recordings nor personal progress enter it. To run the archive, corruption and query tests after building, use `python3 -B Tests/verify-letter-index.py`.

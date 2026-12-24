@@ -4,3 +4,4 @@
 • Live recitation checks for new speech more frequently and reveals groups of words at a steadier pace.
 • Search offline by Arabic phrase or Warsh reference. Count occurrences, filter by surah and compare highlighted phrases.
 • Practice with Finish the ayah or open your bookmark with Quran shortcuts.
+• Explore written letters across the Quran, filter by surah and inspect each word’s original marks.

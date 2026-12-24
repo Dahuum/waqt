@@ -10,3 +10,4 @@ No account, purchase or sign-in is required. The app opens on Today. The interfa
 8. In Read, search 55:11 or ربكما تكذبان. Tap the magnifier by an ayah in Read mode to compare repeated wording. Search runs offline.
 9. Add Finish the ayah to practice a daily opening or Quran shortcuts to open a reading bookmark. Neither widget requires permission or changes a grade.
 10. Open Read → Repeated wording to browse repeated whole ayat or choose Beginning, Ending or Anywhere and a word count. Open a group for its references and highlighted wording.
+11. Read → Letter explorer shows offline base-letter counts. Choose a letter, narrow to a surah and open an ayah. Expand a word to inspect the original marks and Unicode codes.

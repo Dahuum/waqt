@@ -210,3 +210,7 @@ Opting in shares a dated display label, never the review file or audio.
 
 For offline Arabic search, shared wording, widget cues and the reproducible
 corpus export, see [Warsh retrieval](RETRIEVAL.md).
+
+### Letter explorer
+
+Read → Letter explorer shows all 35 base forms, occurrences and word and ayah counts. Open a form to filter by surah and inspect word units. Counts reflect the encoded Moroccan Warsh resource with separate marks. See the [counting rules, source and build steps](LETTER_INDEX.md), [frequency table](Reference/letters.csv), [character inventory](Reference/inventory.csv) and [portable SQLite and CSV archive](Reference/warsh-letters.zip).

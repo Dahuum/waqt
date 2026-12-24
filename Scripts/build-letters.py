@@ -58,7 +58,7 @@ def main():
             for item in sorted(folder.iterdir()):
                 if item != archive:
                     z.writestr(ZipInfo(item.name),item.read_bytes(),compress_type=ZIP_DEFLATED)
-            for item in [root/'LETTER_INDEX.md',root/'Scripts/letter-schema.sql',root/'Scripts/letter-queries.sql']:
+            for item in [root/'LETTER_INDEX.md',root/'Scripts/letter-schema.sql',root/'Scripts/letter-queries.sql',root/'Scripts/warsh-query.py']:
                 z.writestr(ZipInfo(item.name),item.read_bytes(),compress_type=ZIP_DEFLATED)
         with ZipFile(archive) as z:
             if z.testzip() is not None:
