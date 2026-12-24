@@ -344,5 +344,9 @@ actor WarshLookup {
         index()?.groups(position, length: length, source: source) ?? []
     }
 
+    func connections(from surah: Int, position: MatchPosition, length: Int) -> [SurahBridge] {
+        index()?.connections(from: surah, position: position, length: length) ?? []
+    }
+
     func related(to id: Int) -> [VerseHit] { index()?.sharedRuns(to: id) ?? [] }
 }

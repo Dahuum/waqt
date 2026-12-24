@@ -233,6 +233,7 @@ private struct ReviewToday: View {
                     Text("Moroccan Warsh · Choose another thumn in My Quran or open Read to find a surah.")
                 }
 
+                SavedPairs()
                 if plan.nextSpot != nil {
                     Section("Find your starting points") {
                         NavigationLink {

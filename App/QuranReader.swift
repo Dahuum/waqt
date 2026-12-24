@@ -26,6 +26,11 @@ struct QuranLibrary: View {
             }
             if query.isEmpty {
                 NavigationLink {
+                    ComparisonHome()
+                } label: {
+                    Label("Compare ayat", systemImage: "rectangle.split.2x1")
+                }
+                NavigationLink {
                     RepetitionMap(source: nil)
                 } label: {
                     Label("Repeated wording", systemImage: "square.stack.3d.up")
@@ -146,6 +151,7 @@ private struct ConcordanceResults: View {
 
 private struct VerseResults: View {
     let hits: [VerseHit]
+    var compareWith: Int? = nil
 
     private func highlighted(_ text: String, hit: VerseHit) -> Text {
         guard !hit.spans.isEmpty else { return Text(verbatim: text) }
@@ -169,7 +175,11 @@ private struct VerseResults: View {
         ForEach(hits) { hit in
             let id = hit.id
             NavigationLink {
-                QuranReader(surah: Passage.surah(id), start: id)
+                if let compareWith {
+                    PairScreen(a: compareWith, b: id)
+                } else {
+                    QuranReader(surah: Passage.surah(id), start: id)
+                }
             } label: {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("\(Passage.reference(id)) · p. \(MuhammadiPages.page(containing: id))")
@@ -188,7 +198,7 @@ private struct VerseResults: View {
     }
 }
 
-private struct PositionPicker: View {
+struct PositionPicker: View {
     @Binding var position: MatchPosition
 
     var body: some View {
@@ -265,7 +275,7 @@ private struct RepetitionMap: View {
     }
 }
 
-private struct RepetitionDetail: View {
+struct RepetitionDetail: View {
     let group: RepeatGroup
     @State private var selected: Int?
 
@@ -275,6 +285,11 @@ private struct RepetitionDetail: View {
                 Text(verbatim: group.phrase(in: corpus))
                     .font(.custom("ScheherazadeNew-Regular", size: 28, relativeTo: .body))
                     .frame(maxWidth: .infinity, alignment: .trailing)
+            }
+            if group.hits.count == 2 {
+                NavigationLink("Compare both ayat") { PairScreen(a: group.hits[0].id, b: group.hits[1].id) }
+            } else {
+                NavigationLink("Choose two ayat to compare") { PairChooser(hits: group.hits) }
             }
             ConcordanceResults(result: Concordance(group.hits), selected: $selected)
         }
@@ -304,13 +319,13 @@ private struct SharedWording: View {
                 } label: {
                     Label("Explore repeats in this ayah", systemImage: "square.stack.3d.up")
                 }
-                Text("Matches share at least three consecutive words after spelling normalization. The longest matches appear first.")
+                Text("Matches share at least three consecutive words after spelling normalization. The longest matches appear first. Tap one to compare.")
                     .font(.footnote).foregroundStyle(.secondary)
             }
             if let matches {
                 if matches.isEmpty { Text("No other ayah shares a phrase of this length.") }
                 Section("Other ayat · " + String(matches.count)) {
-                    VerseResults(hits: matches)
+                    VerseResults(hits: matches, compareWith: source)
                 }
             } else {
                 ProgressView("Comparing ayat…")

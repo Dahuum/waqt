@@ -39,6 +39,36 @@ struct MurajaaPlan: Codable {
     var readingPlace: Int?
     // Optional for plans saved by 1.0. This is a rotation counter, never a streak.
     private var repeatSessions: Int?
+    struct PracticePair: Codable, Identifiable {
+        let first: Int
+        let second: Int
+        var retries: Int
+        var id: String { "\(first)-\(second)" }
+        var valid: Bool { first > 0 && first < second && second <= 6214 }
+    }
+
+    // Local only. Missing on 1.0 and intentionally outside the backup snapshot.
+    private var pairHistory: [PracticePair]?
+    var practicePairs: [PracticePair] {
+        (pairHistory ?? []).filter(\.valid).sorted {
+            $0.retries == $1.retries ? $0.first < $1.first : $0.retries > $1.retries
+        }
+    }
+
+    mutating func savePair(_ a: Int, _ b: Int, retry: Bool = false) {
+        var pair = PracticePair(first: min(a,b), second: max(a,b), retries: retry ? 1 : 0)
+        guard pair.valid else { return }
+        var pairs = practicePairs
+        if let i = pairs.firstIndex(where: { $0.id == pair.id }) {
+            pair.retries += pairs.remove(at: i).retries
+        }
+        pairHistory = pairs + [pair]
+    }
+
+    mutating func removePair(_ a: Int, _ b: Int) {
+        pairHistory = practicePairs.filter { $0.first != min(a,b) || $0.second != max(a,b) }
+    }
+
     private(set) var liveChecks: [Int: [Int]]?
 
     mutating func noteChecks(_ verses: [Int], for passage: Passage) {
