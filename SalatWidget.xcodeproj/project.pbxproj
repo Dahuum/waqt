@@ -18,6 +18,7 @@
 		DACABF003300000000000000 /* MurajaaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE003300000000000000 /* MurajaaView.swift */; };
 		DACABF006000000000000000 /* Support.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE006000000000000000 /* Support.swift */; };
 		DACABF003400000000000000 /* WarshText.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE003400000000000000 /* WarshText.swift */; };
+		DACABF006200000000000000 /* LetterExplorer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE006200000000000000 /* LetterExplorer.swift */; };
 		DACABF003500000000000000 /* QuranReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE003500000000000000 /* QuranReader.swift */; };
 		DACABF004000000000000000 /* VoiceFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE004000000000000000 /* VoiceFiles.swift */; };
 		DACABF004100000000000000 /* PracticeAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE004100000000000000 /* PracticeAudio.swift */; };
@@ -106,6 +107,7 @@
 		DACAFE003300000000000000 /* MurajaaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MurajaaView.swift; sourceTree = "<group>"; };
 		DACAFE006000000000000000 /* Support.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Support.swift; sourceTree = "<group>"; };
 		DACAFE003400000000000000 /* WarshText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WarshText.swift; sourceTree = "<group>"; };
+		DACAFE006200000000000000 /* LetterExplorer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LetterExplorer.swift; sourceTree = "<group>"; };
 		DACAFE003500000000000000 /* QuranReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuranReader.swift; sourceTree = "<group>"; };
 		DACAFE004000000000000000 /* VoiceFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceFiles.swift; sourceTree = "<group>"; };
 		DACAFE004100000000000000 /* PracticeAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeAudio.swift; sourceTree = "<group>"; };
@@ -196,6 +198,7 @@
 				DACAFE003300000000000000 /* MurajaaView.swift */,
 				DACAFE006000000000000000 /* Support.swift */,
 				DACAFE003400000000000000 /* WarshText.swift */,
+				DACAFE006200000000000000 /* LetterExplorer.swift */,
 				DACAFE003500000000000000 /* QuranReader.swift */,
 				DACAFE004000000000000000 /* VoiceFiles.swift */,
 				DACAFE004100000000000000 /* PracticeAudio.swift */,
@@ -415,6 +418,7 @@
 				DACABF003300000000000000 /* MurajaaView.swift in Sources */,
 				DACABF006000000000000000 /* Support.swift in Sources */,
 				DACABF003400000000000000 /* WarshText.swift in Sources */,
+				DACABF006200000000000000 /* LetterExplorer.swift in Sources */,
 				DACABF003500000000000000 /* QuranReader.swift in Sources */,
 				DACABF004000000000000000 /* VoiceFiles.swift in Sources */,
 				DACABF004100000000000000 /* PracticeAudio.swift in Sources */,

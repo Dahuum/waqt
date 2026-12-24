@@ -31,6 +31,11 @@ struct QuranLibrary: View {
                     Label("Repeated wording", systemImage: "square.stack.3d.up")
                 }
                 NavigationLink {
+                    LetterExplorer()
+                } label: {
+                    Label("Letter explorer", systemImage: "character.book.closed")
+                }
+                NavigationLink {
                     PageLibrary()
                 } label: {
                     Label("Find a mushaf page", systemImage: "book.closed")
@@ -288,6 +293,11 @@ private struct SharedWording: View {
                     Text(verbatim: corpus.text(at: source))
                         .font(.custom("ScheherazadeNew-Regular", size: 26, relativeTo: .body))
                         .frame(maxWidth: .infinity, alignment: .trailing)
+                }
+                NavigationLink {
+                    AyahLetters(gid: source)
+                } label: {
+                    Label("Word and letter details", systemImage: "textformat")
                 }
                 NavigationLink {
                     RepetitionMap(source: source)

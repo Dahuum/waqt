@@ -9,6 +9,7 @@ python3 Scripts/support-email.py
 python3 -B Scripts/widget-cues.py
 python3 -B Scripts/warsh-corpus.py
 python3 -B Scripts/map-repeats.py
+python3 -B Scripts/build-letters.py
 swiftc -frontend -parse App/*.swift Shared/*.swift Widgets/*.swift Widgets/LockScreen/*.swift
 for suite in Murajaa Reader Voice Live Backup; do
     swiftc App/{MushafIndex,MurajaaPlan,WarshText,VoiceFiles,RecitationTracker}.swift \
@@ -20,3 +21,6 @@ swiftc Shared/{PrayerModels,PrayerSettings,SharedStore,LockScreenWidgetStyle,Wid
 "$temp/WidgetStore"
 swiftc App/Support.swift Tests/SupportChecks.swift -o "$temp/Support"
 "$temp/Support"
+swiftc -O App/{LetterExplorer,MushafIndex,WarshText,RecitationTracker,MurajaaPlan}.swift \
+    Tests/LetterChecks.swift -o "$temp/Letters"
+"$temp/Letters"
