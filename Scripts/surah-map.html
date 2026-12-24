@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Awdah · Surah connections</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ed;color:#163d36;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#103f38;color:#f6f5ea}section,main,footer{max-width:1180px;margin:auto;padding:24px}
+nav,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+nav{letter-spacing:.18em;font-size:13px;color:#c9e6db}nav span{font:29px serif;color:#f2ce82}
+h1{font:clamp(34px,5vw,54px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:16px 0 10px}
+p{margin:0 0 12px}header p{color:#c9e6db}form{display:grid;grid-template-columns:1.2fr 1fr .7fr;gap:15px;margin-top:26px}
+label{font-size:13px;color:#dfece7}select,button{font:inherit;color:inherit;cursor:pointer}
+select{width:100%;border:0;border-radius:10px;background:#f6faf6;color:#173d36;padding:11px;font-size:16px;display:block;margin-top:5px}
+select:disabled{opacity:.5}main{display:grid;grid-template-columns:minmax(280px,34%) minmax(0,1fr);gap:24px}
+aside,article{min-width:0}h2{font:26px Georgia,serif;margin:0 0 14px}
+#links{max-height:69vh;overflow:auto;padding-right:6px}
+button,details,.panel{background:#fff;border:1px solid #d9e3da;border-radius:13px;padding:14px}
+button{width:100%;text-align:left;margin:0 0 7px}button:hover{border-color:#167160}button[aria-pressed=true]{background:#d8ede0;border-color:#167160}
+.bar{display:block;height:5px;background:#e5ede5;border-radius:4px;margin-top:10px}.bar i{display:block;height:100%;background:#167160;border-radius:4px}
+mark{color:inherit;background:#ffecb3;border-radius:3px}summary{cursor:pointer}details{margin-bottom:10px}details[open]{box-shadow:0 6px 20px #153F3510}
+.ar{font:26px/1.9 "Geeza Pro","Noto Naskh Arabic",serif;text-align:right;direction:rtl}
+small,footer{color:#4a6b63;font-size:14px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pair>div{border-top:1px solid #dce8d9;padding-top:13px;margin-top:12px;overflow-wrap:anywhere}
+.pair b{font-size:14px}footer{border-top:1px solid #cfdbd2}a{color:inherit}
+#more{width:auto;padding:8px 20px}#note{font-size:14px;color:#507166}
+@media(max-width:740px){section,main,footer{padding:16px}main,.pair{grid-template-columns:100%}form{grid-template-columns:1fr .6fr;gap:10px}label:first-child{grid-column:1/-1}#links{max-height:220px}h2{font-size:23px}.ar{font-size:24px}}
+</style>
+<header><section><nav>AWDAH · MOROCCAN WARSH<span lang="ar">عودة</span></nav>
+<h1>Surah connections</h1><p>Choose a surah to find the words it shares with others.</p>
+<form><label>Start from<select id="source"></select></label>
+<label>Match<select id="mode"><option value="0">Whole ayah</option><option value="1" selected>Beginning</option><option value="2">Ending</option><option value="3">Anywhere</option></select></label>
+<label>Words in a row<select id="width"></select></label></form></section></header>
+<main><aside><h2 id="count"></h2><p id="note">Distinct shared word sequences, ranked by count.</p><div id="links"></div></aside>
+<article><h2 id="title"></h2><div id="results"></div><button id="more" hidden>Show more</button></article></main>
+<footer>Offline · Same base letters, ignoring marks and ayah numbers. Select a phrase to read all its matching ayat in both surahs. References follow Moroccan Warsh numbering. The phrase shows the first source spelling in the corpus. No meaning or recitation judgments are made.<br>
+© 2026 Noureddine El-Ahmadi · <a href="https://github.com/smartmaker-devs/nuralhifz-data/tree/4bea861db55490769e4b9952771d9e92b47732b5">Moroccan Muhammadi v1.0.0</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Awdah adapted the index and calculated shared wording.</footer>
+<script>
+"use strict";
+const data=/*WARSH_DATA*/;
+const el=id=>document.getElementById(id), source=el("source"), mode=el("mode"), size=el("width");
+const node=(type,text,cls)=>{const x=document.createElement(type);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x};
+const arabic=text=>{const x=node('div',text,'ar');x.lang='ar';return x};
+const chapter=ref=>+ref.split(':')[0];
+const nameOf=n=>data.names[n-1];
+data.names.forEach((name,i)=>source.add(new Option((i+1)+' · '+name,i+1)));
+source.value='55';
+let index=new Map(), selected, drawn;
+function widths(){
+ const previous=+size.value||2, max=data.widths[+mode.value];
+ size.replaceChildren();size.disabled=!max;
+ if(!max) size.add(new Option('All','0'));
+ for(let n=1;n<=max;n++)size.add(new Option(n,n));
+ size.value=String(Math.min(previous,max));
+}
+function update(){
+ index=new Map();
+ const from=+source.value;
+ for(const group of data.groups){
+   const [m,n,,refs]=group;if(m!==+mode.value||n!==+size.value)continue;
+   const chapters=new Set(refs.map(chapter));if(!chapters.has(from))continue;
+   for(const target of chapters)if(target!==from){
+     if(!index.has(target))index.set(target,[]);
+     index.get(target).push(group);
+   }
+ }
+ const sorted=Array.from(index).sort((a,b)=>b[1].length-a[1].length||a[0]-b[0]);
+ el('count').textContent=sorted.length+' connected '+(sorted.length===1?'surah':'surahs');
+ el('links').replaceChildren();
+ for(const [target,groups] of sorted){
+   const btn=node('button'),row=node('div',null,'row'),bar=node('span',null,'bar'),fill=node('i');
+   btn.dataset.id=target;btn.onclick=()=>show(target);
+   row.append(node('span',target+' · '+nameOf(target)),node('b',groups.length));
+   fill.style.width=(100*groups.length/sorted[0][1].length)+'%';bar.append(fill);btn.append(row,bar);el('links').append(btn);
+ }
+ el('links').scrollTop=0;show(sorted.length?sorted[0][0]:null);
+}
+function show(target){
+ selected=target;drawn=0;el('results').replaceChildren();el('more').hidden=true;
+ for(const b of el('links').children)b.setAttribute('aria-pressed',String(+b.dataset.id===target));
+ el('title').textContent=target?nameOf(+source.value)+' · '+nameOf(target):'No shared wording at this length';
+ if(!target){el('results').append(node('p','Try a shorter phrase or a different position.'));return}
+ draw();
+}
+// Match the original source token spans. Never rewrite or reassemble Arabic words.
+function highlight(text,starts,length){
+ const node=arabic(''),tokens=Array.from(text.matchAll(/[^\s_۞۩﴿﴾0-9]+/gu));
+ let end=0;
+ for(const start of starts){
+   const a=Math.max(end,tokens[start].index),last=tokens[start+length-1],b=last.index+last[0].length;
+   if(b<=a)continue;
+   const marker=document.createElement('mark');
+   marker.textContent=text.slice(a,b);node.append(text.slice(end,a),marker);end=b;
+ }
+ node.append(text.slice(end));return node;
+}
+function draw(){
+ const entries=index.get(selected),end=Math.min(entries.length,drawn+20);
+ for(;drawn<end;drawn++){
+   const [,,phrase,refs,positions,length]=entries[drawn],d=node('details'),sum=node('summary');
+   const sides=[+source.value,selected].map(n=>refs.filter(ref=>chapter(ref)===n));
+   sum.append(node('small',(sides[0].length+sides[1].length)+' matching ayat'),arabic(phrase));d.append(sum);
+   d.ontoggle=()=>{
+     if(!d.open||d.children.length>1)return;
+     const grid=node('div',null,'pair');
+     for(const side of sides){
+       const col=node('div');
+       for(const ref of side){
+         const [text,page]=data.verses[ref];
+         col.append(node('b',nameOf(chapter(ref))+' '+ref+' · p. '+page),highlight(text,positions[refs.indexOf(ref)],length));
+       }
+       grid.append(col);
+     }
+     d.append(grid);
+   };
+   el('results').append(d);if(drawn===0)d.open=true;
+ }
+ el('more').hidden=drawn>=entries.length;
+}
+source.onchange=update;mode.onchange=()=>{widths();update()};size.onchange=update;el('more').onclick=draw;
+widths();update();
+</script></html>

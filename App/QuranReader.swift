@@ -117,26 +117,36 @@ private struct ConcordanceResults: View {
     let result: Concordance
     @Binding var selected: Int?
 
+    @State private var area = MatchArea.surah
+
     var body: some View {
-        let visible = selected.map { number in
-            result.hits.filter { Passage.surah($0.id) == number }
-        } ?? result.hits
-        let count = selected.flatMap { result.counts[$0] } ?? result.total
+        let buckets = WarshText.bundled.map { area.groups(result, corpus: $0) } ?? [:]
+        let visible = selected.flatMap { buckets[$0] } ?? result.hits
+        let count = visible.reduce(0) { $0 + $1.spans.count }
+        let surahs = Set(visible.map { Passage.surah($0.id) }).count
         Section {
             HStack {
                 statistic(count, count == 1 ? "Occurrence" : "Occurrences")
                 Divider()
                 statistic(visible.count, visible.count == 1 ? "Ayah" : "Ayat")
                 Divider()
-                let surahs = selected == nil ? result.counts.count : 1
                 statistic(surahs, surahs == 1 ? "Surah" : "Surahs")
             }.padding(.vertical, 4)
+            Picker("Group by", selection: Binding(get: { area }, set: {
+                selected = nil
+                area = $0
+            })) {
+                ForEach(MatchArea.allCases, id: \.self) { option in Text(option.rawValue).tag(option) }
+            }
             Picker("Show", selection: $selected) {
-                Text("All surahs").tag(nil as Int?)
-                ForEach(result.counts.keys.sorted(), id: \.self) { surah in
-                    Text("\(MushafIndex.names[surah]) · \(result.counts[surah] ?? 0)").tag(Optional(surah))
+                Text("All matches").tag(nil as Int?)
+                ForEach(buckets.keys.sorted(), id: \.self) { number in
+                    let total = buckets[number]?.reduce(0) { $0 + $1.spans.count } ?? 0
+                    Text("\(area.label(number)) · \(total)").tag(Optional(number))
                 }
             }
+        } footer: {
+            if area == .thumn { Text("Thumns are numbered 1–480. Each match is counted where its first word appears.") }
         }
         Section("Matching ayat") { VerseResults(hits: visible) }
     }
@@ -308,6 +318,11 @@ private struct SharedWording: View {
                     Text(verbatim: corpus.text(at: source))
                         .font(.custom("ScheherazadeNew-Regular", size: 26, relativeTo: .body))
                         .frame(maxWidth: .infinity, alignment: .trailing)
+                }
+                NavigationLink {
+                    PhraseFinder(source: source)
+                } label: {
+                    Label("Search words from this ayah", systemImage: "text.cursor")
                 }
                 NavigationLink {
                     AyahLetters(gid: source)
@@ -622,5 +637,68 @@ struct QuranReader: View {
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             .environment(\.layoutDirection, .rightToLeft)
+    }
+}
+
+
+private struct PhraseFinder: View {
+    let source: Int
+    @State private var selection = PhraseSelection()
+    @State private var result: Concordance?
+    @State private var selected: Int?
+    @State private var position = MatchPosition.anywhere
+    @Environment(\.dynamicTypeSize) private var size
+
+    var body: some View {
+        let words = LetterCatalog.breakdown(WarshText.bundled?.text(at: source) ?? "").map(\.text)
+        let phrase = selection.phrase(words)
+        List {
+            Section(Passage.reference(source)) {
+                Text(selection.first == nil ? "Tap the first word of a phrase." : "Tap the last word, or keep this single word.")
+                    .font(.callout).foregroundStyle(.secondary)
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: size.isAccessibilitySize ? 150 : 96))]) {
+                    ForEach(words.indices, id: \.self) { i in
+                        let chosen = selection.span?.contains(i) == true
+                        Button { selection.tap(i) } label: {
+                            Text(verbatim: words[i])
+                                .font(.custom("ScheherazadeNew-Regular", size: 25, relativeTo: .body))
+                                .fixedSize(horizontal: false, vertical: true)
+                                .frame(maxWidth: .infinity, minHeight: 48)
+                                .background(chosen ? Color.accentColor.opacity(0.2) : Color.secondary.opacity(0.08),
+                                            in: RoundedRectangle(cornerRadius: 10))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(chosen ? .isSelected : [])
+                        .accessibilityHint("Word \(i + 1)")
+                    }
+                }.environment(\.layoutDirection, .rightToLeft)
+            }
+            if !phrase.isEmpty {
+                Section {
+                    Text(verbatim: phrase).font(.custom("ScheherazadeNew-Regular", size: 26, relativeTo: .body))
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                    PositionPicker(position: $position)
+                    Button("Clear selection") { selection = PhraseSelection() }
+                } footer: { Text("Same base letters, ignoring marks. Counts include this ayah if it matches.") }
+                if let result {
+                    if result.hits.isEmpty {
+                        Text("No matches at this position.")
+                    } else {
+                        ConcordanceResults(result: result, selected: $selected)
+                    }
+                } else {
+                    ProgressView("Finding occurrences…")
+                }
+            }
+        }
+        .navigationTitle("Find a phrase")
+        .navigationBarTitleDisplayMode(.inline)
+        .task(id: position.rawValue + phrase) {
+            result = nil
+            selected = nil
+            guard !phrase.isEmpty else { return }
+            let matches = await WarshLookup.shared.results(for: phrase, sameLetters: true, position: position)
+            if !Task.isCancelled { result = matches }
+        }
     }
 }

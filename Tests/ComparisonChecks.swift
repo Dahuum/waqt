@@ -41,6 +41,36 @@ enum ComparisonChecks {
                 precondition(Set(group.hits.map { Passage.surah($0.id) }) == [54,link.id])
             }
         }
+        var selection = PhraseSelection()
+        selection.tap(1)
+        precondition(selection.phrase(pair.right) == pair.right[1])
+        selection.tap(0)
+        let phrase = selection.phrase(pair.right)
+        precondition(phrase == pair.right.prefix(2).joined(separator: " "))
+        let hits = Concordance(index.occurrences(phrase, sameLetters: true, position: .opening))
+        precondition(hits.total == 32)
+        for area in MatchArea.allCases {
+            let buckets = area.groups(hits, corpus: text)
+            precondition(buckets.values.flatMap { $0 }.reduce(0) { $0 + $1.spans.count } == 32)
+        }
+        selection.tap(2)
+        selection.tap(3)
+        precondition(selection.phrase(pair.right) == pair.right.suffix(2).joined(separator: " "))
+        for split in MushafIndex.splitStarts {
+            let p = Passage(id: split)
+            let before = Passage(id: split-1)
+            let id = p.first
+            let left = WarshIndex.words(text.text(at: id, within: before)).count
+            let spans = [0..<1, (left-1)..<(left+1), left..<(left+1)]
+            let result = Concordance([VerseHit(id: id,spans: spans)])
+            let groups = MatchArea.thumn.groups(result, corpus: text)
+            precondition(groups[split-1]?.first?.spans == Array(spans.prefix(2)))
+            precondition(groups[split]?.first?.spans == [spans[2]])
+            for area in MatchArea.allCases {
+                let buckets = area.groups(result, corpus: text)
+                precondition(buckets.values.flatMap { $0 }.reduce(0) { $0 + $1.spans.count } == 3)
+            }
+        }
         var plan = MurajaaPlan()
         plan.savePair(0,1)
         plan.savePair(a,a)

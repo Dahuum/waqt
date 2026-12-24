@@ -350,3 +350,88 @@ actor WarshLookup {
 
     func related(to id: Int) -> [VerseHit] { index()?.sharedRuns(to: id) ?? [] }
 }
+
+/// Location of the first word of a match. The other side of a split ayah
+/// remains visible in the reader without counting a crossing phrase twice.
+enum MatchArea: String, CaseIterable {
+    case surah = "Surah"
+    case juz = "Juz"
+    case hizb = "Hizb"
+    case thumn = "Thumn"
+    case page = "Page"
+
+    func label(_ number: Int) -> String {
+        if self == .surah { return MushafIndex.names[number] }
+        return "\(rawValue) \(number)"
+    }
+
+    private static let pages: [Int] = {
+        var map = Array(repeating: 0, count: 6215)
+        for number in MuhammadiPages.numbers {
+            for id in MuhammadiPages.verses(number) { map[id] = number }
+        }
+        return map
+    }()
+
+    private static let passages: [Int] = {
+        var map = Array(repeating: 0, count: 6215)
+        for p in Passage.all {
+            for id in p.first...p.last { map[id] = p.id }
+        }
+        return map
+    }()
+
+    func groups(_ result: Concordance, corpus: WarshText) -> [Int: [VerseHit]] {
+        var buckets = [Int: [VerseHit]]()
+        for hit in result.hits {
+            switch self {
+            case .surah: buckets[Passage.surah(hit.id), default: []].append(hit)
+            case .page: buckets[Self.pages[hit.id], default: []].append(hit)
+            default:
+                let passage = Passage(id: Self.passages[hit.id])
+                func section(_ p: Passage) -> Int {
+                    switch self {
+                    case .juz: return p.juz
+                    case .hizb: return p.hizb
+                    default: return p.id
+                    }
+                }
+                let current = section(passage)
+                if passage.startsMidAyah && passage.first == hit.id {
+                    let previous = Passage(id: passage.id-1)
+                    let earlier = section(previous)
+                    if earlier != current {
+                        let split = WarshIndex.words(corpus.text(at: hit.id, within: previous)).count
+                        let left = hit.spans.filter { $0.lowerBound < split }
+                        let right = hit.spans.filter { $0.lowerBound >= split }
+                        if !left.isEmpty { buckets[earlier, default: []].append(VerseHit(id: hit.id, spans: left)) }
+                        if !right.isEmpty { buckets[current, default: []].append(VerseHit(id: hit.id, spans: right)) }
+                        continue
+                    }
+                }
+                buckets[current, default: []].append(hit)
+            }
+        }
+        return buckets
+    }
+}
+
+struct PhraseSelection {
+    private(set) var first: Int?
+    private(set) var span: ClosedRange<Int>?
+
+    mutating func tap(_ number: Int) {
+        if let start = first {
+            span = min(start,number)...max(start,number)
+            first = nil
+        } else {
+            first = number
+            span = number...number
+        }
+    }
+
+    func phrase(_ words: [String]) -> String {
+        guard let span, span.lowerBound >= 0, span.upperBound < words.count else { return "" }
+        return words[span].joined(separator: " ")
+    }
+}
