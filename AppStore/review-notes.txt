@@ -11,3 +11,5 @@ No account, purchase or sign-in is required. The app opens on Today. The interfa
 9. Add Finish the ayah to practice a daily opening or Quran shortcuts to open a reading bookmark. Neither widget requires permission or changes a grade.
 10. Open Read → Repeated wording to browse repeated whole ayat or choose Beginning, Ending or Anywhere and a word count. Open a group for its references and highlighted wording.
 11. Read → Letter explorer shows offline base-letter counts. Choose a letter, narrow to a surah and open an ayah. Expand a word to inspect the original marks and Unicode codes.
+12. Read → Compare ayat opens two offline examples, a reference picker and Surah connections. Try 53:54 and 55:11, then Practice from memory. Save a pair and open it from Today. Swipe to remove it. These entries are local and separate from thumn grades.
+13. In a normal surah, tap the magnifier beside an ayah → Search words from this ayah. Tap two words and filter matches by page or hizb.

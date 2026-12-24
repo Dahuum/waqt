@@ -32,18 +32,26 @@ python3 -B Scripts/warsh-corpus.py
 python3 -B Scripts/widget-cues.py
 python3 -B Scripts/map-repeats.py
 python3 -B Scripts/pack-repeats.py
+python3 -B Scripts/connection-map.py
 ```
 
 The first command creates `build/warsh-corpus/verses.jsonl` and `manifest.json`. Keep the two files together. The export contains only the public text and its metadata. It is excluded from the app bundle. IDs include edition, surah and ayah. Each record includes the untouched Arabic line, page reference, both surah names, global ID, adjacent IDs within that surah and an array of thumn, hizb and juz locations. Twelve records belong to two thumns. Reconstruct practice slices via the existing WarshText split marker logic. The second command checks the 480 widget excerpts against the same source. Pass `--generate` to rebuild excerpts after a reviewed edition update.
 
 Source © 2026 Noureddine El-Ahmadi, [Moroccan Muhammadi v1.0.0](https://github.com/smartmaker-devs/nuralhifz-data/tree/4bea861db55490769e4b9952771d9e92b47732b5), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Metadata is adapted. Widget prompts contain selected opening words.
 
-## Future index tools
+## Direct search and comparison
 
-1. Select part of an ayah to search directly from the reader.
-2. Compare two passages and highlight the first word where their endings diverge.
-3. Filter by juz, hizb and page. Show both thumn references at split ayat and count each occurrence once.
+Tap one or two words in **Search words from this ayah**. The range uses the inclusive endpoints in either tap order and searches the original base letters. For a crossing match, location filters use the first word. Whole-ayah counts remain unique, even for the 12 split ayat.
 
+**Compare ayat** aligns whole words using a longest common subsequence. Gaps show substitutions, insertions or omissions. In a gap with several words on each side, letter comparison pairs them in order. Multiple alignments can be valid where words repeat. The default compares base code points. Include marks compares the original scalar sequences within each word, including annotations. Neither mode changes the original text.
+
+The practice prompt shows up to six original words before the first difference. When the difference starts at the opening, only the reference is given. With matching wording the prompt asks for the next ayah, never crossing a surah boundary. Local pair history is separate from self-grades, listener milestones and backup snapshots.
+
+## Offline surah map
+
+[Download the viewer and CSV](Reference/surah-map.zip). Unzip and open surah-map.html. The source text is embedded. The viewer and app count a sequence once for each unordered pair of different surahs sharing it. A sequence present in three surahs creates three links. The CSV lists positive counts only. Zero rows are implicit. Of 6,441 possible pairs, 2,467 share a three-word run anywhere and 63 share a whole ayah under the base-letter rule. The map does not assign meanings or certify matches for teaching.
+
+Regenerate with the commands above. For a browser check, install playwright-core in a development environment, set CHROMIUM_PATH to a local Chromium executable and run `node Tests/surah-map.cjs`. This verifies every cross-surah phrase position and checks that highlights preserve the text.
 
 ## Release checks
 

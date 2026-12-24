@@ -1,12 +1,14 @@
 # Awdah privacy policy
 
-Effective December 22, 2026 · Awdah for iPhone and iPad and its widgets
+Effective December 24, 2026 · Awdah for iPhone and iPad and its widgets
 
 Awdah is free. It has no account, advertising, tracking, analytics service or developer-operated server. The developer does not receive your recitations, review history, prayer times or location through the app. There is no sale of personal information.
 
 ## Quran review and recordings
 
 Your reading place, recall ratings, review plan, listener confirmations, prayer journal and ayat marked for practice are stored locally. The plan and audio folders are excluded from device backups. The widget cannot read these folders.
+
+Comparisons and phrase searches run on this device. Saving a practice pair stores its two verse references and the number of times you requested more practice. Swipe the pair on Today to remove it. These saved pairs stay out of the widget.
 
 If you choose voice practice, Awdah asks for microphone permission. Live recitation compares your voice with the passage on the device using bundled recognition software. Audio used for matching and the resulting text are processed in memory. No speech is uploaded and transcripts are not saved. Recognition may make mistakes. The app stores references to ayat for review.
 

@@ -113,17 +113,10 @@ repeating an ayah while speaking, stopping and restarting the mic, a skipped
 word, resuming mid-thumn, scrolling on long ayat, recording playback, and a
 second attempt while a draft exists. Compare against your own mushaf.
 
-Run the planner, reader, tracker and file storage checks on a machine with Swift:
+Run the full offline release suite with Python 3 and Swift on macOS.
 
 ```sh
-swiftc App/MushafIndex.swift App/MurajaaPlan.swift Tests/MurajaaChecks.swift -o /tmp/murajaa-checks
-/tmp/murajaa-checks
-swiftc App/MushafIndex.swift App/MurajaaPlan.swift App/WarshText.swift App/RecitationTracker.swift Tests/ReaderChecks.swift -o /tmp/reader-checks
-/tmp/reader-checks
-swiftc App/MushafIndex.swift App/VoiceFiles.swift Tests/VoiceChecks.swift -o /tmp/voice-checks
-/tmp/voice-checks
-swiftc App/MushafIndex.swift App/WarshText.swift App/MurajaaPlan.swift App/RecitationTracker.swift Tests/LiveChecks.swift -o /tmp/live-checks
-/tmp/live-checks
+Scripts/check-release.sh
 ```
 
 The app targets iOS 16+ and uses [Adhan-swift](https://github.com/batoulapps/adhan-swift) (MIT).
@@ -214,3 +207,7 @@ corpus export, see [Warsh retrieval](RETRIEVAL.md).
 ### Letter explorer
 
 Read → Letter explorer shows all 35 base forms, occurrences and word and ayah counts. Open a form to filter by surah and inspect word units. Counts reflect the encoded Moroccan Warsh resource with separate marks. See the [counting rules, source and build steps](LETTER_INDEX.md), [frequency table](Reference/letters.csv), [character inventory](Reference/inventory.csv) and [portable SQLite and CSV archive](Reference/warsh-letters.zip).
+
+### Practice and compare
+
+Read → Compare ayat offers two examples and manual references. Save difficult pairs on Today. Use the magnifier beside an ayah to choose words directly or compare a matching passage. Review the [comparison rules](RETRIEVAL.md) or [download the offline surah map](Reference/surah-map.zip). Unzip it and open surah-map.html in a browser. It includes the text and requires no server.

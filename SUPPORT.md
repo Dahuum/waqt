@@ -68,3 +68,19 @@ For a particular ayah, tap the magnifier beside it in Read mode and choose **Exp
 In **Read → Letter explorer**, choose a written form and optionally narrow to a surah. Open an ayah and expand a word to see its letters and following marks. You can also tap the magnifier beside a verse in Read mode and choose **Word and letter details**.
 
 Counts use the base letters as encoded in this Moroccan Warsh edition. For example, ا and أ have separate entries. Shadda, dagger alif, small letters, spacing and recitation signs are kept separately. A shadda adds no extra written base. Differences in editions or counting conventions can change totals.
+
+## How do I compare and practice two ayat?
+
+Open **Read → Compare ayat**. Try one of the two examples or enter two Moroccan Warsh references, such as 53:54 and 55:11. You can also open a repeated wording group and select two occurrences. In the regular reader, tap the magnifier and choose an ayah from the shared wording results.
+
+Yellow highlights show differing words. Switch to **Include marks** to compare marks and other signs carried by the words. Expand a letter comparison for the changed words. On a wide screen the passages sit side by side, and on narrow screens they stack.
+
+Choose **Practice from memory**. Recite from the prompt, then reveal the original ayah. If the wording matches, try to recall what follows at that location. The exercise stops at the surah boundary. **Save for practice** adds the pair to Today. Marking a mix-up moves it up your practice list. Swipe a pair to remove it. These exercises never change a thumn grade.
+
+## How do I find a phrase without typing?
+
+In a regular reader ayah, tap the magnifier, then **Search words from this ayah**. Tap one word for an immediate search. Tap the other end to search a range. Tap again to start a new selection. Choose a position and group the results by surah, juz, hizb, thumn or page. A match spanning a thumn boundary counts in the thumn where it begins.
+
+## What does a surah connection mean?
+
+In **Read → Compare ayat → Surah connections**, choose a surah and a type of wording. Each bar counts distinct shared sequences. Open another surah to see the actual phrases and their references in the two surahs. The count measures shared wording only.
