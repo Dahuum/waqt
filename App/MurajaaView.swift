@@ -65,6 +65,9 @@ struct MurajaaRoot: View {
         case surah(Int)
         case bookmark(Int)
         case cue(Int)
+        #if targetEnvironment(simulator)
+        case comparison, letters
+        #endif
     }
     @State private var readerPath: [ReaderDestination] = []
 
@@ -74,6 +77,12 @@ struct MurajaaRoot: View {
     private let capture = ProcessInfo.processInfo.environment["AWDAH_CAPTURE"]
     init() {
         switch capture {
+        case "Compare":
+            _tab = State(initialValue: 3)
+            _readerPath = State(initialValue: [.comparison])
+        case "Letters":
+            _tab = State(initialValue: 3)
+            _readerPath = State(initialValue: [.letters])
         case "Library": _tab = State(initialValue: 3)
         case "Reader":
             _tab = State(initialValue: 3)
@@ -109,6 +118,11 @@ struct MurajaaRoot: View {
                     case .surah(let surah): QuranReader(surah: surah)
                     case .bookmark(let id): QuranReader(surah: Passage.surah(id), start: id)
                     case .cue(let id): QuranReader(cue: id)
+                    #if targetEnvironment(simulator)
+                    case .comparison:
+                        PairScreen(a: WarshIndex.reference("53:54")!, b: WarshIndex.reference("55:11")!)
+                    case .letters: LetterExplorer()
+                    #endif
                     }
                 }
             }

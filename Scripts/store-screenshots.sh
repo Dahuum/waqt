@@ -32,7 +32,7 @@ print(max((d for d in models if wanted in d["name"]),key=lambda d:d["minRuntimeV
     xcrun simctl install "$device" "$app"
     bundle=com.dahuum.salatwidget
     ready="$(xcrun simctl get_app_container "$device" "$bundle" data)/tmp/awdah-ready"
-    for page in 01-Today 02-Library 03-Reader 04-Map 05-Live; do
+    for page in 01-Today 02-Library 03-Reader 04-Map 05-Live 06-Compare 07-Letters; do
         screen=${page#*-}
         echo "Launching $screen"
         SIMCTL_CHILD_AWDAH_CAPTURE="$screen" xcrun simctl launch --terminate-running-process "$device" "$bundle"

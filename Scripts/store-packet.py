@@ -34,7 +34,7 @@ def field(label, value):
 
 def gallery(device):
     links = []
-    order = ["Reader", "Today", "Live", "Library", "Map"]
+    order = ["Reader", "Compare", "Today", "Live", "Library", "Map", "Letters"]
     for image in sorted(shots.glob(f"{device}-*.png"), key=lambda i: order.index(i.stem.split("-")[-1])):
         name = escape(image.name, quote=True)
         label = escape(image.stem.split("-")[-1])
