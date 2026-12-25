@@ -33,7 +33,9 @@ print(max((d for d in models if wanted in d["name"]),key=lambda d:d["minRuntimeV
     bundle=com.dahuum.salatwidget
     ready="$(xcrun simctl get_app_container "$device" "$bundle" data)/tmp/awdah-ready"
     pages=(08-Widgets 09-LockWidgets)
-    if [[ "${4:-}" != true ]]; then
+    if [[ "${4:-}" == account ]]; then
+        pages=(00-Account)
+    elif [[ "${4:-}" != true ]]; then
         pages+=(01-Today 02-Library 03-Reader 04-Map 05-Live 06-Compare 07-Letters)
     fi
     for page in "${pages[@]}"; do
@@ -47,6 +49,15 @@ print(max((d for d in models if wanted in d["name"]),key=lambda d:d["minRuntimeV
         if [[ ! -f "$ready" || "$(cat "$ready")" != "$screen" ]]; then
             echo "The simulator did not finish launching $screen" >&2
             exit 1
+        fi
+        if [[ "$screen" == Account ]]; then
+            marker="$(dirname "$ready")/awdah-check"
+            for attempt in {1..90}; do
+                if [[ -f "$marker" ]]; then break; fi
+                sleep 1
+            done
+            test "$(cat "$marker")" = verified
+            echo "Awdah iOS client verified the public sample row"
         fi
         sleep 6
         shot="$output/$family-$page.png"

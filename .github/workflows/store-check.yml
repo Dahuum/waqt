@@ -10,6 +10,10 @@ on:
         description: Only capture Home Screen and Lock Screen galleries
         type: boolean
         default: false
+      account_test:
+        description: Read the public test row from the iOS Debug app
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -79,3 +83,23 @@ jobs:
           path: build/store-screenshots/*.png
           if-no-files-found: error
           retention-days: 14
+
+  account:
+    if: inputs.account_test
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Build Debug app and verify Supabase from an iPhone simulator
+        run: |
+          xcodebuild -quiet -project SalatWidget.xcodeproj -scheme SalatWidget -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DerivedData \
+            -onlyUsePackageVersionsFromResolvedFile ONLY_ACTIVE_ARCH=YES ARCHS=arm64 build
+          Scripts/store-screenshots.sh build/DerivedData/Build/Products/Debug-iphonesimulator/SalatWidget.app build/connection iPhone account
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Awdah-Account
+          path: build/connection/*.png
+          retention-days: 5

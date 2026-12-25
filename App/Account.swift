@@ -95,7 +95,14 @@ struct AwdahCloud {
         }
     }
 
+    func verifyConnection() async throws {
+        struct Sample: Decodable { let title: String }
+        let rows = try JSONDecoder().decode([Sample].self, from: try await send(.connectionTest))
+        guard rows.count == 1, rows[0].title == "Awdah connection verified" else { throw Failure.rejected }
+    }
+
     enum Operation {
+        case connectionTest
         case providers, exchange(String, String), renew(String), profile, saveName(String, Bool), emailLink(String, String)
         case requestCode(String), verify(String, String), fetch, save(Data, UUID?), delete(UUID), logout, removeAccount
     }
@@ -106,6 +113,10 @@ struct AwdahCloud {
         var body: [String: Any]?
         var authorized = true
         switch operation {
+        case .connectionTest:
+            path = "rest/v1/todos?select=title&limit=2"
+            authorized = false
+            method = "GET"
         case .providers:
             authorized = false
             method = "GET"
@@ -376,6 +387,13 @@ final class AccountCenter: ObservableObject {
         }
     }
 
+    func checkConnection(_ store: ReviewStore) {
+        run(store) { cloud in
+            try await cloud.verifyConnection()
+            self.message = "Awdah connection verified"
+        }
+    }
+
     func requestCode(_ store: ReviewStore) {
         run(store) { cloud in
             self.email = self.email.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -588,12 +606,29 @@ struct BackupAccountView: View {
                 Button("Recover previous device progress") { confirm = .undo }
             }
             Section {
+                #if DEBUG
+                Button("Check connection") { account.checkConnection(store) }
+                #endif
                 Text(cloud.base.host == "127.0.0.1" ? "Local test server" : "Hosted development project")
             } footer: {
                 Text("Saving sends review grades, dates, listener confirmations, bookmarks and check positions to Supabase. Project administrators can read them. Recordings, location, prayer journal and practice pairs stay on this device.")
             }
         }
         .disabled(account.busy)
+        #if DEBUG && targetEnvironment(simulator)
+        .task {
+            if ProcessInfo.processInfo.environment["AWDAH_CAPTURE"] == "Account" {
+                account.checkConnection(store)
+            }
+        }
+        .onChange(of: account.message) { message in
+            if ProcessInfo.processInfo.environment["AWDAH_CAPTURE"] == "Account" {
+                let marker = FileManager.default.temporaryDirectory.appendingPathComponent("awdah-check")
+                let result = message == "Awdah connection verified" ? "verified" : "failed"
+                try? Data(result.utf8).write(to: marker, options: .atomic)
+            }
+        }
+        #endif
         .navigationTitle("Account")
         .navigationBarTitleDisplayMode(.inline)
         .confirmationDialog("Confirm change", isPresented: Binding(

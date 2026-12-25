@@ -112,6 +112,9 @@ struct MurajaaRoot: View {
                 if store.loaded {
                     ReviewToday()
                         #if targetEnvironment(simulator)
+                        .navigationDestination(isPresented: .constant(capture == "Account")) {
+                            if let cloud = AwdahCloud.configured { BackupAccountView(cloud: cloud) }
+                        }
                         .navigationDestination(isPresented: .constant(capture == "Widgets" || capture == "LockWidgets")) {
                             WidgetGallery(lock: capture == "LockWidgets")
                         }

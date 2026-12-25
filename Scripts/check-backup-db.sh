@@ -20,3 +20,4 @@ SQL
 for migration in supabase/migrations/*.sql; do "${db[@]}" -f "$migration"; done
 "${db[@]}" -f supabase/tests/owner_isolation.sql
 "${db[@]}" -f supabase/tests/profiles.sql
+"${db[@]}" -f supabase/tests/connection_test.sql
