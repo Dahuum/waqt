@@ -10,11 +10,13 @@ import FoundationNetworking
         let key = ProcessInfo.processInfo.environment["LOCAL_PUBLIC"] ?? ""
         guard let client = AwdahCloud(host: "local", key: key),
               client.base.absoluteString == "http://127.0.0.1:54321" else { fatalError("Local stack required") }
-        let first = try await login(client)
+        let email = "return-\(UUID().uuidString.lowercased())@example.com"
+        let first = try await login(client,email:email)
         let second = try await login(client)
         let initial = try await client.send(.fetch, token: first)
         guard try AwdahCloud.row(initial, required: false) == nil else { fatalError("Unexpected new backup") }
         var plan = MurajaaPlan()
+        plan.grade(Passage(id: 1), .firm, at: Date())
         plan.grade(Passage(id: 1), .rusty, at: Date(), difficulty: 2, prayer: "local journal")
         plan.readingPlace = 6214
         let snapshot = try plan.backupProgress()
@@ -34,18 +36,32 @@ import FoundationNetworking
             _ = try AwdahCloud.row(stale,required:true)
             fatalError("Stale delete accepted")
         } catch AwdahCloud.Failure.changed {}
-        let restored = try await client.send(.fetch,token:first)
+        _ = try await client.send(.logout,token:first)
+        // Production OTP limits can be longer than the local test interval.
+        try await Task.sleep(nanoseconds: 61_000_000_000)
+        let returning = try await login(client,email:email)
+        let restored = try await client.send(.fetch,token:returning)
         let progress = try AwdahCloud.row(restored,required:true)!.progress
-        let candidate = try MurajaaPlan().previewRestore(progress,format:1)
+        precondition(!String(decoding: progress, as: UTF8.self).contains("local journal"))
+        var device = MurajaaPlan()
+        device.savePair(3, 7)
+        device.grade(Passage(id: 2), .firm, at: Date())
+        device.grade(Passage(id: 2), .rusty, at: Date(), prayer: "private on this device")
+        let candidate = try device.previewRestore(progress,format:1)
+        precondition(candidate.prayers.first?.prayer == "private on this device")
+        precondition(candidate.practicePairs.first?.id == "3-7")
         precondition(candidate.readingPlace == 6214 && candidate.reviews[1]?.difficulty == 2)
         print("Two local accounts, isolation, save, restore and stale revision checks passed.")
-        _ = try await client.send(.removeAccount,token:first)
+        _ = try await client.send(.removeAccount,token:returning)
         _ = try await client.send(.removeAccount,token:second)
         print("Both synthetic accounts deleted.")
     }
 
-    static func login(_ client: AwdahCloud) async throws -> String {
-        let email = "test-\(UUID().uuidString.lowercased())@example.com"
+    static func login(_ client: AwdahCloud, email: String = "test-\(UUID().uuidString.lowercased())@example.com") async throws -> String {
+        let inboxURL = URL(string: "http://127.0.0.1:54324/api/v1/messages")!
+        let (old,_) = try await URLSession.shared.data(from:inboxURL)
+        let oldData = try JSONSerialization.jsonObject(with:old) as? [String:Any]
+        let previous = Set((oldData?["messages"] as? [[String:Any]] ?? []).compactMap { $0["ID"] as? String })
         _ = try await client.send(.requestCode(email))
         let inbox = URL(string:"http://127.0.0.1:54324/api/v1/")!
         for _ in 0..<20 {
@@ -54,7 +70,7 @@ import FoundationNetworking
             let response = try JSONSerialization.jsonObject(with: bytes) as? [String:Any]
             for mail in response?["messages"] as? [[String:Any]] ?? [] {
                 guard let to = mail["To"] as? [[String:Any]], to.first?["Address"] as? String == email,
-                      let id = mail["ID"] as? String else { continue }
+                      let id = mail["ID"] as? String, !previous.contains(id) else { continue }
                 let (body,_) = try await URLSession.shared.data(from:inbox.appendingPathComponent("message/"+id))
                 let detail = try JSONSerialization.jsonObject(with:body) as? [String:Any]
                 guard let html = detail?["HTML"] as? String,
