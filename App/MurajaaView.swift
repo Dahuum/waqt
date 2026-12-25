@@ -308,6 +308,9 @@ private struct ReviewToday: View {
                             Label("Account and sync", systemImage: "person.crop.circle")
                         }
                     }
+                    NavigationLink { ReviewReminders() } label: {
+                        Label("My reminders", systemImage: "bell.badge")
+                    }
                     NavigationLink { WidgetGallery() } label: {
                         Label("Browse widgets", systemImage: "square.grid.2x2")
                     }

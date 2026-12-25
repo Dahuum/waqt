@@ -48,7 +48,7 @@ final class LocationManager: NSObject, ObservableObject {
         coordinate = nil
         locationName = "Current Location"
         SharedStore.shared.clearLocation()
-        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        Task { await NotificationManager.shared.clearPrayers() }
         WidgetCenter.shared.reloadAllTimelines()
     }
 

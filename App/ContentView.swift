@@ -65,7 +65,7 @@ struct ContentView: View {
         .task(id: reminderInputs) {
             guard scenePhase == .active else { return }
             guard settings.notificationsEnabled, location.coordinate != nil else {
-                UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+                await NotificationManager.shared.clearPrayers()
                 return
             }
             if settings.notificationsEnabled {
@@ -73,7 +73,7 @@ struct ContentView: View {
             }
             guard !Task.isCancelled else { return }
             if let c = location.coordinate {
-                NotificationManager.shared.reschedule(using: settings,
+                await NotificationManager.shared.reschedule(using: settings,
                                                       latitude: c.latitude,
                                                       longitude: c.longitude)
             }
