@@ -80,6 +80,18 @@ struct SettingsView: View {
             NavigationLink { WidgetGallery() } label: {
                 Label("Browse widgets", systemImage: "square.grid.2x2")
             }
+            HStack {
+                Spacer()
+                PrayerDesign(entry: .sample, style: settings.lockScreenStyle)
+                    .frame(width: settings.lockScreenStyle.naturalFamily == .circular ? 70 : 170, height: 76)
+                    .padding(8)
+                    .background(Color(red: 0.06, green: 0.18, blue: 0.21))
+                    .clipShape(RoundedRectangle(cornerRadius: 20))
+                    .environment(\.colorScheme, .dark)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Sample " + settings.lockScreenStyle.title)
+                Spacer()
+            }
             Picker("Original Salat widget", selection: $settings.lockScreenStyle) {
                 ForEach(LockScreenWidgetStyle.allCases) { style in
                     Text(style.displayName).tag(style)
@@ -88,7 +100,7 @@ struct SettingsView: View {
         } header: {
             Text("Widgets")
         } footer: {
-            Text("This setting only affects the original Salat Lock Screen widget. Add named designs from the iOS gallery to keep different styles together.")
+            Text("The preview uses sample times. This setting only affects the original Salat Lock Screen widget. Add named designs from the iOS gallery to keep different styles together.")
         }
     }
 

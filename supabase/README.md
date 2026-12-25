@@ -1,12 +1,12 @@
 # Optional Awdah progress backup
 
-This branch prepares a database migration and a local Swift snapshot codec. Awdah remains offline and account-free. No app data is sent anywhere by this change. There is no iCloud dependency.
+The optional account screen is limited to configured Debug builds. Release builds and unconfigured Debug builds keep the offline experience. No credentials or project identifiers are committed. A new account is created only when the user requests an email code. Saving progress requires a separate confirmation.
 
 ## Scope
 
 One Supabase Auth user can keep one current backup. The private review plan remains the working copy and the widgets continue to use the App Group. The database stores a versioned JSON snapshot of progress, a server-generated revision and the save time. This is a recovery point, not automatic multi-device merging.
 
-Only include the following fields from the plan in a future upload.
+The snapshot includes only these fields.
 
 - `spots`, `samples`, `reviews`, `heard` and `bookmarks`
 - `active`, `readingPlace` and `liveChecks` when present
@@ -24,9 +24,14 @@ psql "$LOCAL_TEST_DATABASE_URL" -X -v ON_ERROR_STOP=1 -f supabase/migrations/202
 psql "$LOCAL_TEST_DATABASE_URL" -X -v ON_ERROR_STOP=1 -f supabase/tests/owner_isolation.sql
 ```
 
-## Before connecting an app build
+## Connect a development build
 
-1. Ask for informed opt-in. Keep all core review features available offline without an account. Choose a sign-in method and implement sign-out and in-app account deletion. Only use the project URL and [publishable key](https://supabase.com/docs/guides/api/api-keys) in the app. Keep privileged operations on the server.
-2. Use the signed-in user's session with [row-level security](https://supabase.com/docs/guides/database/postgres/row-level-security). Insert only `progress` and retain the returned `revision`. Update or delete only where the last known revision matches. Request the result row. If no row matches or an initial insert conflicts, compare the local and remote data and ask which copy to keep. Never retry with an unconditional upsert.
-3. Before restoring, validate all nested keys, numbers, thumn and ayah boundaries, dates and grades against this edition. Preview the changes, keep a local recovery copy and preserve the local prayer journal and recordings. Test a restore on a second device.
-4. Test with real Supabase Auth and the Data API in development. Verify the project privacy settings, backup retention, deletion handling and costs. Update the privacy policy, in-app wording, privacy manifest, store listing, and App Store Connect disclosures before shipping any network-enabled build.
+1. Create a dedicated development project. Apply the migration and enable the Data API for this table. Confirm the existing row security policy and column grants in the target environment.
+2. Enable [email OTP](https://supabase.com/docs/guides/auth/auth-email-passwordless). The email template must send the numeric {{ .Token }} code for new and returning users. Verify email delivery, abuse controls and limits before external testing.
+3. Deploy the delete-account Edge Function. It checks the bearer with Auth, takes the account ID only from the verified user and calls Auth administration on the server. Verify gateway JWT settings against the project signing configuration. Keep the service role exclusively on the server. Run `deno test supabase/tests/delete-account_test.ts` for the local handler tests.
+4. In the app target’s Debug build settings set AWDAH_PROJECT_REF to the 20-character project reference and AWDAH_PUBLISHABLE_KEY to the [publishable key](https://supabase.com/docs/guides/api/api-keys). Keep local overrides out of git. No account password, admin token or database connection string belongs in the app.
+5. Open Today → Progress backup. A session lives only in the screen’s memory. Request a fresh email code after leaving. Confirm that the first save inserts a row and a second device sees the expected summary. Test concurrent changes, cancellation, restore, recovery and deletion with disposable accounts. Sign-out revokes the current session. Leaving the screen discards the local token without contacting the server.
+
+A restore keeps one previous progress snapshot on the device and retains local recordings, journal and practice pairs. Never replace a remote revision blindly. If no row matches a change, refresh and compare before confirming another save. Local database tests use simulated users and do not certify a hosted project.
+
+Before enabling any release, test live Auth, delivery and deletion on a dedicated project. Review backup retention, project access and costs. Update privacy disclosures, support, store metadata and App Store Connect answers to match actual collection. Keep offline use available.

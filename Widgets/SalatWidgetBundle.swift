@@ -211,7 +211,7 @@ struct OpeningView: View {
         if family == .accessoryRectangular {
             VStack(alignment: .leading, spacing: 1) {
                 if let cue {
-                    Text(verbatim: cue.opening + " …").font(.headline).lineLimit(1).minimumScaleFactor(0.6)
+                    opening(cue, size: 22)
                     Text(cue.reference).font(.caption2).lineLimit(1).minimumScaleFactor(0.7)
                 } else { Text("Open Quran") }
             }
@@ -224,6 +224,17 @@ struct OpeningView: View {
             content.padding(14).background(background)
         }
     }
+    // Fit the complete, unmodified excerpt or show a prompt. Never truncate a word.
+    private func opening(_ cue: DailyCue, size: CGFloat) -> some View {
+        ViewThatFits {
+            Text(verbatim: cue.opening)
+                .font(.custom("ScheherazadeNew-Regular", fixedSize: size)).fixedSize()
+            Text(verbatim: cue.opening)
+                .font(.custom("ScheherazadeNew-Regular", fixedSize: 18)).fixedSize()
+            Text("Open Quran").font(.caption)
+        }
+    }
+
     private var background: some View {
         LinearGradient(colors: [Color(red: 0.14, green: 0.16, blue: 0.30),
                                 Color(red: 0.05, green: 0.08, blue: 0.17)],
@@ -234,8 +245,7 @@ struct OpeningView: View {
             Text("Finish the ayah").font(.caption.bold()).foregroundStyle(.yellow)
             Spacer(minLength: 2)
             if let cue {
-                Text(verbatim: cue.opening + " …")
-                    .font(.title).lineLimit(2).minimumScaleFactor(0.62)
+                opening(cue, size: 27)
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
             Spacer(minLength: 2)

@@ -170,13 +170,18 @@ All methods also support per-prayer minute offsets and Hanafi/Shafi Asr.
 
 ## Widgets
 
-The app supports five families:
-`systemSmall`, `systemMedium`, `systemLarge`, and the Lock Screen
-`accessoryRectangular` / `accessoryCircular`. Home Screen widgets use Minimal Card. The Lock Screen has six rectangular and two circular designs.
+Open **Today → Browse widgets** or **Salat → Settings → Browse widgets**. Previews use shared SwiftUI layouts with illustrative prayer data. Select a design in the iOS widget gallery when placing it. Each named prayer design has its own stable kind. The original Salat widget retains its existing kind and shared settings for installed copies.
 
-Add more styles as sibling views next to `MinimalCardWidgetView` and switch on
-`entry.theme` inside `SalatWidgetEntryView` (`Widgets/SalatWidget.swift`).
-The theme is stored in shared settings and picked in the app's Settings screen.
+| Design | Home Screen | Lock Screen |
+| --- | --- | --- |
+| Salat | Small, medium, large | Circular, rectangular |
+| Prayer Wave, Countdown Card, Current & Next, All Prayers List, Compact Grid, Next Prayer Detail | Medium | Rectangular |
+| Ring Countdown, Current Progress | Small | Circular |
+| Daily review | Small, medium | Rectangular, with no progress details |
+| Finish the ayah | Small, medium | Rectangular |
+| Quran shortcuts | Medium | Inline, circular, rectangular |
+
+The gallery uses the same 480 checked cues as the extension. The signed release remains offline. See the [development account guide](supabase/README.md) for optional progress backups.
 
 ## Optional alerts
 

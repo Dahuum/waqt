@@ -85,6 +85,8 @@
 		BADD11002500000000000000 /* CompactGridWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE001F00000000000000 /* CompactGridWidgetView.swift */; };
 		BADD11002600000000000000 /* NextPrayerDetailWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE002000000000000000 /* NextPrayerDetailWidgetView.swift */; };
 		BADD11006100000000000000 /* WarshCues.tsv in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE006100000000000000 /* WarshCues.tsv */; };
+		BADD11003700000000000000 /* ScheherazadeNew-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE003700000000000000 /* ScheherazadeNew-Regular.ttf */; };
+		BADD11003800000000000000 /* ScheherazadeNew-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE003800000000000000 /* ScheherazadeNew-OFL.txt */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -418,6 +420,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BADD11003800000000000000 /* ScheherazadeNew-OFL.txt in Resources */,
+				BADD11003700000000000000 /* ScheherazadeNew-Regular.ttf in Resources */,
 				DACABF005600000000000000 /* Adhan-LICENSE.txt in Resources */,
 				DACABF006100000000000000 /* WarshCues.tsv in Resources */,
 				DACABF005400000000000000 /* PrivacyInfo.xcprivacy in Resources */,

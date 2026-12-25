@@ -37,7 +37,11 @@ jobs:
             test -s "$bundle/Adhan-LICENSE.txt"
             plutil -p "$bundle/Info.plist"
           done
-          test -s "$widget/WarshCues.tsv"
+          cmp Resources/WarshCues.tsv "$widget/WarshCues.tsv"
+          cmp Resources/WarshCues.tsv "$app/WarshCues.tsv"
+          cmp Resources/Warsh.txt "$app/Warsh.txt"
+          cmp Resources/ScheherazadeNew-Regular.ttf "$widget/ScheherazadeNew-Regular.ttf"
+          test -s "$widget/ScheherazadeNew-OFL.txt"
           for asset in Assets.car Warsh.txt QuranASR.onnx QuranTokens.txt ScheherazadeNew-Regular.ttf; do
             test -s "$app/$asset"
           done

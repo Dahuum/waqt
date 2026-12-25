@@ -39,6 +39,14 @@ Open **Read → Find a mushaf page**. The Moroccan Muhammadi index uses Mushaf.m
 
 Under **Today → My daily plan**, change **Focus**. Choose **All 30 juz** to return to the full rotation. Your bookmarks and listener confirmations stay saved.
 
+## How can I preview widgets and place more than one style?
+
+Open **Today → Browse widgets**. Switch between Home Screen and Lock Screen. The previews show sample prayer times. iOS sets the final size, color and tint.
+
+On the Home Screen, hold an empty area, open the widget gallery and search for **Awdah**. On the Lock Screen, hold the screen, tap **Customize**, select the Lock Screen and tap the widget area. Swipe through the available designs and select one by name. Repeat to add another design. Circular layouts need a circular slot. The inline bookmark sits above the clock.
+
+The original **Awdah · Salat** widget still follows the Lock Screen setting for its family. Choose a named design such as **Prayer Wave** or **Current Progress** to keep it independent. The Lock Screen Daily review widget always hides your passage.
+
 ## How do I use the Daily review widget?
 
 Add **Awdah · Daily review** from the Home Screen widget gallery. Tap it to open Today. The widget works without location or microphone access. Enable **Show passage on widget** under **My daily plan** to show your passage or completion status. Open Awdah to refresh it after midnight. Turning the option off requests a refresh from iOS. Remove the widget if you need to hide its contents immediately.
@@ -49,7 +57,7 @@ Search in **Read** using consecutive Arabic words or a Moroccan Warsh reference 
 
 ## How do I count a word or phrase?
 
-In **Read**, enter Arabic words. The count includes each occurrence, even several in one ayah. Choose **Show** to filter by surah. **Same letters** ignores vowel marks and preserves differences between letters. **Flexible** also groups some spelling variants. Both modes count whole words within one ayah. A word with an attached prefix counts as a different word. The search uses the bundled Warsh text and excludes the extra opening headings displayed in the reader.
+In **Read**, enter Arabic words. The count includes each occurrence, even several in one ayah. Choose **Show** to filter by surah. **Same letters** ignores vowel marks and preserves differences between letters. **Flexible** also groups some spelling variants. In Anywhere, a separate section lists phrases crossing ayat in the same surah. Choose Inside word to count a sequence even when a prefix is attached. The search uses the bundled Warsh text and excludes the extra opening headings displayed in the reader.
 
 ## Which Quran widget should I choose?
 

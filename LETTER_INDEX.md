@@ -56,3 +56,15 @@ Letter position is within the written word. A one-letter word is both initial an
 Open Read → Letter explorer. Choose a form, optionally narrow to one surah and select an ayah. Expand a word for the base units and their Unicode codes. The magnifier in the normal reader also links to Word and letter details. The app computes counts on device when first requested. Its release tests compare the Swift counts for every form in every ayah against SQLite, and check word boundaries against the reader.
 
 The research archive is independent of the installed app. Neither recordings nor personal progress enter it. To run the archive, corruption and query tests after building, use `python3 -B Tests/verify-letter-index.py`.
+
+## Trace a number in either direction
+
+In Awdah open **Read → Letter explorer → Find by letter or word number**. Enter a one-based position in this edition with Western or Arabic digits. The result links to the original ayah and the complete word breakdown. This counts written bases with the rules above.
+
+The archive includes three range tables. All endpoints are inclusive.
+
+- `surah-ranges.csv` lists the first and last global ayah, word and letter IDs for each of the 114 surahs.
+- `gid-ranges.csv` gives the corresponding bounds for each of the 6,214 ayat.
+- `word-addresses.csv` maps all 77,431 word IDs to their ayah, ordinal in the ayah, first and last base-letter IDs, surah, local ayah, page, thumn, hizb and juz.
+
+A word’s section is authoritative at the 12 boundaries inside ayat. The reader retains only cumulative start positions for reverse lookup. The test suite resolves every letter against the independently built word-address table. Corpus checksums protect this edition from accidental changes to the bundled text or cue list. They cannot establish the correctness of the upstream edition.

@@ -7,3 +7,5 @@
 • Explore written letters across the Quran, filter by surah and inspect each word’s original marks.
 • Compare two ayat down to individual letters and marks. Practice their differences and save difficult pairs on Today.
 • Tap words to search a phrase without typing. Explore wording shared across surahs and filter by juz, hizb, thumn or page.
+• Preview Home Screen and Lock Screen widgets in Today. Add different prayer designs together from the iOS gallery.
+• Find an individual word or letter by number. Search within words, across ayat or for shared wording with gaps.
