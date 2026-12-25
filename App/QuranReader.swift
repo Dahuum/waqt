@@ -4,6 +4,7 @@ struct QuranLibrary: View {
     @EnvironmentObject private var store: ReviewStore
     @State private var query = ""
 
+    @State private var crossings = [CrossingHit]()
     @State private var results = Concordance()
     @State private var sameLetters = false
     @State private var selectedSurah: Int?
@@ -46,9 +47,9 @@ struct QuranLibrary: View {
                     Label("Find a mushaf page", systemImage: "book.closed")
                 }
             }
-            if !matches.isEmpty || (completedQuery == searchKey && results.hits.isEmpty) {
+            if !matches.isEmpty || (completedQuery == searchKey && results.hits.isEmpty && crossings.isEmpty) {
                 Section("Moroccan Warsh · ورش عن نافع") {
-                    if matches.isEmpty && completedQuery == searchKey && results.hits.isEmpty {
+                    if matches.isEmpty && completedQuery == searchKey && results.hits.isEmpty && crossings.isEmpty {
                         Text("No match. Try an Arabic phrase, a surah name or a Warsh reference like 2:1.").foregroundStyle(.secondary)
                     }
                     ForEach(matches, id: \.self) { surah in
@@ -80,7 +81,22 @@ struct QuranLibrary: View {
                 } footer: {
                     Text(sameLetters
                          ? "Counts whole words with the same letters. Vowel marks and elongation marks are ignored."
-                         : "Groups some spelling variants. Matches stay within one ayah and include repeated words.")
+                         : "Groups some spelling variants. Across-ayah matches appear separately under Anywhere.")
+                }
+            }
+            if completedQuery == searchKey && !crossings.isEmpty {
+                Section("Across ayat · \(crossings.count)") {
+                    ForEach(crossings, id: \.self) { hit in
+                        NavigationLink {
+                            QuranReader(surah: Passage.surah(hit.first), start: hit.first)
+                        } label: {
+                            VStack(alignment: .leading) {
+                                Text(Passage.reference(hit.first) + " – " + Passage.reference(hit.last))
+                                Text("Word \(hit.start + 1) through word \(hit.stop) of the last ayah")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
                 }
             }
             if !query.isEmpty && completedQuery != searchKey {
@@ -98,6 +114,7 @@ struct QuranLibrary: View {
         .task(id: searchKey) {
             let key = searchKey
             let input = query
+            crossings = []
             selectedSurah = nil
             guard input.contains(":") || !RecitationTracker.normalize(input).isEmpty else {
                 results = Concordance()
@@ -107,6 +124,11 @@ struct QuranLibrary: View {
             do { try await Task.sleep(nanoseconds: 160_000_000) } catch { return }
             let found = await WarshLookup.shared.results(for: input, sameLetters: sameLetters, position: position)
             guard !Task.isCancelled, key == searchKey else { return }
+            if position == .anywhere && !input.contains(":") {
+                let extra = await WarshLookup.shared.crossing(input, sameLetters: sameLetters)
+                guard !Task.isCancelled, key == searchKey else { return }
+                crossings = extra
+            }
             results = found
             completedQuery = key
         }

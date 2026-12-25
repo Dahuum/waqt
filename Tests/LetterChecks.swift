@@ -6,6 +6,20 @@ enum LetterChecks {
         let raw = try String(contentsOfFile: "Resources/Warsh.txt", encoding: .utf8)
         guard let corpus = WarshText(source: raw) else { fatalError("Invalid source") }
         let index = WarshIndex(corpus)
+        let crossing = index.crossing("العلمين الرحمن", sameLetters: true)
+        precondition(crossing == [CrossingHit(first: 1, start: 7, last: 2, stop: 1)])
+        precondition(index.crossing("العالمين الرحمن", sameLetters: false) == crossing)
+        precondition(index.crossing("العالمين الرحمن", sameLetters: true).isEmpty)
+        precondition(index.crossing("الله", sameLetters: false).isEmpty)
+        let parts = (1...6214).map { WarshIndex.words(corpus.text(at: $0)).map(String.init) }
+        let long = ([parts[0].last!] + parts[1] + [parts[2].first!]).joined(separator: " ")
+        precondition(index.crossing(long, sameLetters: true).contains(CrossingHit(first: 1, start: 7, last: 3, stop: 1)))
+        for gid in 1..<6214 {
+            let query = parts[gid-1].last! + " " + parts[gid].first!
+            let expected = CrossingHit(first: gid, start: parts[gid-1].count - 1, last: gid+1, stop: 1)
+            let within = Passage.surah(gid) == Passage.surah(gid+1)
+            precondition(index.crossing(query, sameLetters: true).contains(expected) == within, "Boundary at \(gid)")
+        }
         let matrix = try Data(contentsOf: URL(fileURLWithPath: "build/letters/pairs.bin"))
         precondition(matrix.count == 19_303_791)
         for i in 0..<6214 {

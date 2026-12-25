@@ -106,6 +106,13 @@ struct RepeatGroup: Identifiable {
     }
 }
 
+struct CrossingHit: Hashable {
+    let first: Int
+    let start: Int
+    let last: Int
+    let stop: Int
+}
+
 struct VerseHit: Identifiable {
     let id: Int
     let spans: [Range<Int>]
@@ -131,6 +138,7 @@ struct Concordance {
 /// Token IDs and postings only. Display text always comes from WarshText.
 struct WarshIndex {
     private let corpus: WarshText
+    private var spellingIDs = [String: Int]()
     private var dictionary = [String: Int]()
     private var aliases = [String: Set<Int>]()
     private var rows = [[Int]]()
@@ -158,7 +166,6 @@ struct WarshIndex {
 
     init(_ corpus: WarshText) {
         self.corpus = corpus
-        var spellingIDs = [String: Int]()
         rows.reserveCapacity(6214)
         exactRows.reserveCapacity(6214)
         for id in 1...6214 {
@@ -209,9 +216,7 @@ struct WarshIndex {
         occurrences(text).map(\.id)
     }
 
-    func occurrences(_ text: String, sameLetters: Bool = false, position: MatchPosition = .anywhere) -> [VerseHit] {
-        if text.contains(":") { return Self.reference(text).map { [VerseHit(id: $0, spans: [])] } ?? [] }
-        let spelling = sameLetters ? Self.words(text).map(Self.letters) : []
+    private func queryTerms(_ text: String) -> [Set<Int>] {
         var terms = [Set<Int>]()
         for part in text.split(whereSeparator: { $0.isWhitespace || $0.isPunctuation }) {
             let key = Self.fold(String(part))
@@ -224,6 +229,44 @@ struct WarshIndex {
             guard !tokens.isEmpty else { return [] }
             terms.append(tokens)
         }
+        return terms
+    }
+
+    // Only starts close enough to cross the first boundary can match.
+    func crossing(_ text: String, sameLetters: Bool) -> [CrossingHit] {
+        let terms = queryTerms(text)
+        guard terms.count > 1, !text.contains(":") else { return [] }
+        let spelling = sameLetters ? Self.words(text).map { spellingIDs[Self.letters($0)] } : []
+        if sameLetters && (spelling.count != terms.count || spelling.contains(nil)) { return [] }
+        var hits = [CrossingHit]()
+        for id in Set(terms[0].flatMap { postings[$0] }).sorted() {
+            let end = WarshText.range(for: Passage.surah(id)).upperBound
+            guard id < end else { continue }
+            let length = rows[id - 1].count
+            for start in max(0, length - terms.count + 1)..<length {
+                var verse = id, word = start
+                for k in terms.indices {
+                    if word == rows[verse - 1].count {
+                        if verse == end { break }
+                        verse += 1
+                        word = 0
+                    }
+                    guard terms[k].contains(rows[verse - 1][word]),
+                          !sameLetters || spelling[k] == exactRows[verse - 1][word] else { break }
+                    if k == terms.count - 1 {
+                        hits.append(CrossingHit(first: id, start: start, last: verse, stop: word + 1))
+                    }
+                    word += 1
+                }
+            }
+        }
+        return hits
+    }
+
+    func occurrences(_ text: String, sameLetters: Bool = false, position: MatchPosition = .anywhere) -> [VerseHit] {
+        if text.contains(":") { return Self.reference(text).map { [VerseHit(id: $0, spans: [])] } ?? [] }
+        let spelling = sameLetters ? Self.words(text).map(Self.letters) : []
+        let terms = queryTerms(text)
         // Start from the least frequent term, then verify order within each ayah.
         func cost(_ term: Set<Int>) -> Int { term.reduce(0) { $0 + postings[$1].count } }
         guard let rare = terms.min(by: { cost($0) < cost($1) }) else { return [] }
@@ -397,6 +440,10 @@ actor WarshLookup {
 
     func connections(from surah: Int, position: MatchPosition, length: Int) -> [SurahBridge] {
         index()?.connections(from: surah, position: position, length: length) ?? []
+    }
+
+    func crossing(_ query: String, sameLetters: Bool) -> [CrossingHit] {
+        index()?.crossing(query, sameLetters: sameLetters) ?? []
     }
 
     func ordered(_ id: Int, minimum: Int) -> [VerseHit] {
