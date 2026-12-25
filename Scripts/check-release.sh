@@ -15,7 +15,7 @@ python3 -B Scripts/ayah-pairs.py
 python3 -B Tests/verify-letter-index.py
 swiftc -frontend -parse App/*.swift Shared/*.swift Widgets/*.swift Widgets/LockScreen/*.swift
 for suite in Murajaa Reader Voice Live Backup Comparison; do
-    swiftc App/{WarshComparison,LetterExplorer,MushafIndex,MurajaaPlan,WarshText,VoiceFiles,RecitationTracker}.swift \
+    swiftc App/{Account,WarshComparison,LetterExplorer,MushafIndex,MurajaaPlan,WarshText,VoiceFiles,RecitationTracker}.swift \
         "Tests/${suite}Checks.swift" -o "$temp/$suite"
     "$temp/$suite"
 done

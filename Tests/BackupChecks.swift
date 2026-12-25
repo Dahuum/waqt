@@ -12,6 +12,34 @@ enum BackupChecks {
         source.resume(first, at: 3)
         source.noteChecks([2, 4], for: first)
         let data = try source.backupProgress()
+        let host = "abcdefghijklmnopqrst"
+        let key = "sb_publishable_example0123456789"
+        precondition(AwdahCloud(host: host, key: "sb_secret_fake") == nil)
+        precondition(AwdahCloud(host: "example.com", key: key) == nil)
+        let client = AwdahCloud(host: host, key: key)!
+        let revision = UUID()
+        let create = try client.request(.save(data, nil), token: "test")
+        precondition(create.httpMethod == "POST" && create.url?.query == nil)
+        let write = try client.request(.save(data, revision), token: "test")
+        precondition(write.httpMethod == "PATCH" && write.url?.query == "revision=eq." + revision.uuidString)
+        precondition(write.value(forHTTPHeaderField: "Authorization") == "Bearer test")
+        let payload = try JSONSerialization.jsonObject(with: write.httpBody!) as! [String: Any]
+        precondition(Array(payload.keys) == ["progress"])
+        let removal = try client.request(.delete(revision), token: "test")
+        precondition(removal.httpMethod == "DELETE" && removal.url == write.url)
+        let signIn = try client.request(.requestCode("test@example.com"), token: nil)
+        precondition(signIn.value(forHTTPHeaderField: "Authorization") == nil)
+        precondition(signIn.url?.host == host + ".supabase.co")
+        let deletion = try client.request(.removeAccount, token: "test")
+        precondition(deletion.httpBody == nil && deletion.url?.path == "/functions/v1/delete-account")
+        do {
+            _ = try client.request(.fetch, token: nil)
+            fatalError("Allowed an unauthenticated read")
+        } catch AwdahCloud.Failure.expired {}
+        do {
+            _ = try AwdahCloud.row(Data("[]".utf8), required: true)
+            fatalError("Missed a revision conflict")
+        } catch AwdahCloud.Failure.changed {}
         let json = try JSONSerialization.jsonObject(with: data) as! [String: Any]
         precondition(Set(json.keys) == ["spots", "samples", "reviews", "heard", "bookmarks",
                                         "active", "readingPlace", "liveChecks"])

@@ -12,6 +12,18 @@ final class ReviewStore: ObservableObject {
 
     init() { load() }
 
+    var recoveryURL: URL { file.folder.appendingPathComponent("previous-progress.json") }
+    var hasRecovery: Bool { FileManager.default.fileExists(atPath: recoveryURL.path) }
+
+    func restoreProgress(_ progress: Data) throws {
+        guard loaded else { throw MurajaaPlan.BackupError.invalidProgress }
+        let candidate = try plan.previewRestore(progress, format: 1)
+        try plan.backupProgress().write(to: recoveryURL, options: [.atomic, .completeFileProtection])
+        try file.save(candidate)
+        plan = candidate
+        refreshCard()
+    }
+
     func refreshCard() {
         let enabled = UserDefaults.standard.bool(forKey: "review.showCard")
         let focus = UserDefaults.standard.integer(forKey: "review.focus")
@@ -283,6 +295,11 @@ private struct ReviewToday: View {
                     Text("Focus changes suggestions only. Your bookmarks stay saved. The Daily review widget opens Today. Turn on passage details only if you want your review visible on the Home Screen.")
                 }
                 Section {
+                    if let cloud = AwdahCloud.configured {
+                        NavigationLink { BackupAccountView(cloud: cloud) } label: {
+                            Label("Progress backup", systemImage: "person.crop.circle")
+                        }
+                    }
                     NavigationLink { WidgetGallery() } label: {
                         Label("Browse widgets", systemImage: "square.grid.2x2")
                     }

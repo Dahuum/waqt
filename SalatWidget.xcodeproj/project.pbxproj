@@ -17,6 +17,7 @@
 		DACABF003200000000000000 /* MushafIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE003200000000000000 /* MushafIndex.swift */; };
 		DACABF003300000000000000 /* MurajaaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE003300000000000000 /* MurajaaView.swift */; };
 		DACABF006000000000000000 /* Support.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE006000000000000000 /* Support.swift */; };
+		DACABF007F00000000000000 /* Account.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE007F00000000000000 /* Account.swift */; };
 		DACABF003400000000000000 /* WarshText.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE003400000000000000 /* WarshText.swift */; };
 		DACABF006200000000000000 /* LetterExplorer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE006200000000000000 /* LetterExplorer.swift */; };
 		DACABF006300000000000000 /* WarshComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE006300000000000000 /* WarshComparison.swift */; };
@@ -120,6 +121,7 @@
 		DACAFE003200000000000000 /* MushafIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MushafIndex.swift; sourceTree = "<group>"; };
 		DACAFE003300000000000000 /* MurajaaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MurajaaView.swift; sourceTree = "<group>"; };
 		DACAFE006000000000000000 /* Support.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Support.swift; sourceTree = "<group>"; };
+		DACAFE007F00000000000000 /* Account.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Account.swift; sourceTree = "<group>"; };
 		DACAFE003400000000000000 /* WarshText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WarshText.swift; sourceTree = "<group>"; };
 		DACAFE006200000000000000 /* LetterExplorer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LetterExplorer.swift; sourceTree = "<group>"; };
 		DACAFE006300000000000000 /* WarshComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WarshComparison.swift; sourceTree = "<group>"; };
@@ -212,6 +214,7 @@
 				DACAFE003200000000000000 /* MushafIndex.swift */,
 				DACAFE003300000000000000 /* MurajaaView.swift */,
 				DACAFE006000000000000000 /* Support.swift */,
+				DACAFE007F00000000000000 /* Account.swift */,
 				DACAFE003400000000000000 /* WarshText.swift */,
 				DACAFE006200000000000000 /* LetterExplorer.swift */,
 				DACAFE006300000000000000 /* WarshComparison.swift */,
@@ -446,6 +449,7 @@
 				DACABF003200000000000000 /* MushafIndex.swift in Sources */,
 				DACABF003300000000000000 /* MurajaaView.swift in Sources */,
 				DACABF006000000000000000 /* Support.swift in Sources */,
+				DACABF007F00000000000000 /* Account.swift in Sources */,
 				DACABF003400000000000000 /* WarshText.swift in Sources */,
 				DACABF006200000000000000 /* LetterExplorer.swift in Sources */,
 				DACABF006300000000000000 /* WarshComparison.swift in Sources */,

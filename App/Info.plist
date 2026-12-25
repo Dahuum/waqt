@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>AwdahProject</key>
+    <string>$(AWDAH_PROJECT_REF)</string>
+    <key>AwdahPublishable</key>
+    <string>$(AWDAH_PUBLISHABLE_KEY)</string>
 	<key>AwdahSupportEmail</key>
 	<string>support.awdah@proton.me</string>
 	<key>CFBundleDevelopmentRegion</key>
