@@ -148,3 +148,20 @@ struct DailyCue {
         return ((day % 480 + 480) * 17) % 480
     }
 }
+
+extension SharedStore {
+    var designs: SalatDesigns {
+        get {
+            if let bytes = defaults.data(forKey: "salat.designs.v1"),
+               let saved = try? JSONDecoder().decode(SalatDesigns.self, from: bytes) {
+                return saved
+            }
+            return SalatDesigns(legacy: settings.lockScreenStyle)
+        }
+        nonmutating set {
+            if let bytes = try? JSONEncoder().encode(newValue) {
+                defaults.set(bytes, forKey: "salat.designs.v1")
+            }
+        }
+    }
+}

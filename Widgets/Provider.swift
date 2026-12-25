@@ -29,6 +29,7 @@ struct SalatEntry: TimelineEntry {
     let lockScreenStyle: LockScreenWidgetStyle
     /// False when we have no cached location yet (prompt the user to open the app).
     let hasLocation: Bool
+    var designs = SharedStore.shared.designs
 }
 
 struct SalatTimelineProvider: TimelineProvider {

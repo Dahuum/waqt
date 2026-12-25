@@ -40,15 +40,17 @@ struct SalatWidgetEntryView: View {
     var body: some View {
         switch family {
         case .accessoryCircular, .accessoryRectangular, .accessoryInline:
-            LockScreenRootView(entry: entry)
+            LockScreenRootView(entry: entry, style: entry.designs.chosen(lock: true, round: family == .accessoryCircular))
         default:
             homeScreenView
         }
     }
 
     @ViewBuilder private var homeScreenView: some View {
-        switch entry.theme {
-        case .minimalCard:
+        if (family == .systemSmall || family == .systemMedium),
+           let style = entry.designs.chosen(lock: false, round: family == .systemSmall) {
+            PrayerHomeCard(entry: entry, style: style)
+        } else {
             MinimalCardWidgetView(entry: entry)
         }
     }

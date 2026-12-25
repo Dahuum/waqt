@@ -42,3 +42,34 @@ enum LockScreenWidgetStyle: String, CaseIterable, Codable, Identifiable {
         }
     }
 }
+
+/// Per-family defaults for the original Salat kind. Named kinds ignore these.
+struct SalatDesigns: Codable, Equatable {
+    private var circular: LockScreenWidgetStyle?
+    private var rectangular: LockScreenWidgetStyle?
+    private var small: LockScreenWidgetStyle?
+    private var medium: LockScreenWidgetStyle?
+
+    init(legacy: LockScreenWidgetStyle) {
+        choose(legacy, lock: true)
+    }
+
+    func chosen(lock: Bool, round: Bool) -> LockScreenWidgetStyle? {
+        let saved = lock ? (round ? circular : rectangular) : (round ? small : medium)
+        if let saved, (saved.naturalFamily == .circular) == round { return saved }
+        guard lock else { return nil }
+        return round ? .ringCountdown : .countdownCard
+    }
+
+    mutating func choose(_ style: LockScreenWidgetStyle, lock: Bool) {
+        if style.naturalFamily == .circular {
+            if lock { circular = style } else { small = style }
+        } else {
+            if lock { rectangular = style } else { medium = style }
+        }
+    }
+
+    mutating func resetHome(small isSmall: Bool) {
+        if isSmall { small = nil } else { medium = nil }
+    }
+}

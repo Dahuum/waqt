@@ -29,6 +29,24 @@ enum WidgetStoreChecks {
         let app = SharedStore(defaults: shared)
         let widget = SharedStore(defaults: shared)
         precondition(widget.coordinates == nil)
+        var legacy = PrayerSettings()
+        legacy.lockScreenStyle = .compactGrid
+        app.settings = legacy
+        var chosen = widget.designs
+        precondition(chosen.chosen(lock: true, round: false) == .compactGrid)
+        precondition(chosen.chosen(lock: true, round: true) == .ringCountdown)
+        chosen.choose(.currentProgress, lock: true)
+        chosen.choose(.ringCountdown, lock: false)
+        chosen.choose(.prayerWave, lock: false)
+        app.designs = chosen
+        precondition(widget.designs.chosen(lock: false, round: true) == .ringCountdown)
+        precondition(widget.designs.chosen(lock: false, round: false) == .prayerWave)
+        precondition(widget.designs.chosen(lock: true, round: true) == .currentProgress)
+        precondition(widget.designs.chosen(lock: true, round: false) == .compactGrid)
+        chosen.resetHome(small: true)
+        app.designs = chosen
+        precondition(widget.designs.chosen(lock: false, round: true) == nil)
+        precondition(widget.designs.chosen(lock: false, round: false) == .prayerWave)
         let now = Date()
         let card = ReviewCard(day: now, title: "Example", detail: "Hizb 1")
         precondition(widget.reviewCard(on: now) == nil)

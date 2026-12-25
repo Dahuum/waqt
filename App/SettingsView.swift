@@ -80,27 +80,13 @@ struct SettingsView: View {
             NavigationLink { WidgetGallery() } label: {
                 Label("Browse widgets", systemImage: "square.grid.2x2")
             }
-            HStack {
-                Spacer()
-                PrayerDesign(entry: .sample, style: settings.lockScreenStyle)
-                    .frame(width: settings.lockScreenStyle.naturalFamily == .circular ? 70 : 170, height: 76)
-                    .padding(8)
-                    .background(Color(red: 0.06, green: 0.18, blue: 0.21))
-                    .clipShape(RoundedRectangle(cornerRadius: 20))
-                    .environment(\.colorScheme, .dark)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("Sample " + settings.lockScreenStyle.title)
-                Spacer()
-            }
-            Picker("Original Salat widget", selection: $settings.lockScreenStyle) {
-                ForEach(LockScreenWidgetStyle.allCases) { style in
-                    Text(style.displayName).tag(style)
-                }
+            NavigationLink { WidgetGallery(lock: true) } label: {
+                Label("Choose Lock Screen designs", systemImage: "lock")
             }
         } header: {
             Text("Widgets")
         } footer: {
-            Text("The preview uses sample times. This setting only affects the original Salat Lock Screen widget. Add named designs from the iOS gallery to keep different styles together.")
+            Text("Select a preview for each size of the original Salat widget. Add named designs from the iOS gallery to keep different styles together.")
         }
     }
 
@@ -157,6 +143,7 @@ struct WidgetGallery: View {
     @State private var medium = false
     @State private var salatSize = 0
     @State private var entry = SalatEntry.sample
+    @State private var designs = SharedStore.shared.designs
     private static let sampleCue = DailyCue.bundled.first
 
     init(lock: Bool = false) { _lock = State(initialValue: lock) }
@@ -178,6 +165,7 @@ struct WidgetGallery: View {
             }.padding().frame(maxWidth: 480)
         }
         .background(Color(.systemGroupedBackground))
+        .onAppear { designs = SharedStore.shared.designs }
         .navigationTitle("Widgets")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -197,22 +185,30 @@ struct WidgetGallery: View {
             Text("Medium").tag(1)
             Text("Large").tag(2)
         }.pickerStyle(.segmented)
-        preview("Salat", salatSize == 0 ? 158 : 338, salatSize == 2 ? 354 : 158) {
+        Text("Original Salat widget").font(.headline)
+        Text("Tap a prayer card to use it for that size. Named widgets stay independent.")
+            .font(.footnote).foregroundStyle(.secondary)
+        preview("Minimal Card", salatSize == 0 ? 158 : 338, salatSize == 2 ? 354 : 158) {
             MinimalCardWidgetView(entry: entry, previewFamily: [.systemSmall, .systemMedium, .systemLarge][salatSize])
         }
+        if salatSize != 2 {
+            let small = salatSize == 0
+            let minimal = designs.chosen(lock: false, round: small) == nil
+            Button(minimal ? "Using Minimal Card" : "Use Minimal Card") {
+                designs.resetHome(small: small)
+                saveDesigns()
+            }.disabled(minimal)
+        }
         ForEach(LockScreenWidgetStyle.allCases) { style in
-            let small = style.naturalFamily == .circular
-            preview(style.title + (small ? " · Small" : " · Medium"), small ? 158 : 338, 158) {
-                PrayerHomeCard(entry: entry, style: style)
-            }
+            designButton(style)
         }
     }
 
     @ViewBuilder private var lockGallery: some View {
+        Text("Tap a prayer preview to set the original Salat widget for that shape. Named widgets stay independent.")
+            .font(.footnote).foregroundStyle(.secondary)
         ForEach(LockScreenWidgetStyle.allCases) { style in
-            preview(style.displayName, style.naturalFamily == .circular ? 76 : 170, 76) {
-                PrayerDesign(entry: entry, style: style)
-            }
+            designButton(style)
         }
         preview("Daily review · Rectangular", 170, 76) {
             ReviewWidgetView(card: nil, previewFamily: .accessoryRectangular)
@@ -227,10 +223,42 @@ struct WidgetGallery: View {
             .font(.footnote).foregroundStyle(.secondary)
     }
 
+    private func saveDesigns() {
+        SharedStore.shared.designs = designs
+        WidgetCenter.shared.reloadTimelines(ofKind: "SalatWidget")
+    }
+
+    private func designButton(_ style: LockScreenWidgetStyle) -> some View {
+        let round = style.naturalFamily == .circular
+        let selected = designs.chosen(lock: lock, round: round) == style
+        let title = lock ? style.displayName : style.title + (round ? " · Small" : " · Medium")
+        return Button {
+            designs.choose(style, lock: lock)
+            saveDesigns()
+        } label: {
+            preview(title, lock ? (round ? 76 : 170) : (round ? 158 : 338), lock ? 76 : 158) {
+                if lock {
+                    PrayerDesign(entry: entry, style: style)
+                } else {
+                    PrayerHomeCard(entry: entry, style: style)
+                }
+            }
+            .overlay(alignment: .topTrailing) {
+                if selected {
+                    Image(systemName: "checkmark.circle.fill").foregroundStyle(.tint)
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
+        .accessibilityValue(selected ? "Selected for Salat" : "Use for Salat")
+    }
+
     private func preview<V: View>(_ title: String, _ width: CGFloat, _ height: CGFloat,
                                   @ViewBuilder content: @escaping () -> V) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title).font(.subheadline.weight(.semibold))
+            Text(title).font(.subheadline.weight(.semibold)).padding(.trailing, 26)
             GeometryReader { box in
                 content()
                     .dynamicTypeSize(.medium)
