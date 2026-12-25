@@ -1,0 +1,2 @@
+// Local override is optional. Only public settings belong in an app bundle.
+#include? "Awdah.local.xcconfig"

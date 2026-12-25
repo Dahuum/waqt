@@ -45,7 +45,7 @@ Open **Today → Browse widgets**. Switch between Home Screen and Lock Screen. T
 
 On the Home Screen, hold an empty area, open the widget gallery and search for **Awdah**. On the Lock Screen, hold the screen, tap **Customize**, select the Lock Screen and tap the widget area. Swipe through the available designs and select one by name. Repeat to add another design. Circular layouts need a circular slot. The inline bookmark sits above the clock.
 
-The original **Awdah · Salat** widget still follows the Lock Screen setting for its family. Choose a named design such as **Prayer Wave** or **Current Progress** to keep it independent. The Lock Screen Daily review widget always hides your passage.
+Tap a prayer preview to change the original **Awdah · Salat** widget. Each size keeps its own selection. The large card always uses Minimal Card. Choose a named design such as **Prayer Wave** or **Current Progress** to keep it independent. The Lock Screen Daily review widget always hides your passage.
 
 ## How do I use the Daily review widget?
 

@@ -1,6 +1,9 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
-// Hosted Supabase only. The app never accepts a privileged key.
+// A local endpoint is available only in simulator development builds. The app never accepts a privileged key.
 struct AwdahCloud {
     let base: URL
     let key: String
@@ -15,6 +18,14 @@ struct AwdahCloud {
     }()
 
     init?(host: String, key: String) {
+        #if DEBUG && (targetEnvironment(simulator) || os(macOS) || os(Linux))
+        if host == "local" {
+            guard key.hasPrefix("sb_publishable_"), key.count > 25 else { return nil }
+            self.base = URL(string: "http://127.0.0.1:54321")!
+            self.key = key
+            return
+        }
+        #endif
         guard host.range(of: #"^[a-z0-9]{20}$"#, options: .regularExpression) != nil,
               key.range(of: #"^sb_publishable_[A-Za-z0-9_-]{12,}$"#, options: .regularExpression) != nil,
               let url = URL(string: "https://" + host + ".supabase.co") else { return nil }
@@ -148,6 +159,8 @@ struct BackupAccountView: View {
     var body: some View {
         Form {
             Section {
+                Text(cloud.base.host == "127.0.0.1" ? "Local test server" : "Hosted development project")
+                    .font(.headline)
                 Text("Optional development backup. Sign in with an email code each time you open this screen. Your plan stays usable offline.")
                 Text("Saving sends your grades, review dates, listener confirmations, bookmarks and check positions to Supabase. Project administrators can read this data. Recordings, location, prayer journal and practice pairs stay on this device.")
             }

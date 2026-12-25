@@ -25,3 +25,7 @@ DerivedData/
 .env
 .env.*
 !.env.example
+
+App/Awdah.local.xcconfig
+supabase/.temp/
+supabase/.branches/

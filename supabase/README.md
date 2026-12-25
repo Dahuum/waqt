@@ -24,7 +24,22 @@ psql "$LOCAL_TEST_DATABASE_URL" -X -v ON_ERROR_STOP=1 -f supabase/migrations/202
 psql "$LOCAL_TEST_DATABASE_URL" -X -v ON_ERROR_STOP=1 -f supabase/tests/owner_isolation.sql
 ```
 
-## Connect a development build
+## Test accounts locally
+
+With Docker running and Supabase CLI 3.8 installed, run these commands from the repository root.
+
+```sh
+Scripts/start-accounts.sh
+Scripts/test-accounts.sh
+```
+
+The first command copies the development configuration and migrations to build/awdah-local. This keeps the CLI separate from any hosted .env file. Only the simulator’s public local key is copied to the ignored App/Awdah.local.xcconfig. Xcode includes it only in the app Debug configuration. Use a simulator on the same computer as Docker. Open **Today → Progress backup** and find your email code at http://127.0.0.1:54324. The local developer configuration cannot be used on a physical iPhone. Local settings expire when the local service stops. Remove the generated override to return to unconfigured mode.
+
+The second command drives the Swift account client with synthetic accounts. It requires Swift on the Mac or Docker on Linux. It uses a local inbox, never external mail delivery. Stop the test services with `(cd build/awdah-local && supabase stop)`. Do not commit CLI status output or logs.
+
+Use supabase/schemas for local schema changes. Keep the resulting migration alongside the existing migration. Do not push local configuration to a remote project without a separate review of its current settings.
+
+## Connect a hosted development build
 
 1. Create a dedicated development project. Apply the migration and enable the Data API for this table. Confirm the existing row security policy and column grants in the target environment.
 2. Enable [email OTP](https://supabase.com/docs/guides/auth/auth-email-passwordless). The email template must send the numeric {{ .Token }} code for new and returning users. Verify email delivery, abuse controls and limits before external testing.

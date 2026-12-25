@@ -170,7 +170,7 @@ All methods also support per-prayer minute offsets and Hanafi/Shafi Asr.
 
 ## Widgets
 
-Open **Today → Browse widgets** or **Salat → Settings → Browse widgets**. Previews use shared SwiftUI layouts with illustrative prayer data. Select a design in the iOS widget gallery when placing it. Each named prayer design has its own stable kind. The original Salat widget retains its existing kind and shared settings for installed copies.
+Open **Today → Browse widgets** or **Salat → Settings → Browse widgets**. Previews use shared SwiftUI layouts with illustrative prayer data. Select a design in the iOS widget gallery when placing it. Each named prayer design has its own stable kind. The original Salat widget retains its existing kind. Tap a prayer preview to set a separate default for small, medium, circular and rectangular slots. Large uses Minimal Card. Named designs remain independent.
 
 | Design | Home Screen | Lock Screen |
 | --- | --- | --- |

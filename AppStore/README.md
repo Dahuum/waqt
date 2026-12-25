@@ -85,7 +85,7 @@ Select the processed build, check that pricing is Free and that the release opti
 ## Widget placement checks on a physical device
 
 - Open Today → Browse widgets. Compare the Home Screen and Lock Screen previews with the installed widgets. Check both light and dark appearances.
-- Add Prayer Wave and Countdown Card together. Add Ring Countdown and Current Progress together in circular slots. Changing Original Salat widget must leave these four named designs unchanged.
+- Add Prayer Wave and Countdown Card together. Add Ring Countdown and Current Progress together in circular slots. Tap a different preview in the app. The original Salat widget of the same size should change. The four named designs should stay unchanged.
 - Test Daily review and Finish the ayah in both galleries. Verify the Lock Screen never exposes the private review passage. Confirm the two-word opening against its reader destination.
 - Test Quran shortcuts above and below the clock and on the Home Screen. Confirm bookmark, Today and My Quran destinations. Set or revoke location access and check every prayer widget refreshes.
 

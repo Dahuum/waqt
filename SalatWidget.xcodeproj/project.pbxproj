@@ -173,6 +173,7 @@
 		DACAFE001E00000000000000 /* CurrentProgressWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrentProgressWidgetView.swift; sourceTree = "<group>"; };
 		DACAFE001F00000000000000 /* CompactGridWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompactGridWidgetView.swift; sourceTree = "<group>"; };
 		DACAFE002000000000000000 /* NextPrayerDetailWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextPrayerDetailWidgetView.swift; sourceTree = "<group>"; };
+		BADD1100CF00000000000000 /* Development.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Development.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -216,6 +217,7 @@
 				DACAFE003200000000000000 /* MushafIndex.swift */,
 				DACAFE003300000000000000 /* MurajaaView.swift */,
 				DACAFE006000000000000000 /* Support.swift */,
+				BADD1100CF00000000000000 /* Development.xcconfig */,
 				DACAFE007F00000000000000 /* Account.swift */,
 				DACAFE003400000000000000 /* WarshText.swift */,
 				DACAFE006200000000000000 /* LetterExplorer.swift */,
@@ -635,6 +637,7 @@
 		};
 		DACACF000300000000000000 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = BADD1100CF00000000000000 /* Development.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
