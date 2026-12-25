@@ -218,7 +218,7 @@ struct WidgetGallery: View {
     }
 
     private func preview<V: View>(_ title: String, _ width: CGFloat, _ height: CGFloat,
-                                  @ViewBuilder content: () -> V) -> some View {
+                                  @ViewBuilder content: @escaping () -> V) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title).font(.subheadline.weight(.semibold))
             GeometryReader { box in
