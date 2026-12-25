@@ -78,7 +78,7 @@ struct MurajaaRoot: View {
         case bookmark(Int)
         case cue(Int)
         #if targetEnvironment(simulator)
-        case comparison, letters, widgets, lockWidgets
+        case comparison, letters
         #endif
     }
     @State private var readerPath: [ReaderDestination] = []
@@ -89,9 +89,6 @@ struct MurajaaRoot: View {
     private let capture = ProcessInfo.processInfo.environment["AWDAH_CAPTURE"]
     init() {
         switch capture {
-        case "Widgets", "LockWidgets":
-            _tab = State(initialValue: 3)
-            _readerPath = State(initialValue: [capture == "Widgets" ? .widgets : .lockWidgets])
         case "Compare":
             _tab = State(initialValue: 3)
             _readerPath = State(initialValue: [.comparison])
@@ -113,6 +110,11 @@ struct MurajaaRoot: View {
             NavigationStack {
                 if store.loaded {
                     ReviewToday()
+                        #if targetEnvironment(simulator)
+                        .navigationDestination(isPresented: .constant(capture == "Widgets" || capture == "LockWidgets")) {
+                            WidgetGallery(lock: capture == "LockWidgets")
+                        }
+                        #endif
                 } else {
                     Button("Retry opening plan") { store.load() }
                 }
@@ -137,8 +139,6 @@ struct MurajaaRoot: View {
                     case .comparison:
                         PairScreen(a: WarshIndex.reference("53:54")!, b: WarshIndex.reference("55:11")!)
                     case .letters: LetterExplorer()
-                    case .widgets: WidgetGallery()
-                    case .lockWidgets: WidgetGallery(lock: true)
                     #endif
                     }
                 }

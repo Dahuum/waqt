@@ -34,10 +34,10 @@ def field(label, value):
 
 def gallery(device):
     links = []
-    order = ["Reader", "Compare", "Today", "Live", "Library", "Map", "Letters"]
+    order = ["Reader", "Compare", "Today", "Live", "Library", "Map", "Letters", "Widgets", "LockWidgets"]
     for image in sorted(shots.glob(f"{device}-*.png"), key=lambda i: order.index(i.stem.split("-")[-1])):
         name = escape(image.name, quote=True)
-        label = escape(image.stem.split("-")[-1])
+        label = escape(image.stem.split("-")[-1].replace("LockWidgets", "Lock Screen widgets"))
         links.append(f'<a href="screenshots/{name}" download><img src="screenshots/{name}" alt="{label}"><span>{label}</span></a>')
     return f'<h3>{device}</h3><div class="gallery">{"".join(links)}</div>'
 

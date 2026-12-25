@@ -6,6 +6,10 @@ on:
         description: Capture fresh iPhone and iPad store screenshots
         type: boolean
         default: true
+      gallery_only:
+        description: Only capture Home Screen and Lock Screen galleries
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -65,9 +69,9 @@ jobs:
       - name: Capture ${{ matrix.device }}
         timeout-minutes: 17
         run: |
-          Scripts/store-screenshots.sh build/DerivedData/Build/Products/Release-iphonesimulator/SalatWidget.app build/store-screenshots ${{ matrix.device }}
+          Scripts/store-screenshots.sh build/DerivedData/Build/Products/Release-iphonesimulator/SalatWidget.app build/store-screenshots ${{ matrix.device }} ${{ inputs.gallery_only }}
       - name: Verify screenshot sizes
-        run: python3 Scripts/check-screenshots.py build/store-screenshots ${{ matrix.device }}
+        run: python3 Scripts/check-screenshots.py build/store-screenshots ${{ matrix.device }} ${{ inputs.gallery_only }}
       - uses: actions/upload-artifact@v6
         if: always()
         with:

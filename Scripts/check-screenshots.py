@@ -6,6 +6,7 @@ import sys
 
 folder = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("AppStore/screenshots")
 raw_device = sys.argv[2] if len(sys.argv) > 2 else None
+gallery_only = len(sys.argv) > 3 and sys.argv[3] == "true"
 assert raw_device in (None, "iPhone", "iPad"), "Unknown simulator family"
 for device, sizes in {
     "iPhone": {(1320, 2868), (1290, 2796), (1284, 2778), (1242, 2688)},
@@ -14,7 +15,7 @@ for device, sizes in {
     if raw_device and device != raw_device:
         continue
     shots = sorted(folder.glob(device + "-*.png"))
-    assert (len(shots) == 9 if raw_device else 1 <= len(shots) <= 10), f"Check number of screenshots for {device}"
+    assert (len(shots) == (2 if gallery_only else 9) if raw_device else 1 <= len(shots) <= 10), f"Check number of screenshots for {device}"
     seen = set()
     for path in shots:
         data = path.read_bytes()

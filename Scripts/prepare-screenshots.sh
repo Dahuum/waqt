@@ -17,7 +17,7 @@ else
     compare_image=(compare)
 fi
 for family in iPhone iPad; do
-    for screen in 01-Today 02-Library 03-Reader 04-Map 05-Live 06-Compare 07-Letters; do
+    for screen in 01-Today 02-Library 03-Reader 04-Map 05-Live 06-Compare 07-Letters 08-Widgets 09-LockWidgets; do
         source="$input/$family-$screen.png"
         target="$output/$family-$screen.png"
         if [[ ! -f "$source" ]]; then

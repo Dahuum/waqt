@@ -65,7 +65,7 @@ The output also includes `build/Awdah-AppStore.zip` for moving the listing and i
 - In TestFlight, verify a clean install and an update over your previous build. Check saved progress, draft playback and deletion, airplane-mode reading, repeated ayat, microphone denial, and background interruption. Compare Warsh text and split thumn markers with a trusted Moroccan mushaf before public release.
 - Test location denial, subsequent grant and revocation, local reminders and both widget families on a real device. Tap a widget to open Salat. Confirm the displayed schedule against the selected method and local timetable.
 - Copy [name](en-US/name.txt), [subtitle](en-US/subtitle.txt), [description](en-US/description.txt), [keywords](en-US/keywords.txt), [promotional text](en-US/promotional_text.txt) and [review notes](review-notes.txt) into the corresponding fields. Sign-in is not required.
-- Drag the [screenshots](screenshots/) into the matching iPhone and iPad sections. Lead with the reader, followed by Compare ayat, Today, Live recitation, the library, My Quran and the letter explorer. Inspect each image against [Apple’s screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/).
+- Drag the [screenshots](screenshots/) into the matching iPhone and iPad sections. Lead with the reader, followed by Compare ayat, Today, Live recitation, the library, My Quran, the letter explorer and both widget galleries. Inspect each image against [Apple’s screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/).
 - Complete the age rating questionnaire for the actual app. Confirm content rights for the licensed Warsh data, font, voice model and libraries listed in the [project notes](../README.md). No third-party recitation audio is distributed.
 - The proposed [App Privacy](https://developer.apple.com/app-store/app-privacy-details/) answer is **Data Not Collected**. Recordings, matching and review history are local. Apple handles city geocoding. There is no developer analytics or tracking service. Confirm this assessment using the archive, all linked SDKs and your support practices before publishing.
 - Answer export compliance in App Store Connect for the actual signed build. No legal declaration was hard-coded in the app. Confirm any regional requirements, including any trader details requested by Apple, directly in the account.
@@ -81,6 +81,13 @@ Select the processed build, check that pricing is Free and that the release opti
 - Choose Same ayah, different continuation. Reveal both answers and verify each continuation against its own surah in the reader.
 - From an ayah’s magnifier, choose Search words from this ayah. Select a phrase and compare results with a typed search. Check that filtering by page or thumn uses the first word of each match.
 - After updating over an existing installation, verify earlier review grades, recordings and the Home Screen widget.
+
+## Widget placement checks on a physical device
+
+- Open Today → Browse widgets. Compare the Home Screen and Lock Screen previews with the installed widgets. Check both light and dark appearances.
+- Add Prayer Wave and Countdown Card together. Add Ring Countdown and Current Progress together in circular slots. Changing Original Salat widget must leave these four named designs unchanged.
+- Test Daily review and Finish the ayah in both galleries. Verify the Lock Screen never exposes the private review passage. Confirm the two-word opening against its reader destination.
+- Test Quran shortcuts above and below the clock and on the Home Screen. Confirm bookmark, Today and My Quran destinations. Set or revoke location access and check every prayer widget refreshes.
 
 ## Refresh screenshots after UI changes
 
