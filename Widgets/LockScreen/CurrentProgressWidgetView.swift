@@ -24,7 +24,6 @@ struct CurrentProgressWidgetView: View {
         }
         .gaugeStyle(.accessoryCircularCapacity)
         .widgetAccentable()
-        .lockScreenContainer(background: false)
     }
 
     private var currentAbbreviation: String {

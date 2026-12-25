@@ -8,6 +8,7 @@
 import WidgetKit
 import SwiftUI
 
+#if AWDAH_WIDGET
 @main
 struct SalatWidgetBundle: WidgetBundle {
     var body: some Widget {
@@ -15,8 +16,56 @@ struct SalatWidgetBundle: WidgetBundle {
         ReviewWidget()
         OpeningWidget()
         QuranShortcuts()
+        PrayerDesigns().body
     }
 }
+
+private struct PrayerDesigns: WidgetBundle {
+    var body: some Widget {
+        PrayerStyleWidget(style: .prayerWave)
+        PrayerStyleWidget(style: .countdownCard)
+        PrayerStyleWidget(style: .currentAndNext)
+        PrayerStyleWidget(style: .allPrayersList)
+        MorePrayerDesigns().body
+    }
+}
+
+private struct MorePrayerDesigns: WidgetBundle {
+    var body: some Widget {
+        PrayerStyleWidget(style: .compactGrid)
+        PrayerStyleWidget(style: .nextPrayerDetail)
+        PrayerStyleWidget(style: .ringCountdown)
+        PrayerStyleWidget(style: .currentProgress)
+    }
+}
+
+private struct PrayerStyleWidget: Widget {
+    let style: LockScreenWidgetStyle
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: style.widgetKind, provider: SalatTimelineProvider()) { entry in
+            FixedPrayerView(entry: entry, style: style)
+                .widgetURL(URL(string: "salatwidget://prayers"))
+        }
+        .configurationDisplayName(Text(verbatim: style.title))
+        .description("Prayer times for your saved location. This design stays fixed.")
+        .supportedFamilies(style.naturalFamily == .circular
+                           ? [.accessoryCircular, .systemSmall] : [.accessoryRectangular, .systemMedium])
+    }
+}
+
+private struct FixedPrayerView: View {
+    let entry: SalatEntry
+    let style: LockScreenWidgetStyle
+    @Environment(\.widgetFamily) private var family
+    var body: some View {
+        if family == .accessoryCircular || family == .accessoryRectangular {
+            LockScreenRootView(entry: entry, style: style)
+        } else {
+            PrayerHomeCard(entry: entry, style: style)
+        }
+    }
+}
+#endif
 
 private struct ReviewEntry: TimelineEntry {
     let date: Date
@@ -49,13 +98,15 @@ private struct ReviewWidget: Widget {
         }
         .configurationDisplayName("Awdah · Daily review")
         .description("Open Today. Show your passage only if you choose to in Awdah.")
-        .supportedFamilies([.systemSmall, .systemMedium])
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
     }
 }
 
-private struct ReviewWidgetView: View {
+struct ReviewWidgetView: View {
     let card: ReviewCard?
-    @Environment(\.widgetFamily) private var family
+    @Environment(\.widgetFamily) private var systemFamily
+    var previewFamily: WidgetFamily? = nil
+    private var family: WidgetFamily { previewFamily ?? systemFamily }
     private var background: some View {
         LinearGradient(colors: [Color(red: 0.07, green: 0.28, blue: 0.25),
                                 Color(red: 0.03, green: 0.13, blue: 0.16)],
@@ -63,7 +114,12 @@ private struct ReviewWidgetView: View {
     }
 
     var body: some View {
-        if #available(iOS 17, *) {
+        if family == .accessoryRectangular {
+            Label("Daily review", systemImage: "book").font(.headline)
+            .lockScreenContainer(background: false)
+        } else if previewFamily != nil {
+            content.padding(14).background(background)
+        } else if #available(iOS 17, *) {
             content.containerBackground(for: .widget) { background }
         } else {
             content.padding(14).background(background)
@@ -132,14 +188,27 @@ private struct OpeningWidget: Widget {
         }
         .configurationDisplayName("Awdah · Finish the ayah")
         .description("Recite from two opening words. Tap to check the ayah in Moroccan Warsh.")
-        .supportedFamilies([.systemSmall, .systemMedium])
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
     }
 }
 
-private struct OpeningView: View {
+struct OpeningView: View {
     let cue: DailyCue?
+    @Environment(\.widgetFamily) private var systemFamily
+    var previewFamily: WidgetFamily? = nil
+    private var family: WidgetFamily { previewFamily ?? systemFamily }
     @ViewBuilder var body: some View {
-        if #available(iOS 17, *) {
+        if family == .accessoryRectangular {
+            VStack(alignment: .leading, spacing: 1) {
+                if let cue {
+                    Text(verbatim: cue.opening + " …").font(.headline).lineLimit(1).minimumScaleFactor(0.6)
+                    Text(cue.reference).font(.caption2).lineLimit(1).minimumScaleFactor(0.7)
+                } else { Text("Open Quran") }
+            }
+            .lockScreenContainer(background: false)
+        } else if previewFamily != nil {
+            content.padding(14).background(background)
+        } else if #available(iOS 17, *) {
             content.containerBackground(for: .widget) { background }
         } else {
             content.padding(14).background(background)
@@ -188,8 +257,10 @@ private struct QuranShortcuts: Widget {
     }
 }
 
-private struct ShortcutView: View {
-    @Environment(\.widgetFamily) private var family
+struct ShortcutView: View {
+    var previewFamily: WidgetFamily? = nil
+    @Environment(\.widgetFamily) private var systemFamily
+    private var family: WidgetFamily { previewFamily ?? systemFamily }
     @ViewBuilder var body: some View {
         switch family {
         case .accessoryCircular:
@@ -200,7 +271,9 @@ private struct ShortcutView: View {
         case .accessoryRectangular:
             Label("Resume reading", systemImage: "book.closed").lockScreenContainer(background: false)
         default:
-            if #available(iOS 17, *) {
+            if previewFamily != nil {
+                links.padding().frame(maxWidth: .infinity, maxHeight: .infinity).background(.background)
+            } else if #available(iOS 17, *) {
                 links.containerBackground(.background, for: .widget)
             } else {
                 links.padding().background(.background)

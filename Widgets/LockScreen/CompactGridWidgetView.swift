@@ -22,7 +22,6 @@ struct CompactGridWidgetView: View {
                 }
             }
         }
-        .lockScreenContainer(background: true)
     }
 
     /// The five prayers chunked into rows of two.

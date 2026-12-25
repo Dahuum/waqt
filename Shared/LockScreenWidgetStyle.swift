@@ -1,16 +1,3 @@
-//
-//  LockScreenWidgetStyle.swift
-//  SalatWidget — Shared
-//
-//  Which Lock Screen accessory style to render. Stored in the shared App Group
-//  (inside PrayerSettings) and picked in the app's Settings screen. This is
-//  separate from `WidgetTheme`, which controls the Home Screen widget.
-//
-//  Each case names its natural accessory family. When a style is placed in the
-//  other family's slot, the widget falls back to a sensible default for that
-//  family (see LockScreenRootView) so nothing ever renders blank.
-//
-
 import Foundation
 
 enum LockScreenWidgetStyle: String, CaseIterable, Codable, Identifiable {
@@ -22,6 +9,9 @@ enum LockScreenWidgetStyle: String, CaseIterable, Codable, Identifiable {
     case currentProgress   // circular
     case compactGrid       // rectangular
     case nextPrayerDetail  // rectangular
+
+    var title: String { String(displayName.prefix { $0 != "·" }).trimmingCharacters(in: .whitespaces) }
+    var widgetKind: String { "AwdahPrayer." + rawValue }
 
     var id: String { rawValue }
 

@@ -21,7 +21,6 @@ struct PrayerWaveWidgetView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             label
         }
-        .lockScreenContainer(background: false)
     }
 
     // MARK: Label under the curve

@@ -38,36 +38,68 @@ struct LockScreenRootView: View {
     var entry: SalatEntry
     @Environment(\.widgetFamily) private var family
 
-    var body: some View {
+    var style: LockScreenWidgetStyle? = nil
+
+    @ViewBuilder var body: some View {
         if entry.hasLocation {
-            switch family {
-            case .accessoryCircular: circular
-            default:                 rectangular
-            }
+            let selected = style ?? entry.lockScreenStyle
+            let fallback: LockScreenWidgetStyle = family == .accessoryCircular ? .ringCountdown : .countdownCard
+            let actual = (selected.naturalFamily == .circular) == (family == .accessoryCircular) ? selected : fallback
+            PrayerDesign(entry: entry, style: actual)
+                .lockScreenContainer(background: actual.naturalFamily == .rectangular && actual != .prayerWave)
         } else {
             LockScreenPlaceholderView()
         }
     }
+}
 
-    @ViewBuilder private var circular: some View {
-        switch entry.lockScreenStyle {
+struct PrayerDesign: View {
+    let entry: SalatEntry
+    let style: LockScreenWidgetStyle
+
+    @ViewBuilder var body: some View {
+        switch style {
+        case .ringCountdown: RingCountdownWidgetView(entry: entry)
         case .currentProgress: CurrentProgressWidgetView(entry: entry)
-        default:               RingCountdownWidgetView(entry: entry)
+        case .prayerWave: PrayerWaveWidgetView(entry: entry)
+        case .countdownCard: CountdownCardWidgetView(entry: entry)
+        case .currentAndNext: CurrentAndNextWidgetView(entry: entry)
+        case .allPrayersList: AllPrayersListWidgetView(entry: entry)
+        case .compactGrid: CompactGridWidgetView(entry: entry)
+        case .nextPrayerDetail: NextPrayerDetailWidgetView(entry: entry)
         }
     }
+}
 
-    @ViewBuilder private var rectangular: some View {
-        switch entry.lockScreenStyle {
-        case .prayerWave:       PrayerWaveWidgetView(entry: entry)
-        case .countdownCard:    CountdownCardWidgetView(entry: entry)
-        case .currentAndNext:   CurrentAndNextWidgetView(entry: entry)
-        case .allPrayersList:   AllPrayersListWidgetView(entry: entry)
-        case .compactGrid:      CompactGridWidgetView(entry: entry)
-        case .nextPrayerDetail: NextPrayerDetailWidgetView(entry: entry)
-        // Circular-only styles placed in a rectangular slot → default rectangular.
-        case .ringCountdown, .currentProgress:
-            CountdownCardWidgetView(entry: entry)
+struct PrayerHomeCard: View {
+    let entry: SalatEntry
+    let style: LockScreenWidgetStyle
+
+    var body: some View {
+        VStack(spacing: 6) {
+            if entry.hasLocation {
+                HStack {
+                    Image(systemName: "moon.stars.fill").foregroundStyle(.mint)
+                    Text(entry.locationName).lineLimit(1).minimumScaleFactor(0.7)
+                }.font(.caption.bold())
+                Spacer(minLength: 0)
+                PrayerDesign(entry: entry, style: style)
+                    .frame(maxWidth: 245, maxHeight: 76)
+                Spacer(minLength: 0)
+                if let next = entry.nextObligatory {
+                    HStack(spacing: 4) {
+                        Text(next.prayer.displayName)
+                        Text(next.date, style: .time)
+                    }.font(.caption.bold()).lineLimit(1).minimumScaleFactor(0.75)
+                }
+            } else {
+                Image(systemName: "location.slash")
+                Text("Open Awdah to set location").font(.caption)
+            }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .foregroundStyle(.white)
+        .widgetBackground(Color(red: 0.04, green: 0.19, blue: 0.21))
     }
 }
 
@@ -103,6 +135,7 @@ extension View {
     /// `AccessoryWidgetBackground()` behind rectangular "card" styles.
     @ViewBuilder
     func lockScreenContainer(background: Bool) -> some View {
+        #if AWDAH_WIDGET
         if #available(iOS 17.0, *) {
             self.containerBackground(for: .widget) {
                 if background { AccessoryWidgetBackground() }
@@ -112,5 +145,8 @@ extension View {
         } else {
             self
         }
+        #else
+        self
+        #endif
     }
 }

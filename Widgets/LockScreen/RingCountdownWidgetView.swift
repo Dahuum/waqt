@@ -33,6 +33,5 @@ struct RingCountdownWidgetView: View {
         }
         .gaugeStyle(.accessoryCircularCapacity)
         .widgetAccentable()
-        .lockScreenContainer(background: false)
     }
 }

@@ -33,7 +33,6 @@ struct AllPrayersListWidgetView: View {
             }
         }
         .minimumScaleFactor(0.7)
-        .lockScreenContainer(background: true)
     }
 
     private func isHighlighted(_ pt: PrayerTime) -> Bool {

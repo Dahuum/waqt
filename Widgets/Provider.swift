@@ -145,8 +145,10 @@ extension SalatEntry {
             PrayerTime(prayer: .maghrib, date: t(20, 31)),
             PrayerTime(prayer: .isha,    date: t(22, 3))
         ]
-        let next = times.first { $0.date > now } ?? times[0]
-        let current = times.last { $0.date <= now }
+        let next = times.first { $0.date > now } ??
+            PrayerTime(prayer: .fajr, date: cal.date(byAdding: .day, value: 1, to: times[0].date)!)
+        let current = times.last { $0.date <= now } ??
+            PrayerTime(prayer: .isha, date: cal.date(byAdding: .day, value: -1, to: times[4].date)!)
         return SalatEntry(date: now,
                           dayTimes: times,
                           nextPrayer: next,

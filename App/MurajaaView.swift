@@ -66,7 +66,7 @@ struct MurajaaRoot: View {
         case bookmark(Int)
         case cue(Int)
         #if targetEnvironment(simulator)
-        case comparison, letters
+        case comparison, letters, widgets, lockWidgets
         #endif
     }
     @State private var readerPath: [ReaderDestination] = []
@@ -77,6 +77,9 @@ struct MurajaaRoot: View {
     private let capture = ProcessInfo.processInfo.environment["AWDAH_CAPTURE"]
     init() {
         switch capture {
+        case "Widgets", "LockWidgets":
+            _tab = State(initialValue: 3)
+            _readerPath = State(initialValue: [capture == "Widgets" ? .widgets : .lockWidgets])
         case "Compare":
             _tab = State(initialValue: 3)
             _readerPath = State(initialValue: [.comparison])
@@ -122,6 +125,8 @@ struct MurajaaRoot: View {
                     case .comparison:
                         PairScreen(a: WarshIndex.reference("53:54")!, b: WarshIndex.reference("55:11")!)
                     case .letters: LetterExplorer()
+                    case .widgets: WidgetGallery()
+                    case .lockWidgets: WidgetGallery(lock: true)
                     #endif
                     }
                 }
@@ -276,6 +281,11 @@ private struct ReviewToday: View {
                     Text("My daily plan")
                 } footer: {
                     Text("Focus changes suggestions only. Your bookmarks stay saved. The Daily review widget opens Today. Turn on passage details only if you want your review visible on the Home Screen.")
+                }
+                Section {
+                    NavigationLink { WidgetGallery() } label: {
+                        Label("Browse widgets", systemImage: "square.grid.2x2")
+                    }
                 }
                 Section("After reciting") {
                     NavigationLink { VoiceLibrary() } label: {

@@ -16,6 +16,10 @@ enum WidgetStoreChecks {
             precondition(index == DailyCue.index(on: date.addingTimeInterval(43200), calendar: civil))
             precondition(cues.indices.contains(index) && seen.insert(index).inserted)
         }
+        let styles = LockScreenWidgetStyle.allCases
+        precondition(styles.count == 8 && Set(styles.map(\.widgetKind)).count == 8)
+        precondition(Set(styles.map(\.title)).count == 8)
+        precondition(styles.filter { $0.naturalFamily == .circular }.count == 2)
         let suite = "Awdah.Test.\(UUID().uuidString)"
         let shared = UserDefaults(suiteName: suite)!
         defer { shared.removePersistentDomain(forName: suite) }

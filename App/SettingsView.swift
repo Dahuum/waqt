@@ -8,6 +8,7 @@
 //
 
 import SwiftUI
+import WidgetKit
 
 struct SettingsView: View {
 
@@ -76,12 +77,10 @@ struct SettingsView: View {
 
     private var appearanceSection: some View {
         Section {
-            Picker("Home Screen Style", selection: $settings.widgetTheme) {
-                ForEach(WidgetTheme.allCases) { theme in
-                    Text(theme.displayName).tag(theme)
-                }
+            NavigationLink { WidgetGallery() } label: {
+                Label("Browse widgets", systemImage: "square.grid.2x2")
             }
-            Picker("Lock Screen Style", selection: $settings.lockScreenStyle) {
+            Picker("Original Salat widget", selection: $settings.lockScreenStyle) {
                 ForEach(LockScreenWidgetStyle.allCases) { style in
                     Text(style.displayName).tag(style)
                 }
@@ -89,7 +88,7 @@ struct SettingsView: View {
         } header: {
             Text("Widgets")
         } footer: {
-            Text("Lock Screen styles are grouped by family — pick a Circular style for a circular widget, or a Rectangular style for a rectangular one.")
+            Text("This setting only affects the original Salat Lock Screen widget. Add named designs from the iOS gallery to keep different styles together.")
         }
     }
 
@@ -139,4 +138,107 @@ struct SettingsView: View {
 
 #Preview {
     SettingsView(settings: .constant(PrayerSettings()))
+}
+
+struct WidgetGallery: View {
+    @State private var lock: Bool
+    @State private var medium = false
+    @State private var salatSize = 0
+    @State private var entry = SalatEntry.sample
+    private static let sampleCue = Bundle.main.url(forResource: "WarshCues", withExtension: "tsv")
+        .flatMap { try? String(contentsOf: $0, encoding: .utf8) }
+        .flatMap { DailyCue.parse($0).first }
+
+    init(lock: Bool = false) { _lock = State(initialValue: lock) }
+
+    var body: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 18) {
+                Picker("Screen", selection: $lock) {
+                    Text("Home Screen").tag(false)
+                    Text("Lock Screen").tag(true)
+                }.pickerStyle(.segmented)
+                Text(lock
+                     ? "Hold the Lock Screen, tap Customize, then tap the widget area and choose Awdah. Swipe to pick a design."
+                     : "Hold the Home Screen, choose Edit → Add Widget and search for Awdah. Swipe to the design you want.")
+                    .font(.subheadline)
+                Text("Sample data · Prayer times are illustrative. iOS controls size and tint.")
+                    .font(.caption).foregroundStyle(.secondary)
+                if lock { lockGallery } else { homeGallery }
+            }.padding().frame(maxWidth: 480)
+        }
+        .background(Color(.systemGroupedBackground))
+        .navigationTitle("Widgets")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    @ViewBuilder private var homeGallery: some View {
+        Picker("Quran widget size", selection: $medium) {
+            Text("Small").tag(false)
+            Text("Medium").tag(true)
+        }.pickerStyle(.segmented)
+        let family: WidgetFamily = medium ? .systemMedium : .systemSmall
+        let width: CGFloat = medium ? 338 : 158
+        preview("Daily review", width, 158) { ReviewWidgetView(card: nil, previewFamily: family) }
+        preview("Finish the ayah", width, 158) { OpeningView(cue: Self.sampleCue, previewFamily: family) }
+        preview("Quran shortcuts · Medium", 338, 158) { ShortcutView(previewFamily: .systemMedium) }
+        Picker("Salat size", selection: $salatSize) {
+            Text("Small").tag(0)
+            Text("Medium").tag(1)
+            Text("Large").tag(2)
+        }.pickerStyle(.segmented)
+        preview("Salat", salatSize == 0 ? 158 : 338, salatSize == 2 ? 354 : 158) {
+            MinimalCardWidgetView(entry: entry, previewFamily: [.systemSmall, .systemMedium, .systemLarge][salatSize])
+        }
+        ForEach(LockScreenWidgetStyle.allCases) { style in
+            let small = style.naturalFamily == .circular
+            preview(style.title + (small ? " · Small" : " · Medium"), small ? 158 : 338, 158) {
+                PrayerHomeCard(entry: entry, style: style)
+            }
+        }
+    }
+
+    @ViewBuilder private var lockGallery: some View {
+        ForEach(LockScreenWidgetStyle.allCases) { style in
+            preview(style.displayName, style.naturalFamily == .circular ? 76 : 170, 76) {
+                PrayerDesign(entry: entry, style: style)
+            }
+        }
+        preview("Daily review · Rectangular", 170, 76) {
+            ReviewWidgetView(card: nil, previewFamily: .accessoryRectangular)
+        }
+        preview("Finish the ayah · Rectangular", 170, 76) {
+            OpeningView(cue: Self.sampleCue, previewFamily: .accessoryRectangular)
+        }
+        preview("Quran shortcuts · Rectangular", 170, 76) { ShortcutView(previewFamily: .accessoryRectangular) }
+        preview("Quran shortcuts · Circular", 76, 76) { ShortcutView(previewFamily: .accessoryCircular) }
+        preview("Quran shortcuts · Inline", 190, 32) { ShortcutView(previewFamily: .accessoryInline) }
+        Text("The original Salat widget follows its matching style in Salat settings.")
+            .font(.footnote).foregroundStyle(.secondary)
+    }
+
+    private func preview<V: View>(_ title: String, _ width: CGFloat, _ height: CGFloat,
+                                  @ViewBuilder content: () -> V) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title).font(.subheadline.weight(.semibold))
+            GeometryReader { box in
+                content()
+                    .dynamicTypeSize(.medium)
+                    .padding(lock ? 5 : 0)
+                    .frame(width: width, height: height)
+                    .background(lock ? Color.white.opacity(0.12) : Color(.secondarySystemGroupedBackground))
+                    .clipShape(RoundedRectangle(cornerRadius: lock && width == height ? 38 : 20))
+                    .scaleEffect(min(1, box.size.width / width))
+                    .frame(width: box.size.width, height: height)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+            .frame(height: height).padding(.vertical, 12)
+            .background(LinearGradient(colors: [Color(red: 0.08, green: 0.28, blue: 0.29),
+                                                Color(red: 0.07, green: 0.12, blue: 0.23)],
+                                       startPoint: .topLeading, endPoint: .bottomTrailing))
+            .clipShape(RoundedRectangle(cornerRadius: 24))
+            .environment(\.colorScheme, .dark)
+        }
+    }
 }

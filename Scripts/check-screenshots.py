@@ -14,7 +14,7 @@ for device, sizes in {
     if raw_device and device != raw_device:
         continue
     shots = sorted(folder.glob(device + "-*.png"))
-    assert (len(shots) == 7 if raw_device else 1 <= len(shots) <= 10), f"Check number of screenshots for {device}"
+    assert (len(shots) == 9 if raw_device else 1 <= len(shots) <= 10), f"Check number of screenshots for {device}"
     seen = set()
     for path in shots:
         data = path.read_bytes()

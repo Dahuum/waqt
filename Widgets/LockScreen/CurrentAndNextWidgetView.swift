@@ -21,7 +21,6 @@ struct CurrentAndNextWidgetView: View {
                 .foregroundStyle(.secondary)
             column(title: "NEXT", prayer: entry.nextObligatory)
         }
-        .lockScreenContainer(background: true)
     }
 
     private func column(title: String, prayer: PrayerTime?) -> some View {

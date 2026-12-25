@@ -71,6 +71,19 @@
 		DACABF002400000000000000 /* CurrentProgressWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE001E00000000000000 /* CurrentProgressWidgetView.swift */; };
 		DACABF002500000000000000 /* CompactGridWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE001F00000000000000 /* CompactGridWidgetView.swift */; };
 		DACABF002600000000000000 /* NextPrayerDetailWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE002000000000000000 /* NextPrayerDetailWidgetView.swift */; };
+		BADD11001100000000000000 /* SalatWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE001100000000000000 /* SalatWidgetBundle.swift */; };
+		BADD11001300000000000000 /* Provider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE001300000000000000 /* Provider.swift */; };
+		BADD11001400000000000000 /* MinimalCardWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE001400000000000000 /* MinimalCardWidgetView.swift */; };
+		BADD11001E00000000000000 /* LockScreenSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE001800000000000000 /* LockScreenSupport.swift */; };
+		BADD11001F00000000000000 /* PrayerWaveWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE001900000000000000 /* PrayerWaveWidgetView.swift */; };
+		BADD11002000000000000000 /* RingCountdownWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE001A00000000000000 /* RingCountdownWidgetView.swift */; };
+		BADD11002100000000000000 /* CountdownCardWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE001B00000000000000 /* CountdownCardWidgetView.swift */; };
+		BADD11002200000000000000 /* CurrentAndNextWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE001C00000000000000 /* CurrentAndNextWidgetView.swift */; };
+		BADD11002300000000000000 /* AllPrayersListWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE001D00000000000000 /* AllPrayersListWidgetView.swift */; };
+		BADD11002400000000000000 /* CurrentProgressWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE001E00000000000000 /* CurrentProgressWidgetView.swift */; };
+		BADD11002500000000000000 /* CompactGridWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE001F00000000000000 /* CompactGridWidgetView.swift */; };
+		BADD11002600000000000000 /* NextPrayerDetailWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAFE002000000000000000 /* NextPrayerDetailWidgetView.swift */; };
+		BADD11006100000000000000 /* WarshCues.tsv in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE006100000000000000 /* WarshCues.tsv */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -383,6 +396,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BADD11006100000000000000 /* WarshCues.tsv in Resources */,
 				DACABF005500000000000000 /* Adhan-LICENSE.txt in Resources */,
 				DACABF005300000000000000 /* PrivacyInfo.xcprivacy in Resources */,
 				DACABF000B00000000000000 /* Assets.xcassets in Resources */,
@@ -415,6 +429,18 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BADD11002600000000000000 /* NextPrayerDetailWidgetView.swift in Sources */,
+				BADD11002500000000000000 /* CompactGridWidgetView.swift in Sources */,
+				BADD11002400000000000000 /* CurrentProgressWidgetView.swift in Sources */,
+				BADD11002300000000000000 /* AllPrayersListWidgetView.swift in Sources */,
+				BADD11002200000000000000 /* CurrentAndNextWidgetView.swift in Sources */,
+				BADD11002100000000000000 /* CountdownCardWidgetView.swift in Sources */,
+				BADD11002000000000000000 /* RingCountdownWidgetView.swift in Sources */,
+				BADD11001F00000000000000 /* PrayerWaveWidgetView.swift in Sources */,
+				BADD11001E00000000000000 /* LockScreenSupport.swift in Sources */,
+				BADD11001400000000000000 /* MinimalCardWidgetView.swift in Sources */,
+				BADD11001300000000000000 /* Provider.swift in Sources */,
+				BADD11001100000000000000 /* SalatWidgetBundle.swift in Sources */,
 				DACABF000100000000000000 /* SalatWidgetApp.swift in Sources */,
 				DACABF003100000000000000 /* MurajaaPlan.swift in Sources */,
 				DACABF003200000000000000 /* MushafIndex.swift in Sources */,
@@ -653,6 +679,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) AWDAH_WIDGET";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Widgets/SalatWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
@@ -679,6 +706,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) AWDAH_WIDGET";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Widgets/SalatWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;

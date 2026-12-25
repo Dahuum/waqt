@@ -37,6 +37,5 @@ struct NextPrayerDetailWidgetView: View {
             }
             .frame(maxWidth: .infinity, alignment: .trailing)
         }
-        .lockScreenContainer(background: true)
     }
 }

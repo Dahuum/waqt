@@ -37,6 +37,5 @@ struct CountdownCardWidgetView: View {
             }
             .frame(maxWidth: .infinity, alignment: .trailing)
         }
-        .lockScreenContainer(background: true)
     }
 }

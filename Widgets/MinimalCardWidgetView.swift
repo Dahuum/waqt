@@ -13,7 +13,9 @@ import SwiftUI
 struct MinimalCardWidgetView: View {
 
     var entry: SalatEntry
-    @Environment(\.widgetFamily) private var family
+    var previewFamily: WidgetFamily? = nil
+    @Environment(\.widgetFamily) private var systemFamily
+    private var family: WidgetFamily { previewFamily ?? systemFamily }
 
     var body: some View {
         content
@@ -205,10 +207,14 @@ extension View {
     /// background so the same view compiles and renders on both.
     @ViewBuilder
     func widgetBackground(_ color: Color) -> some View {
+        #if AWDAH_WIDGET
         if #available(iOS 17.0, *) {
             containerBackground(color, for: .widget)
         } else {
             background(color)
         }
+        #else
+        background(color)
+        #endif
     }
 }
