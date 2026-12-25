@@ -17,5 +17,6 @@ create function auth.uid() returns uuid language sql stable as
 $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
 grant usage on schema auth to authenticated, anon;
 SQL
-"${db[@]}" -f supabase/migrations/20261222000100_review_backups.sql
+for migration in supabase/migrations/*.sql; do "${db[@]}" -f "$migration"; done
 "${db[@]}" -f supabase/tests/owner_isolation.sql
+"${db[@]}" -f supabase/tests/profiles.sql

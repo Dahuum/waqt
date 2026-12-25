@@ -222,7 +222,9 @@ extension MurajaaPlan {
         let value = Snapshot(spots: spots, samples: samples, reviews: reviews, heard: heard,
                              bookmarks: bookmarks, active: active, readingPlace: readingPlace,
                              liveChecks: liveChecks)
-        return try JSONEncoder().encode(value)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        return try encoder.encode(value)
     }
 
     /// Construct a candidate only. A caller must preview and confirm before saving.

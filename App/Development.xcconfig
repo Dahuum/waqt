@@ -1,2 +1,4 @@
 // Local override is optional. Only public settings belong in an app bundle.
+AWDAH_PROJECT_REF = mcgwisezjbrjlpealmxa
+AWDAH_PUBLISHABLE_KEY = sb_publishable_KQpYlMU2XmzPyHAXy_8mbw_BtfOJRKy
 #include? "Awdah.local.xcconfig"

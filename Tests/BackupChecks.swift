@@ -18,6 +18,30 @@ enum BackupChecks {
         precondition(AwdahCloud(host: "example.com", key: key) == nil)
         let client = AwdahCloud(host: host, key: key)!
         let revision = UUID()
+        typealias Decision = AwdahCloud.SyncDecision
+        precondition(Decision.decide(localChanged: false, previous: revision, current: revision) == .unchanged)
+        precondition(Decision.decide(localChanged: true, previous: revision, current: revision) == .upload)
+        precondition(Decision.decide(localChanged: false, previous: revision, current: UUID()) == .restore)
+        precondition(Decision.decide(localChanged: true, previous: revision, current: UUID()) == .conflict)
+        precondition(Decision.decide(localChanged: false, previous: revision, current: nil) == .conflict)
+        for provider in AwdahCloud.Provider.allCases {
+            let url = try client.authorize(provider, challenge: "test")
+            precondition(url.host == host + ".supabase.co" && url.path == "/auth/v1/authorize")
+            let items = URLComponents(url: url, resolvingAgainstBaseURL: false)!.queryItems!
+            precondition(items.contains(URLQueryItem(name: "provider", value: provider.rawValue)))
+            precondition(items.contains(URLQueryItem(name: "redirect_to", value: AwdahCloud.callback)))
+        }
+        precondition(AwdahCloud.callbackCode(URL(string: "awdah://auth/callback?code=abc")!) == "abc")
+        for bad in ["awdah://today/callback?code=abc", "awdah://auth/callback?code=a&code=b",
+                    "awdah://auth/callback?error=1&code=abc", "https://auth/callback?code=abc"] {
+            precondition(AwdahCloud.callbackCode(URL(string: bad)!) == nil)
+        }
+        let name = try client.request(.saveName("عودة", false), token: "test")
+        precondition(name.httpMethod == "POST" && name.url?.path == "/rest/v1/awdah_profiles")
+        let patch = try client.request(.saveName("Name", true), token: "test")
+        precondition(patch.httpMethod == "PATCH")
+        let roundTrip = try JSONDecoder().decode(MurajaaPlan.self, from: JSONEncoder().encode(source)).backupProgress()
+        precondition(roundTrip == data)
         let create = try client.request(.save(data, nil), token: "test")
         precondition(create.httpMethod == "POST" && create.url?.query == nil)
         let write = try client.request(.save(data, revision), token: "test")

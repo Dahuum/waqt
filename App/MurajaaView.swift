@@ -62,6 +62,7 @@ final class ReviewStore: ObservableObject {
             try file.save(copy)
             plan = copy
             refreshCard()
+            AccountCenter.shared.schedule(self)
             return true
         } catch {
             failure = "Couldn’t save this change. Check available storage and try again."
@@ -160,7 +161,9 @@ struct MurajaaRoot: View {
         }
         #endif
         .environmentObject(store)
+        .onAppear { AccountCenter.shared.resume(store) }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+            AccountCenter.shared.resume(store)
             store.refreshCard()
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
@@ -169,6 +172,8 @@ struct MurajaaRoot: View {
         .onOpenURL { url in
             switch (url.scheme, url.host) {
             case ("salatwidget", "prayers"): tab = 2
+            case ("awdah", "auth"):
+                AccountCenter.shared.receive(url, store: store)
             case ("awdah", "today"): tab = 0
             case ("awdah", "map"): tab = 1
             case ("awdah", "bookmark"):
@@ -297,7 +302,7 @@ private struct ReviewToday: View {
                 Section {
                     if let cloud = AwdahCloud.configured {
                         NavigationLink { BackupAccountView(cloud: cloud) } label: {
-                            Label("Progress backup", systemImage: "person.crop.circle")
+                            Label("Account and sync", systemImage: "person.crop.circle")
                         }
                     }
                     NavigationLink { WidgetGallery() } label: {
