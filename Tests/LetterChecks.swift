@@ -5,6 +5,25 @@ enum LetterChecks {
     static func main() throws {
         let raw = try String(contentsOfFile: "Resources/Warsh.txt", encoding: .utf8)
         guard let corpus = WarshText(source: raw) else { fatalError("Invalid source") }
+        let index = WarshIndex(corpus)
+        let matrix = try Data(contentsOf: URL(fileURLWithPath: "build/letters/pairs.bin"))
+        precondition(matrix.count == 19_303_791)
+        for i in 0..<6214 {
+            let scores = index.orderedCounts(i + 1)
+            precondition(scores.count == 6214)
+            for j in 0..<i {
+                precondition(scores[j] == Int(matrix[i * (i - 1) / 2 + j]), "Pair mismatch at \(i+1), \(j+1)")
+            }
+            if i % 97 == 0 || i == 6213 {
+                let hits = index.orderedMatches(i + 1, minimum: 2)
+                let expectedIDs = scores.indices.filter { $0 != i && scores[$0] >= 2 }.map { $0 + 1 }
+                precondition(hits.map(\.id).sorted() == expectedIDs)
+                for hit in hits {
+                    precondition(hit.spans.reduce(0) { $0 + $1.count } == scores[hit.id - 1])
+                }
+            }
+        }
+        print("Verified all 19,303,791 ordered-word comparisons")
         let catalog = LetterCatalog(corpus: corpus)
         precondition(catalog.wordCount == 77431 && catalog.letterCount == 325147)
         precondition(catalog.forms.count == 35)

@@ -295,6 +295,57 @@ struct WarshIndex {
     }
 
     /// Rank by longest shared consecutive run, with stable Quran order for ties.
+    // LCS via increasing source positions. Visit repeated positions backwards
+    // so a single word in the candidate can never be counted twice.
+    func orderedCounts(_ id: Int) -> [Int] {
+        guard id > 0, exactRows.indices.contains(id - 1) else { return [] }
+        var positions = [Int: [Int]]()
+        for k in exactRows[id - 1].indices.reversed() {
+            positions[exactRows[id - 1][k], default: []].append(k)
+        }
+        var tails = [Int]()
+        return exactRows.map { row in
+            tails.removeAll(keepingCapacity: true)
+            for word in row {
+                guard let offsets = positions[word] else { continue }
+                for offset in offsets {
+                    var lo = 0, hi = tails.count
+                    while lo < hi {
+                        let mid = (lo + hi) / 2
+                        if tails[mid] < offset { lo = mid + 1 } else { hi = mid }
+                    }
+                    if lo == tails.count { tails.append(offset) } else { tails[lo] = offset }
+                }
+            }
+            return tails.count
+        }
+    }
+
+    func orderedMatches(_ id: Int, minimum: Int) -> [VerseHit] {
+        let counts = orderedCounts(id)
+        guard !counts.isEmpty else { return [] }
+        let a = exactRows[id - 1]
+        let candidates = counts.indices.filter { $0 != id - 1 && counts[$0] >= max(1, minimum) }
+        return candidates.sorted { i, j in
+            // Compare 2 * LCS / total words without rounding.
+            let left = counts[i] * (a.count + exactRows[j].count)
+            let right = counts[j] * (a.count + exactRows[i].count)
+            if left != right { return left > right }
+            if counts[i] != counts[j] { return counts[i] > counts[j] }
+            return i < j
+        }.map { i in
+            let b = exactRows[i]
+            var start = 0
+            var spans = [Range<Int>]()
+            for gap in WordingGap.find(a, b) {
+                if start < gap.right.lowerBound { spans.append(start..<gap.right.lowerBound) }
+                start = gap.right.upperBound
+            }
+            if start < b.count { spans.append(start..<b.count) }
+            return VerseHit(id: i + 1, spans: spans)
+        }
+    }
+
     func related(to id: Int) -> [Int] { sharedRuns(to: id).map(\.id) }
 
     func sharedRuns(to id: Int) -> [VerseHit] {
@@ -346,6 +397,10 @@ actor WarshLookup {
 
     func connections(from surah: Int, position: MatchPosition, length: Int) -> [SurahBridge] {
         index()?.connections(from: surah, position: position, length: length) ?? []
+    }
+
+    func ordered(_ id: Int, minimum: Int) -> [VerseHit] {
+        index()?.orderedMatches(id, minimum: minimum) ?? []
     }
 
     func related(to id: Int) -> [VerseHit] { index()?.sharedRuns(to: id) ?? [] }

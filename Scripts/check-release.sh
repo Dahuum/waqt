@@ -11,6 +11,7 @@ python3 -B Scripts/warsh-corpus.py
 python3 -B Scripts/map-repeats.py
 python3 -B Scripts/connection-map.py
 python3 -B Scripts/build-letters.py
+python3 -B Scripts/ayah-pairs.py
 python3 -B Tests/verify-letter-index.py
 swiftc -frontend -parse App/*.swift Shared/*.swift Widgets/*.swift Widgets/LockScreen/*.swift
 for suite in Murajaa Reader Voice Live Backup Comparison; do

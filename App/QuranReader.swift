@@ -162,6 +162,7 @@ private struct ConcordanceResults: View {
 private struct VerseResults: View {
     let hits: [VerseHit]
     var compareWith: Int? = nil
+    var ordered = false
 
     private func highlighted(_ text: String, hit: VerseHit) -> Text {
         guard !hit.spans.isEmpty else { return Text(verbatim: text) }
@@ -195,7 +196,10 @@ private struct VerseResults: View {
                     Text("\(Passage.reference(id)) · p. \(MuhammadiPages.page(containing: id))")
                         .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
                     if let corpus = WarshText.bundled {
-                        if hit.spans.count > 1 {
+                        if ordered {
+                            let count = hit.spans.reduce(0) { $0 + $1.count }
+                            Text("\(count) shared in order").font(.caption.bold()).foregroundStyle(.tint)
+                        } else if hit.spans.count > 1 {
                             Text("\(hit.spans.count) occurrences").font(.caption.bold()).foregroundStyle(.tint)
                         }
                         highlighted(corpus.text(at: id), hit: hit)
@@ -310,6 +314,7 @@ struct RepetitionDetail: View {
 
 private struct SharedWording: View {
     let source: Int
+    @State private var minimum = 0
     @State private var matches: [VerseHit]?
     var body: some View {
         List {
@@ -334,20 +339,39 @@ private struct SharedWording: View {
                 } label: {
                     Label("Explore repeats in this ayah", systemImage: "square.stack.3d.up")
                 }
-                Text("Matches share at least three consecutive words after spelling normalization. The longest matches appear first. Tap one to compare.")
+                Picker("Match", selection: $minimum) {
+                    Text("Consecutive · 3+").tag(0)
+                    ForEach([1, 2, 3, 4, 5, 8], id: \.self) { n in
+                        Text("In order · \(n)+").tag(n)
+                    }
+                }
+                Text(minimum == 0
+                     ? "Shows the longest run of at least three consecutive words with flexible spelling."
+                     : "Same base letters in the same order, with gaps allowed. Ranked by the share of both ayat that matches. Tap to compare.")
                     .font(.footnote).foregroundStyle(.secondary)
             }
             if let matches {
                 if matches.isEmpty { Text("No other ayah shares a phrase of this length.") }
                 Section("Other ayat · " + String(matches.count)) {
-                    VerseResults(hits: matches, compareWith: source)
+                    VerseResults(hits: matches, compareWith: source, ordered: minimum > 0)
                 }
             } else {
                 ProgressView("Comparing ayat…")
             }
         }
         .navigationTitle("Shared wording")
-        .task { matches = await WarshLookup.shared.related(to: source) }
+        .task(id: minimum) {
+            let threshold = minimum
+            matches = nil
+            let found: [VerseHit]
+            if threshold == 0 {
+                found = await WarshLookup.shared.related(to: source)
+            } else {
+                found = await WarshLookup.shared.ordered(source, minimum: threshold)
+            }
+            guard !Task.isCancelled, threshold == minimum else { return }
+            matches = found
+        }
     }
 }
 
