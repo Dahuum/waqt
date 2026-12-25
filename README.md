@@ -152,7 +152,7 @@ Resources/  Icon, Warsh text, font, recitation model and licenses
 | `Shared/PrayerSettings.swift` | Codable settings: method, angles, offsets, theme, notifications |
 | `Shared/PrayerModels.swift` | `PrayerName`, `PrayerTime`, `DailyPrayerTimes` |
 | `App/LocationManager.swift` | CoreLocation (when-in-use), caches coords, reloads widgets |
-| `App/NotificationManager.swift` | Per-prayer local notifications with the system sound |
+| `App/NotificationManager.swift` | Local prayer alerts and recurring review reminders |
 | `App/ContentView.swift` / `SettingsView.swift` | Main screen + settings sheet |
 | `Widgets/Provider.swift` | Timeline: one entry per prayer transition, rolls into tomorrow |
 | `Widgets/MinimalCardWidgetView.swift` | The default "Minimal Card" style for every family |
@@ -216,3 +216,9 @@ Read → Letter explorer shows all 35 base forms, occurrences and word and ayah 
 ### Practice and compare
 
 Read → Compare ayat offers two examples and manual references. Save difficult pairs on Today. Use the magnifier beside an ayah to choose words directly or compare a matching passage. Review the [comparison rules](RETRIEVAL.md) or [download the offline surah map](Reference/surah-map.zip). Unzip it and open surah-map.html in a browser. It includes the text and requires no server.
+
+### Review reminders on iPhone
+
+Open **Today → My reminders**. Each schedule starts off. Choose the days, time, sound and optional message, then tap **Save**. A weekly listener reminder is a personal prompt. It sends nothing to your listener. Reminders repeat on the selected days even after you complete a review.
+
+For device testing, start with location disabled. Send a ten-second test and lock the phone. Check the message, repeat with details hidden, then save a schedule a few minutes ahead. Reopen Salat and change prayer alerts. Confirm the saved reminder still arrives once. Change its time and check the old time no longer fires. Finally disable all three schedules and verify prayer alerts remain. Check the Settings shortcut with notification permission denied.

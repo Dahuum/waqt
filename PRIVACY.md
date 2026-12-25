@@ -24,7 +24,7 @@ The widget opens Today. If you enable **Show passage on widget**, Awdah shares a
 
 If you choose **Use My Location**, Awdah requests location while in use. It calculates times locally and sends coordinates to Apple's geocoding service for the city label. [Apple’s privacy policy](https://www.apple.com/legal/privacy/) applies to its services. The last location, city and prayer preferences are kept in shared device storage so Awdah's widgets can calculate times. A widget may display your city or prayer schedule on your screen. Ordinary preferences may be included in system backups.
 
-Optional reminders use the system's local notification scheduler. The app has no remote notification service. You can disable reminders under **Salat → Settings**.
+Optional reminders use the system's local notification scheduler. The app has no remote notification service. Manage prayer alerts under **Salat → Settings** and review reminders under **Today → My reminders**. Review schedules and custom messages stay on your device. Your message may appear on the Lock Screen. Enable **Hide reminder details** and save to use a generic message for future review alerts.
 
 ## Your controls and retention
 
