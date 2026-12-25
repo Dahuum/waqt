@@ -22,25 +22,37 @@ struct SalatWidgetBundle: WidgetBundle {
 
 private struct PrayerDesigns: WidgetBundle {
     var body: some Widget {
-        PrayerStyleWidget(style: .prayerWave)
-        PrayerStyleWidget(style: .countdownCard)
-        PrayerStyleWidget(style: .currentAndNext)
-        PrayerStyleWidget(style: .allPrayersList)
+        PrayerWaveWidget()
+        CountdownCardWidget()
+        CurrentAndNextWidget()
+        AllPrayersListWidget()
         MorePrayerDesigns().body
     }
 }
 
 private struct MorePrayerDesigns: WidgetBundle {
     var body: some Widget {
-        PrayerStyleWidget(style: .compactGrid)
-        PrayerStyleWidget(style: .nextPrayerDetail)
-        PrayerStyleWidget(style: .ringCountdown)
-        PrayerStyleWidget(style: .currentProgress)
+        CompactGridWidget()
+        NextPrayerDetailWidget()
+        RingCountdownWidget()
+        CurrentProgressWidget()
     }
 }
 
-private struct PrayerStyleWidget: Widget {
-    let style: LockScreenWidgetStyle
+private struct PrayerWaveWidget: PrayerStyleWidget { let style = LockScreenWidgetStyle.prayerWave }
+private struct CountdownCardWidget: PrayerStyleWidget { let style = LockScreenWidgetStyle.countdownCard }
+private struct CurrentAndNextWidget: PrayerStyleWidget { let style = LockScreenWidgetStyle.currentAndNext }
+private struct AllPrayersListWidget: PrayerStyleWidget { let style = LockScreenWidgetStyle.allPrayersList }
+private struct CompactGridWidget: PrayerStyleWidget { let style = LockScreenWidgetStyle.compactGrid }
+private struct NextPrayerDetailWidget: PrayerStyleWidget { let style = LockScreenWidgetStyle.nextPrayerDetail }
+private struct RingCountdownWidget: PrayerStyleWidget { let style = LockScreenWidgetStyle.ringCountdown }
+private struct CurrentProgressWidget: PrayerStyleWidget { let style = LockScreenWidgetStyle.currentProgress }
+
+private protocol PrayerStyleWidget: Widget {
+    var style: LockScreenWidgetStyle { get }
+}
+
+private extension PrayerStyleWidget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: style.widgetKind, provider: SalatTimelineProvider()) { entry in
             FixedPrayerView(entry: entry, style: style)
