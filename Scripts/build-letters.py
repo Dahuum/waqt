@@ -29,6 +29,16 @@ def report(db, folder):
         export('by-'+scope+'.csv',f"""SELECT {scope},glyph,count(*) AS occurrences,
            count(distinct word_id) AS words,count(distinct gid) AS ayat
            FROM letter_locations GROUP BY {scope},glyph ORDER BY {scope},glyph""")
+    export('word-addresses.csv',"""SELECT w.word_id,w.gid,w.ordinal,min(l.letter_id) AS first_letter,
+           max(l.letter_id) AS last_letter, v.surah,v.ayah,v.page,w.thumn,s.hizb,s.juz
+           FROM words w JOIN letters l USING(word_id) JOIN verses v USING(gid)
+           JOIN sections s USING(thumn) GROUP BY w.word_id ORDER BY w.word_id""")
+    for scope in ('gid','surah'):
+        export(scope+'-ranges.csv',f"""SELECT {scope},min(gid) AS first_ayah_id,max(gid) AS last_ayah_id,
+               min(word_id) AS first_word,max(word_id) AS last_word,
+               min(letter_id) AS first_letter,max(letter_id) AS last_letter,
+               count(distinct word_id) AS words,count(*) AS letters
+               FROM letter_locations GROUP BY {scope} ORDER BY {scope}""")
     export('vocabulary.csv',"""SELECT spelling,count(*) AS occurrences,count(distinct gid) AS ayat,
            min(gid) AS first_gid FROM words GROUP BY spelling ORDER BY occurrences DESC,spelling""")
     export('word-forms.csv',"""SELECT spelling,text AS written_form,count(*) AS occurrences

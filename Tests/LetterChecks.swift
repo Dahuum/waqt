@@ -41,6 +41,26 @@ enum LetterChecks {
         let catalog = LetterCatalog(corpus: corpus)
         precondition(catalog.wordCount == 77431 && catalog.letterCount == 325147)
         precondition(catalog.forms.count == 35)
+        let addresses = try String(contentsOfFile: "build/letters/word-addresses.csv", encoding: .utf8)
+        var checked = 0
+        for line in addresses.split(separator: "\n").dropFirst() {
+            let row = line.split(separator: ",").map { Int($0)! }
+            let word = row[0], gid = row[1], start = row[3], end = row[4]
+            precondition(catalog.locate(word: word)?.letter == start)
+            precondition(Passage.surah(gid) + 1 == row[5])
+            let surahStart = MushafIndex.surahs[row[5] - 1]
+            precondition(gid - surahStart + 1 == row[6])
+            for letter in start...end {
+                let a = catalog.locate(letter: letter)!
+                precondition(a.gid == gid && a.word == word && a.wordInAyah == row[2])
+                precondition(a.letterInWord == letter - start + 1)
+                precondition(a.letterInAyah == letter - catalog.firstLetter[word-row[2]] + 1)
+                precondition(a.letterInSurah == letter - catalog.firstLetter[catalog.firstWord[surahStart-1]-1] + 1)
+                checked += 1
+            }
+        }
+        precondition(checked == 325147 && catalog.locate(letter: 0) == nil && catalog.locate(letter: 325148) == nil)
+        precondition(catalog.locate(word: 0) == nil && catalog.locate(word: 77432) == nil)
         var observed = Set<String>()
         precondition(Concordance(index.fragments("الله")).total == 2556)
         precondition(index.fragments("رب العالمين").isEmpty)

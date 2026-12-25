@@ -1,11 +1,18 @@
 import Foundation
+import CryptoKit
 
 /// Moroccan Muhammadi dataset v1.0.0 (CC BY 4.0). Source and attribution in README.
 struct WarshText {
     private let lines: [String]
     static let bundled = Bundle.main.url(forResource: "Warsh", withExtension: "txt")
-        .flatMap { try? String(contentsOf: $0, encoding: .utf8) }
-        .flatMap { WarshText(source: $0) }
+        .flatMap { try? Data(contentsOf: $0) }.flatMap(verified)
+
+    static func verified(_ bytes: Data) -> WarshText? {
+        let digest = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+        guard digest == "5bb6abce9405303381503d469e0acb34a0ca9ff80789799d21adc51972d877f3",
+              let text = String(data: bytes, encoding: .utf8) else { return nil }
+        return WarshText(source: text)
+    }
 
     init?(source: String) {
         // Retain empty rows so a missing verse can never silently shift all later ones.

@@ -145,9 +145,7 @@ struct WidgetGallery: View {
     @State private var medium = false
     @State private var salatSize = 0
     @State private var entry = SalatEntry.sample
-    private static let sampleCue = Bundle.main.url(forResource: "WarshCues", withExtension: "tsv")
-        .flatMap { try? String(contentsOf: $0, encoding: .utf8) }
-        .flatMap { DailyCue.parse($0).first }
+    private static let sampleCue = DailyCue.bundled.first
 
     init(lock: Bool = false) { _lock = State(initialValue: lock) }
 

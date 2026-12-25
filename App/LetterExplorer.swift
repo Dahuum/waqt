@@ -38,6 +38,49 @@ struct LetterCatalog {
     let letterCount: Int
 
     // Source order matters. Avoid decomposing precomposed hamza or sorting marks.
+    // One-based, inclusive identifiers for this exact edition. Sentinels at the
+    // end let us recover all ranges without duplicating the Arabic text.
+    let firstWord: [Int]
+    let firstLetter: [Int]
+
+    struct Address {
+        let gid: Int
+        let word: Int
+        let letter: Int
+        let wordInAyah: Int
+        let wordInSurah: Int
+        let letterInWord: Int
+        let letterInAyah: Int
+        let letterInSurah: Int
+    }
+
+    private func owner(_ value: Int, in starts: [Int]) -> Int {
+        var low = 0, high = starts.count - 1
+        while low + 1 < high {
+            let mid = (low + high) / 2
+            if starts[mid] <= value { low = mid } else { high = mid }
+        }
+        return low + 1
+    }
+
+    func locate(letter: Int) -> Address? {
+        guard letter > 0, letter <= letterCount else { return nil }
+        let word = owner(letter, in: firstLetter)
+        let gid = owner(word, in: firstWord)
+        let first = firstWord[gid-1]
+        let surahWord = firstWord[MushafIndex.surahs[Passage.surah(gid)]-1]
+        return Address(gid: gid, word: word, letter: letter,
+                       wordInAyah: word-first+1, wordInSurah: word-surahWord+1,
+                       letterInWord: letter-firstLetter[word-1]+1,
+                       letterInAyah: letter-firstLetter[first-1]+1,
+                       letterInSurah: letter-firstLetter[surahWord-1]+1)
+    }
+
+    func locate(word: Int) -> Address? {
+        guard word > 0, word <= wordCount else { return nil }
+        return locate(letter: firstLetter[word-1])
+    }
+
     static func tokens(_ text: String) -> [String.UnicodeScalarView.SubSequence] {
         text.unicodeScalars.split { scalar in
             switch scalar.properties.generalCategory {
@@ -62,13 +105,16 @@ struct LetterCatalog {
     }
 
     init(corpus: WarshText) {
+        var wordStarts = [Int](), letterStarts = [Int]()
         var table = [UInt32: Form]()
         var letters = 0
         var words = 0
         for gid in 1...6214 {
+            wordStarts.append(words + 1)
             var counts = [UInt32: Count]()
             let surah = Passage.surah(gid)
             for token in Self.tokens(corpus.text(at: gid)) {
+                letterStarts.append(letters + 1)
                 words += 1
                 var seen = Set<UInt32>()
                 for scalar in token where scalar.properties.generalCategory == .otherLetter {
@@ -87,6 +133,10 @@ struct LetterCatalog {
             }
         }
         forms = table.values.sorted { $0.id < $1.id }
+        wordStarts.append(words + 1)
+        letterStarts.append(letters + 1)
+        firstWord = wordStarts
+        firstLetter = letterStarts
         wordCount = words
         letterCount = letters
     }
@@ -118,6 +168,7 @@ struct LetterExplorer: View {
                 Section {
                     LabeledContent("Written letters", value: catalog.letterCount.formatted())
                     LabeledContent("Words", value: catalog.wordCount.formatted())
+                    NavigationLink("Find by letter or word number") { EditionLocator(catalog: catalog) }
                     Picker("Order", selection: $frequentFirst) {
                         Text("Letter").tag(false)
                         Text("Frequency").tag(true)
@@ -154,6 +205,60 @@ struct LetterExplorer: View {
             catalog = await LetterLoader.shared.load()
             loaded = true
         }
+    }
+}
+
+private struct EditionLocator: View {
+    let catalog: LetterCatalog
+    @State private var byLetter = true
+    @State private var input = "1"
+
+    private var address: LetterCatalog.Address? {
+        guard !input.isEmpty, input.count <= 7,
+              input.allSatisfy({ $0.wholeNumberValue != nil }),
+              let n = Int(input.compactMap { $0.wholeNumberValue }.map(String.init).joined()) else { return nil }
+        return byLetter ? catalog.locate(letter: n) : catalog.locate(word: n)
+    }
+
+    var body: some View {
+        Form {
+            Section {
+                Picker("Find by", selection: $byLetter) {
+                    Text("Letter").tag(true)
+                    Text("Word").tag(false)
+                }.pickerStyle(.segmented)
+                TextField("Number from the beginning", text: $input).keyboardType(.numberPad)
+            } footer: {
+                Text("Count from 1 to \(byLetter ? catalog.letterCount : catalog.wordCount) in this Moroccan Warsh edition. Marks and additional headings have no separate number.")
+            }
+            if let a = address, let corpus = WarshText.bundled {
+                let line = corpus.text(at: a.gid)
+                let word = LetterCatalog.breakdown(line)[a.wordInAyah-1]
+                Section(Passage.reference(a.gid)) {
+                    Text(verbatim: line)
+                        .font(.custom("ScheherazadeNew-Regular", size: 26, relativeTo: .body))
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                    LabeledContent("Word \(a.word)") { Text(verbatim: word.text).font(.title2) }
+                    if byLetter {
+                        LabeledContent("Letter \(a.letter)") {
+                            Text(verbatim: word.units[a.letterInWord-1]).font(.title)
+                        }
+                        LabeledContent("Position in word", value: String(a.letterInWord))
+                    }
+                    NavigationLink("See every word and mark") { AyahLetters(gid: a.gid) }
+                }
+                Section("Position") {
+                    LabeledContent("In ayah", value: String(byLetter ? a.letterInAyah : a.wordInAyah))
+                    LabeledContent("In surah", value: String(byLetter ? a.letterInSurah : a.wordInSurah))
+                    LabeledContent("Ayah in Quran", value: String(a.gid))
+                    LabeledContent("Page", value: String(MuhammadiPages.page(containing: a.gid)))
+                    NavigationLink("Open in reader") { QuranReader(surah: Passage.surah(a.gid), start: a.gid) }
+                }
+            } else { Text("Enter a number within this edition’s range.") }
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .navigationTitle("Find by number")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

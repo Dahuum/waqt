@@ -8,6 +8,7 @@
 //
 
 import Foundation
+import CryptoKit
 
 /// App Group identity, shared by the app and widget entitlements.
 enum AppGroup {
@@ -118,6 +119,17 @@ struct DailyCue {
     let verse: Int
     let reference: String
     let opening: String
+
+    static let bundled = Bundle.main.url(forResource: "WarshCues", withExtension: "tsv")
+        .flatMap { try? Data(contentsOf: $0) }.map(verified) ?? []
+
+    static func verified(_ bytes: Data) -> [DailyCue] {
+        let digest = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+        guard digest == "b94a334d7ad00d42af34d752b536fd75482cdf05a3e8d7fdaf4c62b0528b2022",
+              let text = String(data: bytes, encoding: .utf8) else { return [] }
+        let cues = parse(text)
+        return cues.count == 480 ? cues : []
+    }
 
     static func parse(_ text: String) -> [DailyCue] {
         text.split(separator: "\n").compactMap { line in

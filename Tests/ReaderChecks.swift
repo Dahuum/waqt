@@ -5,6 +5,10 @@ enum ReaderChecks {
     static func main() throws {
         let raw = try String(contentsOfFile: "Resources/Warsh.txt", encoding: .utf8)
         guard let corpus = WarshText(source: raw) else { fatalError("Invalid Warsh resource") }
+        var bytes = Data(raw.utf8)
+        precondition(WarshText.verified(bytes) != nil)
+        bytes[1] ^= 1
+        precondition(WarshText.verified(bytes) == nil)
         let lines = raw.split(separator: "\n")
         precondition(lines.count == 6214)
         let index = WarshIndex(corpus)

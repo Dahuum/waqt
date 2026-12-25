@@ -165,9 +165,7 @@ private struct OpeningEntry: TimelineEntry {
 }
 
 private struct OpeningProvider: TimelineProvider {
-    private static let cues = Bundle.main.url(forResource: "WarshCues", withExtension: "tsv")
-        .flatMap { try? String(contentsOf: $0, encoding: .utf8) }
-        .map(DailyCue.parse) ?? []
+    private static let cues = DailyCue.bundled
 
     private func entry(_ date: Date) -> OpeningEntry {
         let cue = Self.cues.count == 480 ? Self.cues[DailyCue.index(on: date)] : nil

@@ -3,7 +3,10 @@ import Foundation
 @main
 enum WidgetStoreChecks {
     static func main() {
-        let cues = DailyCue.parse(try! String(contentsOfFile: "Resources/WarshCues.tsv", encoding: .utf8))
+        var bytes = try! Data(contentsOf: URL(fileURLWithPath: "Resources/WarshCues.tsv"))
+        let cues = DailyCue.verified(bytes)
+        bytes[0] ^= 1
+        precondition(DailyCue.verified(bytes).isEmpty)
         precondition(cues.count == 480 && Set(cues.map(\.verse)).count == 480)
         precondition(DailyCue.parse("0\tx\tx\n9999\tz\tz").isEmpty)
         var civil = Calendar(identifier: .gregorian)
