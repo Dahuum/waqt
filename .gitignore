@@ -20,3 +20,8 @@ DerivedData/
 
 # Claude Code local, machine-specific settings
 .claude/settings.local.json
+
+# Local Supabase configuration
+.env
+.env.*
+!.env.example

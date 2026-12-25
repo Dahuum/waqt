@@ -49,7 +49,13 @@ print(max((d for d in models if wanted in d["name"]),key=lambda d:d["minRuntimeV
             exit 1
         fi
         sleep 6
-        xcrun simctl io "$device" screenshot "$output/$family-$page.png"
+        shot="$output/$family-$page.png"
+        for attempt in {1..4}; do
+            xcrun simctl io "$device" screenshot "$shot"
+            if python3 "$(dirname "$0")/check-capture.py" "$shot"; then break; fi
+            if [[ $attempt == 4 ]]; then exit 1; fi
+            sleep 6
+        done
     done
     cleanup
 done

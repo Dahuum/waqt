@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib
 import struct
 import sys
+import subprocess
 
 folder = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("AppStore/screenshots")
 raw_device = sys.argv[2] if len(sys.argv) > 2 else None
@@ -18,6 +19,7 @@ for device, sizes in {
     assert (len(shots) == (2 if gallery_only else 9) if raw_device else 1 <= len(shots) <= 10), f"Check number of screenshots for {device}"
     seen = set()
     for path in shots:
+        subprocess.run([sys.executable, str(Path(__file__).with_name("check-capture.py")), str(path)], check=True)
         data = path.read_bytes()
         assert data.startswith(b"\x89PNG\r\n\x1a\n"), path
         size = struct.unpack(">II", data[16:24])
