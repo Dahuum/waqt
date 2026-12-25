@@ -33,8 +33,10 @@ assert hashlib.sha256(matrix).hexdigest() == '4f0a67441b2c326bd7a627214fec0676d6
 (out/'pairs.bin').write_bytes(matrix)
 meta = dict(sha256=digest, matrix_sha256=hashlib.sha256(matrix).hexdigest(),
             refs=refs,words=rows,text=lines,credit=dict(db.execute('select * from metadata')))
+embedded = json.dumps({k:meta[k] for k in ['words','text','refs']},ensure_ascii=False).replace('<',r'\u003c')
+viewer = (root/'Scripts/ayah-search.html').read_text().replace('__EDITION__',embedded)
 with zipfile.ZipFile(out/'ayah-pairs.zip','w') as z:
-    for name,raw in [('pairs.bin',matrix),('edition.json',json.dumps(meta,ensure_ascii=False).encode()),
+    for name,raw in [('search.html',viewer.encode()),('pairs.bin',matrix),('edition.json',json.dumps(meta,ensure_ascii=False).encode()),
                      ('search.py',(root/'Scripts'/'pair-search.py').read_bytes())]:
         z.writestr(zipfile.ZipInfo(name),raw,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
 print(len(matrix),'pairs checked',collections.Counter(matrix).most_common(5),meta['matrix_sha256'])

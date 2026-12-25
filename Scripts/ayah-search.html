@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Awdah · Warsh search</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ed;color:#163d36;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#103f38;color:#f6f5ea}section,main,footer{max-width:1180px;margin:auto;padding:24px}
+nav,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+nav{letter-spacing:.18em;font-size:13px;color:#c9e6db}nav span{font:29px serif;color:#f2ce82}
+h1{font:clamp(34px,5vw,54px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:16px 0 10px}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label{display:grid;gap:4px;font-size:14px}label:nth-child(2){flex:1;min-width:180px}
+button,input,select{font:inherit;border:1px solid #adc9bf;background:white;color:#103f38;padding:10px 14px;border-radius:12px;max-width:100%;min-width:0}
+button{cursor:pointer}form button,button:hover{background:#f2ce82}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c88620}
+article{padding:20px;margin:12px 0;border-radius:16px;background:white;border:1px solid #d8e1d6}
+p[lang]{font:28px/2.05 "Geeza Pro","Noto Naskh Arabic",serif;margin:12px 0 0;overflow-wrap:anywhere}
+mark{background:#ffebac;color:inherit}small{color:#486860}footer{font-size:13px}#source article{background:#e1eee6}
+@media(max-width:620px){section,main,footer{padding:16px}form,label{width:100%}label:nth-child(2){flex-basis:100%}article{padding:12px}p[lang]{font-size:24px}.row{flex-wrap:wrap}}
+</style>
+<header><section><nav>AWDAH · MOROCCAN WARSH <span lang="ar">عودة</span></nav>
+<h1>Find shared wording</h1>
+<p>6,214 ayat · 114 surahs · Offline</p>
+<form><label>Search by<select id="mode">
+<option value="similar">Similar to an ayah</option><option value="phrase">Consecutive words</option>
+<option value="opening">Opening words</option><option value="ending">Ending words</option>
+<option value="whole">Whole ayah</option><option value="inside">Inside a word</option>
+<option value="marked">Literal text with marks</option></select></label>
+<label><span id="prompt">Warsh reference</span><input id="query" dir="auto" value="55:11" required autocomplete="off"></label>
+<button>Search</button></form></section></header>
+<main><small id="help"></small><div id="source"></div><h2 id="summary" aria-live="polite"></h2>
+<div id="results"></div><button id="more" hidden>Show more</button></main>
+<footer>Source © 2026 Noureddine El-Ahmadi · Moroccan Muhammadi v1.0.0 · CC BY 4.0. Search indexes adapted for Awdah.
+Original Arabic is preserved. Highlighting marks matching words. Similarity measures wording only.</footer>
+<script>
+'use strict';
+const {words,refs,text}=__EDITION__;
+const $=id=>document.getElementById(id);
+const mode=$('mode'), query=$('query');
+const tokens=text.map(line=>Array.from(line.matchAll(/[^\s_۞۩﴿﴾0-9]+/gu)).filter(x=>/[ء-غف-يٱیے]/u.test(x[0])));
+const base=s=>s.replace(/[^ء-غف-يٱیے]/gu,'');
+function align(a,b,trace=false){
+ const n=b.length+1,d=new Uint8Array((a.length+1)*n);
+ for(let i=a.length-1;i>=0;i--) for(let j=b.length-1;j>=0;j--){
+  const k=i*n+j;
+  d[k]=a[i]===b[j]?1+d[k+n+1]:Math.max(d[k+n],d[k+1]);
+ }
+ if(!trace)return d[0];
+ const chosen=new Set();
+ for(let i=0,j=0;i<a.length&&j<b.length;){
+  if(a[i]===b[j]){chosen.add(j++);i++}
+  else if(d[i*n+j+n]>=d[i*n+j+1])i++;else j++;
+ }
+ return chosen
+}
+function card(i,info,chosen){
+ const box=document.createElement('article'), row=document.createElement('div'), btn=document.createElement('button');
+ row.className='row';btn.textContent=refs[i]+' · Find similar';btn.onclick=()=>{mode.value='similar';query.value=refs[i];search();window.scrollTo(0,0)};
+ row.append(btn,info);box.append(row);
+ const p=document.createElement('p');p.dir='rtl';p.lang='ar';
+ let cursor=0;
+ tokens[i].forEach((w,j)=>{
+  if(!chosen.has(j))return;
+  p.append(text[i].slice(cursor,w.index));
+  const m=document.createElement('mark');m.textContent=w[0];p.append(m);cursor=w.index+w[0].length
+ });
+ p.append(text[i].slice(cursor));box.append(p);return box
+}
+let found=[],offset=0,source=-1;
+function more(){
+ for(const {i,count,score,chosen} of found.slice(offset,offset+20)){
+  const info=source>=0?count+' shared in order · '+(100*score).toFixed(1)+'%':count+' matches';
+  $('results').append(card(i,info,chosen||align(words[source],words[i],true)));
+ }
+ offset+=20;$('more').hidden=offset>=found.length
+}
+function search(){
+ found=[];offset=0;source=-1;
+ $('results').replaceChildren();$('source').replaceChildren();$('more').hidden=true;
+ const m=mode.value, raw=query.value.trim(), similar=m==='similar';
+ $('prompt').textContent=similar?'Warsh reference':'Arabic text';
+ $('help').textContent=similar?'Shared words in order, allowing gaps. Percentage equals twice the shared count divided by both word counts combined.':
+ m==='marked'?'Exact characters in source order, including marks. Matches stay within one ayah.':
+ 'Base letters only, ignoring marks. Overlapping matches count separately. Matches stay within one ayah.';
+ if(similar){
+  source=refs.indexOf(raw.replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)));
+  if(source<0){$('summary').textContent='Enter a Warsh reference such as 55:11.';return}
+  $('source').append(card(source,'Selected ayah',new Set()));
+  const a=words[source];
+  words.forEach((b,i)=>{
+   if(i===source)return;
+   const count=align(a,b);
+   if(count)found.push({i,count,score:2*count/(a.length+b.length)})
+  });
+  found.sort((x,y)=>y.score-x.score||y.count-x.count||x.i-y.i);
+ }else{
+  const terms=raw.split(/\s+/).map(base);
+  if(!raw || (m!=='marked'&&(terms.includes('')||/[^\s\u0600-\u06ff]/u.test(raw)||(m==='inside'&&terms.length!==1)))){
+   $('summary').textContent='Enter Arabic text for this search.';return
+  }
+  words.forEach((row,i)=>{
+   let count=0;const chosen=new Set();
+   if(m==='marked'){
+    for(let k=text[i].indexOf(raw);k>=0;k=text[i].indexOf(raw,k+1)){
+     count++;tokens[i].forEach((w,j)=>{if(w.index<k+raw.length&&w.index+w[0].length>k)chosen.add(j)})
+    }
+   }else if(m==='inside'){
+    row.forEach((word,j)=>{for(let k=word.indexOf(terms[0]);k>=0;k=word.indexOf(terms[0],k+1)){count++;chosen.add(j)}});
+   }else{
+    for(let j=0;j<=row.length-terms.length;j++){
+     if((m==='opening'||m==='whole')&&j!==0)continue;
+     if((m==='ending'||m==='whole')&&j+terms.length!==row.length)continue;
+     if(terms.every((w,k)=>row[j+k]===w)){count++;terms.forEach((_,k)=>chosen.add(j+k))}
+    }
+   }
+   if(count)found.push({i,count,chosen})
+  })
+ }
+ $('summary').textContent=(similar?'':found.reduce((n,r)=>n+r.count,0)+' matches · ')+found.length+' ayat';
+ more()
+}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();search()};
+mode.onchange=()=>{if(mode.value==='similar')query.value='55:11';else if(query.value.includes(':'))query.value='ربكما تكذبان';search()};
+$('more').onclick=more;search();
+</script></html>

@@ -8,14 +8,38 @@ The source of display text is the pinned Moroccan Muhammadi Warsh resource. All 
 
 All counts come from the bundled edition. Each occurrence starts at a specific word position. A repeated phrase inside one ayah can have several occurrences, including overlapping ones. The ayah and surah counters count distinct locations. Each ayah appears once, even if it spans two thumns. Only the text in the source is indexed. The extra opening headings shown in the reader are excluded.
 
-Both modes match consecutive whole words within one ayah. Attached prefixes remain part of the word. Neither mode performs stemming or interpretation.
+Flexible and Same letters search consecutive whole words. Attached prefixes remain part of the word. In the library’s Anywhere search, a separate Across ayat section shows phrases spanning consecutive ayat of one surah. Those matches are excluded from the single-ayah counts and filters. A result opens at its first ayah. No search performs stemming or interpretation.
+
+- **Inside word** finds a base-letter sequence even within an attached word. Overlaps count individually. A word containing multiple occurrences is highlighted once. For example, الله has 2,153 whole-word matches under Same letters and 2,556 matches under Inside word.
 
 - **Same letters** preserves base Arabic letters including hamza forms. Vowel marks, dagger alif, tatweel and recitation annotations do not contribute letters. This is a spelling count and does not distinguish different vocalizations.
 - **Flexible** also groups selected letter variants including alif forms and allows some dagger alifs to match a typed full alif. This can merge different spellings. Use it to find passages when unsure how a word is written.
 
 Choose a surah in Show to narrow the results. The number beside each surah is its occurrence count. Yellow marks locate matches in the original Arabic. For example, ربكما تكذبان has 31 occurrences in 31 ayat of Ar-Rahman in this source.
 
-The magnifier next to an ayah finds other ayat sharing three or more consecutive normalized words. It highlights one longest shared run per result, with the longest runs first and Quran order for ties. This measures common wording, without classifying meaning or certifying mutashabihat.
+By default, the magnifier next to an ayah finds other ayat sharing three or more consecutive normalized words. It highlights one longest shared run per result, with the longest runs first and Quran order for ties. This measures common wording, without classifying meaning or certifying mutashabihat.
+
+Choose **In order** in the Match menu to allow intervening words. The threshold counts shared words in order with the same base spelling. An occurrence can be used only once. Results are ranked by twice the longest common subsequence length divided by the combined word count. Ties use the shared count, then edition order. One valid alignment is highlighted. A score of 100% indicates identical base word sequences and may include differences in marks.
+
+## Offline ayah index
+
+[Download the complete pair index and search tools](Reference/ayah-pairs.zip). Extract the files together and open search.html. The viewer supports similarity, consecutive words, opening, ending, whole ayah, letter fragments and literal marked text in source order. Literal mode includes punctuation. The browser highlights matching words and searches within one ayah at a time.
+
+The companion Python script accepts a reference, a phrase or a letter fragment. Add --limit 0 for every hit. Locations are one-based. A phrase result gives first reference, first word, last reference and last word. Use --across for phrases spanning ayat in one surah.
+
+```sh
+python3 search.py --similar 55:11 --minimum 2
+python3 search.py --phrase 'العلمين الرحمن' --across
+python3 search.py --inside 'الله' --limit 0
+```
+
+The binary table stores 19,303,791 counts as unsigned bytes. For zero-based ayah offsets i < j, read byte j*(j-1)/2+i. The diagonal equals the ayah word count. edition.json includes the matching references, words, display text, source attribution and checksums. The app calculates a row on demand. The binary stays outside the app.
+
+## Edition verification
+
+Run `python3 -B Scripts/audit-edition.py` to compare the display text, references, pages and all thumn coverage against the pinned data. On first run it downloads three checksum-verified files to build/upstream. It never writes to Resources. This checks fidelity to that dataset. Independent review against an authoritative Moroccan printed mushaf remains necessary.
+
+The upstream auxiliary text_simple field contains 112 extra opening headings, 89 partial. After excluding these, the auxiliary field omits a written ي relative to display text in 2:176, 3:79, 4:162 and 39:66. The upstream metadata flags all four as spelling_prefer_lawh. Indexes are derived from the original display text. The thumn offset in global ayah 240 points to whitespace immediately before the division marker. The reader splits at the marker.
 
 ## Repetition map
 
@@ -33,6 +57,9 @@ python3 -B Scripts/widget-cues.py
 python3 -B Scripts/map-repeats.py
 python3 -B Scripts/pack-repeats.py
 python3 -B Scripts/connection-map.py
+python3 -B Scripts/build-letters.py
+# Requires a C++17 compiler supporting unsigned __int128, such as Apple Clang.
+python3 -B Scripts/ayah-pairs.py
 ```
 
 The first command creates `build/warsh-corpus/verses.jsonl` and `manifest.json`. Keep the two files together. The export contains only the public text and its metadata. It is excluded from the app bundle. IDs include edition, surah and ayah. Each record includes the untouched Arabic line, page reference, both surah names, global ID, adjacent IDs within that surah and an array of thumn, hizb and juz locations. Twelve records belong to two thumns. Reconstruct practice slices via the existing WarshText split marker logic. The second command checks the 480 widget excerpts against the same source. Pass `--generate` to rebuild excerpts after a reviewed edition update.
@@ -56,3 +83,5 @@ Regenerate with the commands above. For a browser check, install playwright-core
 ## Release checks
 
 Run `Scripts/check-release.sh` on macOS. The checks cover self-lookup of all 6,214 ayat, Arabic numerals, passage boundaries, repeated phrases, multiple occurrences within one ayah, spelling differences, verse highlighting offsets, page coverage and split memberships.
+
+The pair generator checks every score by both bit-vector and increasing-position algorithms. Swift checks every pair against the generated matrix, tests both sides of every ayah boundary and compares all single-letter fragment counts with the letter catalog. For the browser test, unzip the generated archive into build/pairtest and run `node Tests/ayah-search.cjs` with the same Chromium setup as the surah map.

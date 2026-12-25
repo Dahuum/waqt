@@ -1,5 +1,7 @@
 # Moroccan Warsh repetition map
 
+[Search all ayat offline](ayah-pairs.zip) by opening search.html after extraction. See [search modes, source audit and pair format](../RETRIEVAL.md).
+
 Open **whole-ayat.csv** for all 90 repeated whole-ayah groups. Open **repeats.csv** in a spreadsheet to filter by position, number of words or number of matching ayat. In the location columns, `4:43 @ 20` means the phrase starts on the twentieth word of An-Nisa 43, using this Moroccan Warsh edition.
 
 Each row represents one sequence that occurs in at least two distinct ayat. The Arabic sample shows the first instance. The comparison preserves base letters and ignores vowel marks, elongation marks, recitation symbols and verse numbers. Words are separated by whitespace or punctuation. Attached prefixes remain attached. No comparison crosses an ayah boundary. Repeated and overlapping matches within an ayah count as occurrences.
