@@ -216,6 +216,32 @@ struct WarshIndex {
         occurrences(text).map(\.id)
     }
 
+    // Count overlapping fragments per spelling once, then expand to word positions.
+    // One span per occurrence keeps the location totals exact even if they coincide.
+    func fragments(_ query: String) -> [VerseHit] {
+        let parts = Self.words(query)
+        guard parts.count == 1, !query.contains(":") else { return [] }
+        let needle = Array(Self.letters(parts[0]).unicodeScalars)
+        guard !needle.isEmpty else { return [] }
+        var frequencies = Array(repeating: 0, count: spellingIDs.count)
+        for (key, token) in spellingIDs {
+            let letters = Array(key.unicodeScalars)
+            guard letters.count >= needle.count else { continue }
+            for start in 0...(letters.count - needle.count) {
+                if needle.indices.allSatisfy({ letters[start + $0] == needle[$0] }) {
+                    frequencies[token] += 1
+                }
+            }
+        }
+        return exactRows.enumerated().compactMap { i, row in
+            var spans = [Range<Int>]()
+            for j in row.indices {
+                for _ in 0..<frequencies[row[j]] { spans.append(j..<(j+1)) }
+            }
+            return spans.isEmpty ? nil : VerseHit(id: i + 1, spans: spans)
+        }
+    }
+
     private func queryTerms(_ text: String) -> [Set<Int>] {
         var terms = [Set<Int>]()
         for part in text.split(whereSeparator: { $0.isWhitespace || $0.isPunctuation }) {
@@ -440,6 +466,10 @@ actor WarshLookup {
 
     func connections(from surah: Int, position: MatchPosition, length: Int) -> [SurahBridge] {
         index()?.connections(from: surah, position: position, length: length) ?? []
+    }
+
+    func fragments(_ query: String) -> Concordance {
+        Concordance(index()?.fragments(query) ?? [])
     }
 
     func crossing(_ query: String, sameLetters: Bool) -> [CrossingHit] {

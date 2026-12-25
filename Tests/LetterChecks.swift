@@ -42,7 +42,16 @@ enum LetterChecks {
         precondition(catalog.wordCount == 77431 && catalog.letterCount == 325147)
         precondition(catalog.forms.count == 35)
         var observed = Set<String>()
+        precondition(Concordance(index.fragments("الله")).total == 2556)
+        precondition(index.fragments("رب العالمين").isEmpty)
         for form in catalog.forms {
+            let fragments = index.fragments(form.glyph)
+            precondition(Concordance(fragments).total == form.total.occurrences)
+            precondition(fragments.map(\.id) == form.entries.map(\.id))
+            for (hit, entry) in zip(fragments, form.entries) {
+                precondition(hit.spans.count == entry.count.occurrences)
+                precondition(Set(hit.spans).count == entry.count.words)
+            }
             precondition(form.total.occurrences == form.surahs.values.reduce(0) { $0 + $1.occurrences })
             precondition(form.total.ayat == form.entries.count)
             precondition(form.total.words == form.entries.reduce(0) { $0 + $1.count.words })

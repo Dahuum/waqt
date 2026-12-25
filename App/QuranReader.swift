@@ -6,10 +6,12 @@ struct QuranLibrary: View {
 
     @State private var crossings = [CrossingHit]()
     @State private var results = Concordance()
-    @State private var sameLetters = false
+    private enum Spelling { case flexible, same, inside }
+    @State private var spelling = Spelling.flexible
+    private var sameLetters: Bool { spelling == .same }
     @State private var selectedSurah: Int?
     @State private var position = MatchPosition.anywhere
-    private var searchKey: String { position.rawValue + (sameLetters ? "1" : "0") + query }
+    private var searchKey: String { position.rawValue + (spelling == .inside ? "2" : sameLetters ? "1" : "0") + query }
     @State private var completedQuery = ""
 
     var body: some View {
@@ -73,15 +75,21 @@ struct QuranLibrary: View {
             }
             if !query.contains(":") && !RecitationTracker.normalize(query).isEmpty {
                 Section {
-                    PositionPicker(position: $position)
-                    Picker("Spelling", selection: $sameLetters) {
-                        Text("Flexible").tag(false)
-                        Text("Same letters").tag(true)
-                    }.pickerStyle(.segmented)
+                    if spelling != .inside { PositionPicker(position: $position) }
+                    Picker("Spelling", selection: $spelling) {
+                        Text("Flexible").tag(Spelling.flexible)
+                        Text("Same letters").tag(Spelling.same)
+                        Text("Inside word").tag(Spelling.inside)
+                    }
                 } footer: {
-                    Text(sameLetters
-                         ? "Counts whole words with the same letters. Vowel marks and elongation marks are ignored."
-                         : "Groups some spelling variants. Across-ayah matches appear separately under Anywhere.")
+                    switch spelling {
+                    case .inside:
+                        Text("Enter one letter sequence. Counts overlapping matches and highlights each containing word. Marks are ignored.")
+                    case .same:
+                        Text("Counts whole words with the same letters. Vowel marks and elongation marks are ignored.")
+                    case .flexible:
+                        Text("Groups some spelling variants. Across-ayah matches appear separately under Anywhere.")
+                    }
                 }
             }
             if completedQuery == searchKey && !crossings.isEmpty {
@@ -122,6 +130,13 @@ struct QuranLibrary: View {
                 return
             }
             do { try await Task.sleep(nanoseconds: 160_000_000) } catch { return }
+            if spelling == .inside && !input.contains(":") {
+                let fragments = await WarshLookup.shared.fragments(input)
+                guard !Task.isCancelled, key == searchKey else { return }
+                results = fragments
+                completedQuery = key
+                return
+            }
             let found = await WarshLookup.shared.results(for: input, sameLetters: sameLetters, position: position)
             guard !Task.isCancelled, key == searchKey else { return }
             if position == .anywhere && !input.contains(":") {
