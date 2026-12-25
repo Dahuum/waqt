@@ -2,6 +2,8 @@
 
 Effective December 24, 2026 · Awdah for iPhone and iPad and its widgets
 
+This policy covers the App Store build. For development testing see the [optional account testing notice](supabase/DEVELOPMENT-PRIVACY.md).
+
 Awdah is free. It has no account, advertising, tracking, analytics service or developer-operated server. The developer does not receive your recitations, review history, prayer times or location through the app. There is no sale of personal information.
 
 ## Quran review and recordings

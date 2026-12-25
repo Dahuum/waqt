@@ -1,10 +1,10 @@
 # Optional Awdah progress backup
 
-The optional account screen is limited to configured Debug builds. Release builds and unconfigured Debug builds keep the offline experience. No credentials or project identifiers are committed. A new account is created only when the user requests an email code. Saving progress requires a separate confirmation.
+The optional account screen is limited to configured Debug builds. Release builds and unconfigured Debug builds keep the offline experience. App/Development.xcconfig contains the hosted project reference and publishable client key. No privileged key is shipped. Users can choose email or a configured identity provider. Saving progress requires a separate confirmation.
 
 ## Scope
 
-One Supabase Auth user can keep one current backup. The private review plan remains the working copy and the widgets continue to use the App Group. The database stores a versioned JSON snapshot of progress, a server-generated revision and the save time. This is a recovery point, not automatic multi-device merging.
+One Supabase Auth user can keep one current backup. The private review plan remains the working copy and the widgets continue to use the App Group. The database stores a versioned JSON snapshot of progress, a server-generated revision and the save time. Automatic sync is optional. It uses one revision per account and pauses on divergent edits.
 
 The snapshot includes only these fields.
 
@@ -33,20 +33,26 @@ Scripts/start-accounts.sh
 Scripts/test-accounts.sh
 ```
 
-The first command copies the development configuration and migrations to build/awdah-local. This keeps the CLI separate from any hosted .env file. Only the simulator’s public local key is copied to the ignored App/Awdah.local.xcconfig. Xcode includes it only in the app Debug configuration. Use a simulator on the same computer as Docker. Open **Today → Progress backup** and find your email code at http://127.0.0.1:54324. The local developer configuration cannot be used on a physical iPhone. Local settings expire when the local service stops. Remove the generated override to return to unconfigured mode.
+The first command copies the development configuration and migrations to build/awdah-local. This keeps the CLI separate from any hosted .env file. Only the simulator’s public local key is copied to the ignored App/Awdah.local.xcconfig. Xcode includes it only in the app Debug configuration. Use a simulator on the same computer as Docker. Open **Today → Account and sync** and find your email code at http://127.0.0.1:54324. The local developer configuration cannot be used on a physical iPhone. Local settings expire when the local service stops. Remove the generated override to return to the hosted development settings.
 
 The second command drives the Swift account client with synthetic accounts. It requires Swift on the Mac or Docker on Linux. It uses a local inbox, never external mail delivery. Stop the test services with `(cd build/awdah-local && supabase stop)`. Do not commit CLI status output or logs.
 
 Use supabase/schemas for local schema changes. Keep the resulting migration alongside the existing migration. Do not push local configuration to a remote project without a separate review of its current settings.
 
-## Connect a hosted development build
+## Hosted development setup
 
-1. Create a dedicated development project. Apply the migration and enable the Data API for this table. Confirm the existing row security policy and column grants in the target environment.
-2. Enable [email OTP](https://supabase.com/docs/guides/auth/auth-email-passwordless). The email template must send the numeric {{ .Token }} code for new and returning users. Verify email delivery, abuse controls and limits before external testing.
-3. Deploy the delete-account Edge Function. It checks the bearer with Auth, takes the account ID only from the verified user and calls Auth administration on the server. Verify gateway JWT settings against the project signing configuration. Keep the service role exclusively on the server. Run `deno test supabase/tests/delete-account_test.ts` for the local handler tests.
-4. In the app target’s Debug build settings set AWDAH_PROJECT_REF to the 20-character project reference and AWDAH_PUBLISHABLE_KEY to the [publishable key](https://supabase.com/docs/guides/api/api-keys). Keep local overrides out of git. No account password, admin token or database connection string belongs in the app.
-5. Open Today → Progress backup. A session lives only in the screen’s memory. Request a fresh email code after leaving. Confirm that the first save inserts a row and a second device sees the expected summary. Test concurrent changes, cancellation, restore, recovery and deletion with disposable accounts. Sign-out revokes the current session. Leaving the screen discards the local token without contacting the server.
+The project has private tables for display names and progress. The temporary todos migration holds one fixed, publicly readable title for the simulator test. Anonymous access is revoked on both private tables. User deletion cascades to both. The app never receives the database password or an administrative key.
 
-A restore keeps one previous progress snapshot on the device and retains local recordings, journal and practice pairs. Never replace a remote revision blindly. If no row matches a change, refresh and compare before confirming another save. Local database tests use simulated users and do not certify a hosted project.
+1. Log in with the standalone Supabase CLI. Review the linked project before changing hosted settings. Compare remote and local configuration before deploying. The local config intentionally disables both external providers until their OAuth credentials exist.
+2. Add `awdah://auth/callback` to the redirect allowlist and configure both email templates. The numeric code uses `{{ .Token }}`. A link template can use Supabase’s confirmation URL. Use the requesting device. Test SMTP delivery and rate limits before admitting external users.
+3. Configure [Google](https://supabase.com/docs/guides/auth/social-login/auth-google) and [Apple](https://supabase.com/docs/guides/auth/social-login/auth-apple) for web OAuth. The provider callback is `https://mcgwisezjbrjlpealmxa.supabase.co/auth/v1/callback`. Configure provider credentials in Supabase. Keep secrets out of Xcode, source control and chat. Each login uses an ephemeral system browser session and a one-time PKCE verifier.
+4. Deploy the delete-account function after confirming the target. It resolves the bearer through Auth and derives the owner ID from the verified user. Run `deno test supabase/tests/delete-account_test.ts`. Verify the gateway and Auth administration integration with disposable users on the target before enabling production.
+5. Run Awdah in Debug. In Today → Account and sync, use Check connection while the test table exists. Verify signup, repeat sign-in, profile edits, explicit saving, restoration, automatic sync, conflicts and account deletion with two test accounts and two devices.
 
-Before enabling any release, test live Auth, delivery and deletion on a dedicated project. Review backup retention, project access and costs. Update privacy disclosures, support, store metadata and App Store Connect answers to match actual collection. Keep offline use available.
+## Session and sync behavior
+
+The refresh token and pending email verifier are Keychain items scoped to the project and accessible only on this device while unlocked. Sign-out removes the local session and sync marker and attempts server sign-out. Progress remains on the device. Guest use never requires a network request.
+
+Manual save and restore require confirmation. Enabling sync saves this device’s copy first. The sync marker stores the owner ID, server revision and a digest of the last agreed snapshot. The app checks for changes after local edits and on foreground entry. A remote-only change restores the remote progress and retains one local recovery copy. A local-only change writes against the previous revision. A missing remote row or changes on both sides pause sync until the user chooses a copy. The app never automatically merges the journal or recordings.
+
+Before enabling any release, verify each provider, email delivery and account deletion on the target. Update privacy disclosures, App Store Connect answers and review notes to match actual collection. Keep offline access available.

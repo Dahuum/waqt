@@ -6,7 +6,22 @@
   "local_smtp": { "enabled": true, "port": 54324 },
   "auth": {
     "enabled": true,
+    "additional_redirect_urls": ["awdah://auth/callback"],
     "enable_signup": true,
+    // Enable a provider only after configuring the matching client and secret.
+    // Do not push disabled local providers over configured hosted providers.
+    "external": {
+      "apple": {
+        "enabled": false,
+        "client_id": "env(SUPABASE_AUTH_EXTERNAL_APPLE_CLIENT_ID)",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_APPLE_SECRET)"
+      },
+      "google": {
+        "enabled": false,
+        "client_id": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"
+      }
+    },
     "enable_anonymous_sign_ins": false,
     "email": {
       "enabled": true,

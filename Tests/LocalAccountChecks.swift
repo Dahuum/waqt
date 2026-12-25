@@ -13,6 +13,13 @@ import FoundationNetworking
         let email = "return-\(UUID().uuidString.lowercased())@example.com"
         let first = try await login(client,email:email)
         let second = try await login(client)
+        let profileData = try await client.send(.saveName("Test Reader", false), token: first)
+        let profiles = try JSONDecoder().decode([AwdahCloud.Profile].self, from: profileData)
+        precondition(profiles.count == 1 && profiles[0].display_name == "Test Reader")
+        let otherData = try await client.send(.profile, token: second)
+        let otherProfiles = try JSONDecoder().decode([AwdahCloud.Profile].self, from: otherData)
+        precondition(otherProfiles.isEmpty)
+        _ = try await client.send(.saveName("عودة", true), token: first)
         let initial = try await client.send(.fetch, token: first)
         guard try AwdahCloud.row(initial, required: false) == nil else { fatalError("Unexpected new backup") }
         var plan = MurajaaPlan()
@@ -40,6 +47,9 @@ import FoundationNetworking
         // Production OTP limits can be longer than the local test interval.
         try await Task.sleep(nanoseconds: 61_000_000_000)
         let returning = try await login(client,email:email)
+        let savedName = try await client.send(.profile, token: returning)
+        let afterLogin = try JSONDecoder().decode([AwdahCloud.Profile].self, from: savedName)
+        precondition(afterLogin.first?.display_name == "عودة")
         let restored = try await client.send(.fetch,token:returning)
         let progress = try AwdahCloud.row(restored,required:true)!.progress
         precondition(!String(decoding: progress, as: UTF8.self).contains("local journal"))
