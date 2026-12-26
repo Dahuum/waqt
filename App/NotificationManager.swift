@@ -94,13 +94,22 @@ private struct ReviewReminder: Codable, Identifiable, Equatable {
 
     var bodyText: String {
         let value = message.trimmingCharacters(in: .whitespacesAndNewlines)
-        return value.isEmpty ? suggestion : value
+        return value.isEmpty ? NSLocalizedString(suggestion, comment: "") : value
+    }
+
+    func adaptiveRequests(plan: MurajaaPlan, discreet: Bool) -> [UNNotificationRequest] {
+        plan.reminderDates(now: Date(), days: days, minutes: minutes).enumerated().map { i, date in
+            let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+            return UNNotificationRequest(identifier: "review.adaptive.\(i)",
+                content: request(day: nil, discreet: discreet).content,
+                trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))
+        }
     }
 
     func request(day: Int?, discreet: Bool) -> UNNotificationRequest {
         let content = UNMutableNotificationContent()
-        content.title = discreet ? "Awdah" : title
-        content.body = discreet ? "Your reminder is ready." : bodyText
+        content.title = discreet ? "Awdah" : NSLocalizedString(title, comment: "")
+        content.body = discreet ? String(localized: "Your reminder is ready.") : bodyText
         if audible { content.sound = .default }
         if let day {
             var parts = DateComponents()
@@ -115,7 +124,42 @@ private struct ReviewReminder: Codable, Identifiable, Equatable {
     }
 }
 
+@MainActor
+enum AdaptiveReminders {
+    static var refresh: Task<Void, Never>?
+    static func update(_ plan: MurajaaPlan) {
+        let defaults = UserDefaults.standard
+        guard defaults.bool(forKey: "review.reminders.adaptive"),
+              let data = defaults.data(forKey: "review.reminders.v1"),
+              let items = try? JSONDecoder().decode([ReviewReminder].self, from: data),
+              let review = items.first(where: { $0.id == "review" && $0.enabled }) else { return }
+        refresh?.cancel()
+        refresh = Task {
+            do {
+                try await Task.sleep(nanoseconds: 300_000_000)
+                let center = UNUserNotificationCenter.current()
+                let existing = await center.pendingNotificationRequests().filter { $0.identifier.hasPrefix("review.adaptive.") }
+                let wanted = review.adaptiveRequests(plan: plan, discreet: defaults.bool(forKey: "review.reminders.private"))
+                let ids = Set(wanted.map(\.identifier))
+                try Task.checkCancellation()
+                center.removePendingNotificationRequests(withIdentifiers: existing.map(\.identifier).filter { !ids.contains($0) })
+                for request in wanted {
+                    try Task.checkCancellation()
+                    if let old = existing.first(where: { $0.identifier == request.identifier }),
+                       old.trigger?.isEqual(request.trigger) == true && old.content.isEqual(request.content) { continue }
+                    try await center.add(request)
+                }
+            } catch is CancellationError { return }
+            catch { defaults.set(true, forKey: "review.reminders.failed") }
+        }
+    }
+}
+
 struct ReviewReminders: View {
+    @EnvironmentObject private var store: ReviewStore
+    @AppStorage("review.reminders.adaptive") private var adaptive = false
+    @AppStorage("review.reminders.failed") private var failed = false
+    @State private var skipDraft = false
     @AppStorage("review.reminders.v1") private var saved = Data()
     @AppStorage("review.reminders.private") private var discreet = false
     @State private var items = ReviewReminder.defaults
@@ -138,6 +182,12 @@ struct ReviewReminders: View {
             }
             Section {
                 Toggle("Hide reminder details", isOn: $privateDraft)
+                Toggle("Skip completed reviews", isOn: $skipDraft)
+                if skipDraft {
+                    Text("Quran review alerts skip days you’ve already graded. Open Awdah every three weeks to renew them. Evening and listener reminders keep repeating.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+                if failed { Text("Couldn’t refresh reminders. Save again to retry.") }
             } footer: {
                 Text("These reminders work offline without location. Hidden reminders say “Your reminder is ready.” Prayer alerts are separate in Salat settings.")
             }
@@ -158,13 +208,14 @@ struct ReviewReminders: View {
         .onAppear {
             items = (try? JSONDecoder().decode([ReviewReminder].self, from: saved)) ?? ReviewReminder.defaults
             privateDraft = discreet
+            skipDraft = adaptive
         }
         .task(id: phase) {
             blocked = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .denied
         }
         .alert("Reminders", isPresented: Binding(get: { !status.isEmpty }, set: { if !$0 { status = "" } })) {
             Button("OK") { status = "" }
-        } message: { Text(status) }
+        } message: { Text(LocalizedStringKey(status)) }
     }
 
     @MainActor private func apply(preview: ReviewReminder?) async {
@@ -187,10 +238,16 @@ struct ReviewReminders: View {
                 return
             }
             let data = try JSONEncoder().encode(items)
-            let requests = active.flatMap { item in
-                item.days.map { item.request(day: $0, discreet: privateDraft) }
+            AdaptiveReminders.refresh?.cancel()
+            let requests = active.flatMap { item -> [UNNotificationRequest] in
+                if skipDraft && item.id == "review" {
+                    return item.adaptiveRequests(plan: store.plan, discreet: privateDraft)
+                }
+                return item.days.map { item.request(day: $0, discreet: privateDraft) }
             }
             let previous = await center.pendingNotificationRequests().filter { $0.identifier.hasPrefix("review.") }
+            let keep = Set(requests.map(\.identifier))
+            center.removePendingNotificationRequests(withIdentifiers: previous.map(\.identifier).filter { !keep.contains($0) })
             do {
                 for request in requests { try await center.add(request) }
             } catch {
@@ -198,8 +255,8 @@ struct ReviewReminders: View {
                 for old in previous where old.identifier != "review.preview" { try? await center.add(old) }
                 throw error
             }
-            let keep = Set(requests.map(\.identifier))
-            center.removePendingNotificationRequests(withIdentifiers: previous.map(\.identifier).filter { !keep.contains($0) })
+            adaptive = skipDraft
+            failed = false
             saved = data
             discreet = privateDraft
             dismiss()
@@ -226,10 +283,10 @@ private struct ReminderEditor: View {
 
     var body: some View {
         Section {
-            Toggle(item.title, isOn: $item.enabled)
+            Toggle(LocalizedStringKey(item.title), isOn: $item.enabled)
             if item.enabled {
                 DatePicker("Time", selection: time, displayedComponents: .hourAndMinute)
-                DisclosureGroup(item.days.count == 7 ? "Every day" : "Repeat · \(item.days.count) of 7 days") {
+                DisclosureGroup(item.days.count == 7 ? LocalizedStringKey("Every day") : LocalizedStringKey("Repeat · \(item.days.count) of 7 days")) {
                     ForEach(0..<7, id: \.self) { index in
                         let day = (Calendar.current.firstWeekday + index - 1) % 7 + 1
                         Toggle(Calendar.current.weekdaySymbols[day - 1], isOn: Binding(
@@ -250,8 +307,8 @@ private struct ReminderEditor: View {
                         }
                 }
                 VStack(alignment: .leading, spacing: 5) {
-                    Label(discreet ? "Awdah" : item.title, systemImage: "bell.fill").font(.headline)
-                    Text(discreet ? "Your reminder is ready." : item.bodyText).foregroundStyle(.secondary)
+                    Label(LocalizedStringKey(discreet ? "Awdah" : item.title), systemImage: "bell.fill").font(.headline)
+                    Text(discreet ? String(localized: "Your reminder is ready.") : item.bodyText).foregroundStyle(.secondary)
                 }.padding(.vertical, 6)
                 Button("Send a test in 10 seconds", action: test)
             }

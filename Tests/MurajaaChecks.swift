@@ -25,6 +25,15 @@ enum MurajaaChecks {
         let today = Date(timeIntervalSince1970: 1_800_000_000)
         let tomorrow = today.addingTimeInterval(86_400)
         let later = today.addingTimeInterval(40 * 86_400)
+        var reminders = MurajaaPlan()
+        let midnight = Calendar.current.startOfDay(for: today)
+        let weekdays = Set(1...7)
+        precondition(reminders.reminderDates(now: midnight, days: weekdays, minutes: 600).count == 21)
+        reminders.grade(all[0], .firm, at: midnight)
+        precondition(reminders.reminderDates(now: midnight, days: weekdays, minutes: 600).count == 20)
+        let weekday = Calendar.current.component(.weekday, from: midnight)
+        precondition(reminders.reminderDates(now: midnight, days: [weekday], minutes: 600).count == 2)
+        precondition(reminders.reminderDates(now: midnight, days: [], minutes: 600).isEmpty)
         var upkeep = MurajaaPlan()
         for p in all { upkeep.grade(p, .firm, at: today) }
         for h in 1...60 { precondition(upkeep.firmInHizb(h) == 8) }

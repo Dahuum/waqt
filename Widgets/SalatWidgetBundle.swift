@@ -147,7 +147,7 @@ struct ReviewWidgetView: View {
                 Text("عودة").font(.headline)
             }.foregroundStyle(Color.mint)
             Spacer(minLength: 2)
-            Text(card?.title ?? "Daily review")
+            Text(card?.title ?? String(localized: "Daily review"))
                 .font(family == .systemSmall ? .headline : .title2.bold())
                 .lineLimit(2).minimumScaleFactor(0.75)
             Text(card?.detail ?? String(localized: "Open Today"))

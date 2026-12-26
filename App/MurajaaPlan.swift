@@ -140,6 +140,22 @@ struct MurajaaPlan: Codable {
         }.sorted { (reviews[$0.id]!.date, $0.id) < (reviews[$1.id]!.date, $1.id) }
     }
 
+    // Limit adaptive alerts to 21 slots alongside 25 prayer and 14 other review requests.
+    func reminderDates(now: Date, days: Set<Int>, minutes: Int, calendar: Calendar = .current) -> [Date] {
+        guard (0..<1440).contains(minutes) else { return [] }
+        let start = calendar.startOfDay(for: now)
+        let skip = completed(on: now, calendar: calendar)
+        return (0..<21).compactMap { offset -> Date? in
+            guard offset != 0 || !skip,
+                  let day = calendar.date(byAdding: .day, value: offset, to: start),
+                  days.contains(calendar.component(.weekday, from: day)),
+                  let time = calendar.date(bySettingHour: minutes / 60, minute: minutes % 60,
+                                           second: 0, of: day),
+                  time > now, calendar.isDate(day, inSameDayAs: time) else { return nil }
+            return time
+        }
+    }
+
     func completed(on date: Date, calendar: Calendar = .current) -> Bool {
         reviews.values.contains { calendar.isDate($0.date, inSameDayAs: date) }
     }

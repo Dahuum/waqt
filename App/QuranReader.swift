@@ -255,7 +255,7 @@ struct PositionPicker: View {
     var body: some View {
         Picker("Match", selection: $position) {
             ForEach(MatchPosition.allCases, id: \.self) { item in
-                Text(item.rawValue).tag(item)
+                Text(LocalizedStringKey(item.rawValue)).tag(item)
             }
         }
     }

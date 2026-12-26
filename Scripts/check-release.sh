@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 temp=$(mktemp -d "${TMPDIR:-/tmp}/awdah-check.XXXXXXXX")
 trap 'rm -r -- "$temp"' EXIT
 python3 Scripts/check-release.py
+python3 Scripts/check-localizations.py
 python3 Scripts/support-email.py
 python3 -B Scripts/widget-cues.py
 python3 -B Scripts/warsh-corpus.py

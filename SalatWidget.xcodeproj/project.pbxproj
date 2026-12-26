@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		ABCDEF000000000000000021 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = ABCDEF000000000000000011 /* Localizable.xcstrings */; };
+		ABCDEF000000000000000020 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = ABCDEF000000000000000011 /* Localizable.xcstrings */; };
 		DACABF005600000000000000 /* Adhan-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE005500000000000000 /* Adhan-LICENSE.txt */; };
 		DACABF006100000000000000 /* WarshCues.tsv in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE006100000000000000 /* WarshCues.tsv */; };
 		DACABF005500000000000000 /* Adhan-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = DACAFE005500000000000000 /* Adhan-LICENSE.txt */; };
@@ -114,6 +116,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		ABCDEF000000000000000011 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		DACAFE005500000000000000 /* Adhan-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Adhan-LICENSE.txt; sourceTree = "<group>"; };
 		DACAFE006100000000000000 /* WarshCues.tsv */ = {isa = PBXFileReference; lastKnownFileType = text; path = WarshCues.tsv; sourceTree = "<group>"; };
 		DACAFE005400000000000000 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -273,6 +276,7 @@
 			children = (
 				DACAFE005500000000000000 /* Adhan-LICENSE.txt */,
 				DACAFE006100000000000000 /* WarshCues.tsv */,
+				ABCDEF000000000000000011 /* Localizable.xcstrings */,
 				DACAFE000D00000000000000 /* Assets.xcassets */,
 				DACAFE003600000000000000 /* Warsh.txt */,
 				DACAFE004700000000000000 /* QuranASR.onnx */,
@@ -380,6 +384,8 @@
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				ar,
+				fr,
 				en,
 				Base,
 			);
@@ -406,6 +412,7 @@
 				BADD11006100000000000000 /* WarshCues.tsv in Resources */,
 				DACABF005500000000000000 /* Adhan-LICENSE.txt in Resources */,
 				DACABF005300000000000000 /* PrivacyInfo.xcprivacy in Resources */,
+				ABCDEF000000000000000020 /* Localizable.xcstrings in Resources */,
 				DACABF000B00000000000000 /* Assets.xcassets in Resources */,
 				DACABF003600000000000000 /* Warsh.txt in Resources */,
 				DACABF004700000000000000 /* QuranASR.onnx in Resources */,
@@ -427,6 +434,7 @@
 				DACABF005600000000000000 /* Adhan-LICENSE.txt in Resources */,
 				DACABF006100000000000000 /* WarshCues.tsv in Resources */,
 				DACABF005400000000000000 /* PrivacyInfo.xcprivacy in Resources */,
+				ABCDEF000000000000000021 /* Localizable.xcstrings in Resources */,
 				DACABF001A00000000000000 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -25,6 +25,7 @@ final class ReviewStore: ObservableObject {
     }
 
     func refreshCard() {
+        if loaded { AdaptiveReminders.update(plan) }
         let enabled = UserDefaults.standard.bool(forKey: "review.showCard")
         let focus = UserDefaults.standard.integer(forKey: "review.focus")
         let now = Date()
@@ -34,8 +35,8 @@ final class ReviewStore: ObservableObject {
             let paused = plan.bookmarks[next.id] != nil
             let done = !paused && plan.completed(on: now)
             card = ReviewCard(day: Calendar.current.startOfDay(for: now),
-                              title: done ? "Review complete" : next.range,
-                              detail: done ? "Open Today" : paused ? "Resume · Hizb \(next.hizb)" : next.location,
+                              title: done ? String(localized: "Review complete") : next.range,
+                              detail: done ? String(localized: "Open Today") : paused ? "Resume · Hizb \(next.hizb)" : next.location,
                               firmInHizb: plan.firmInHizb(next.hizb), hizb: next.hizb)
         }
         if SharedStore.shared.setReviewCard(card) {
@@ -247,7 +248,7 @@ private struct ReviewToday: View {
             List {
                 Section {
                     VStack(alignment: .leading, spacing: 14) {
-                        Label(heading(paused: paused, done: done), systemImage: done ? "checkmark.circle" : "book")
+                        Label(LocalizedStringKey(heading(paused: paused, done: done)), systemImage: done ? "checkmark.circle" : "book")
                             .font(.headline).foregroundStyle(.tint)
                         if done {
                             Text("You can stop here. Tomorrow brings one passage, even after a break.")
@@ -264,7 +265,7 @@ private struct ReviewToday: View {
                         NavigationLink {
                             Recitation(passage: next)
                         } label: {
-                            Text(paused ? "Resume" : done ? "Recite another" : "Start reciting")
+                            Text(LocalizedStringKey(paused ? "Resume" : done ? "Recite another" : "Start reciting"))
                                 .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
                         }
                         .primaryRecitationStyle().buttonBorderShape(.capsule)
@@ -374,7 +375,7 @@ private struct SpotCheck: View {
                 }
                 Section {
                     ForEach(Recall.allCases, id: \.self) { grade in
-                        Button(grade.rawValue) {
+                        Button(LocalizedStringKey(grade.rawValue)) {
                             if store.update({ $0.sample(p, grade: grade) }),
                                store.plan.spotsDone.isMultiple(of: 20) { dismiss() }
                         }
@@ -484,7 +485,7 @@ private struct Recitation: View {
             } header: { Text(prayerMode ? "Difficult ayah, if any" : "Resume here or mark a difficult ayah") }
             Section {
                 ForEach(Recall.allCases, id: \.self) { grade in
-                    Button(prayerMode ? grade.prayerLabel : grade.rawValue) {
+                    Button(LocalizedStringKey(prayerMode ? grade.prayerLabel : grade.rawValue)) {
                         if store.update({ $0.grade(passage, grade, at: Date(), difficulty: selectedVerse,
                                                    prayer: prayerMode ? prayer : nil) }) {
                             dismiss()
@@ -511,7 +512,7 @@ private struct QuranMap: View {
                     .font(.subheadline).foregroundStyle(.secondary)
                 HStack {
                     ForEach(Recall.allCases, id: \.self) { grade in
-                        Label(grade.rawValue, systemImage: grade.symbol)
+                        Label(LocalizedStringKey(grade.rawValue), systemImage: grade.symbol)
                             .foregroundStyle(grade.color)
                     }
                 }.font(.caption)
@@ -595,7 +596,7 @@ private struct JuzDetail: View {
                                     if let verse = store.plan.bookmarks[p.id] {
                                         Text("Resume at \(Passage.reference(verse))")
                                     } else if let review = store.plan.reviews[p.id] {
-                                        Label(review.grade.rawValue, systemImage: review.grade.symbol)
+                                        Label(LocalizedStringKey(review.grade.rawValue), systemImage: review.grade.symbol)
                                     } else if let sample = store.plan.samples[p.id] {
                                         Text("Spot check · \(sample.rawValue)")
                                     } else { Text("Unreviewed") }
