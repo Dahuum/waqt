@@ -25,4 +25,4 @@ Carry your review into daily life
 
 Awdah is completely free. No subscriptions, ads or account. Your review history and voice recordings stay on this device. Deleting the app removes them.
 
-The interface is in English. The Quran text is Arabic in the Moroccan Warsh tradition. Text reflows with your chosen size, so line breaks can differ from a printed mushaf.
+Browse widgets in English or Arabic. Search by name or try “countdown” or “مراجعة”. The Quran text is Arabic in the Moroccan Warsh tradition. Text reflows with your chosen size, so line breaks can differ from a printed mushaf.

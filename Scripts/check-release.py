@@ -44,6 +44,7 @@ for target in ["App", "Widgets"]:
         assert info["NSMicrophoneUsageDescription"] and info["NSLocationWhenInUseUsageDescription"]
         assert "salatwidget" in info["CFBundleURLTypes"][0]["CFBundleURLSchemes"]
 for field, limit in {"whats_new": 4000, "name": 30, "subtitle": 30, "description": 4000, "promotional_text": 170, "keywords": 100}.items():
-    value = (root / f"AppStore/en-US/{field}.txt").read_text().strip()
-    assert 0 < len(value.encode() if field == "keywords" else value) <= limit, field
+    for language in ("en-US", "ar-SA"):
+        value = (root / f"AppStore/{language}/{field}.txt").read_text().strip()
+        assert 0 < len(value.encode() if field == "keywords" else value) <= limit, field
 print("Passed icon, model, Quran, font, versions, App Group, privacy and listing checks.")

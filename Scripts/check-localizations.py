@@ -6,7 +6,7 @@ from pathlib import Path
 catalog = json.loads(Path('Resources/Localizable.xcstrings').read_text())
 assert catalog['sourceLanguage'] == 'en'
 strings = catalog['strings']
-assert {'Today', 'Read', 'My Quran', 'Salat', 'Recovery overview', 'My reminders'} <= strings.keys()
+assert {'Today', 'Read', 'My Quran', 'Salat', 'Recovery overview', 'My reminders', 'Quran shortcuts', 'Daily review', 'Finish the ayah'} <= strings.keys()
 for key, record in strings.items():
     for language in ('ar','fr'):
         unit = record['localizations'][language]['stringUnit']

@@ -56,7 +56,7 @@ button:hover{background:#bce8de}.gallery{display:grid;grid-template-columns:repe
 .gallery a{font-size:14px;text-align:center}.gallery img{display:block;width:100%;border:1px solid #dbe5e3;border-radius:9px;margin-bottom:6px}
 @media(max-width:600px){.gallery{grid-template-columns:repeat(2,1fr)}body{padding-top:24px}}
 </style>
-<header><img src="Awdah.png" alt=""><div><h1>Awdah</h1><p>English (U.S.) · Free · iPhone and iPad</p></div></header>
+<header><img src="Awdah.png" alt=""><div><h1>Awdah</h1><p>English (U.S.) · العربية · Free · iPhone and iPad</p></div></header>
 <p>Open <a href="https://appstoreconnect.apple.com/apps">App Store Connect</a> and select the iOS app with bundle ID <strong>com.dahuum.salatwidget</strong>. Use your own account for signing and submission.</p>
 <h2>Store listing</h2>"""
 footer = """<script>
@@ -67,7 +67,10 @@ document.querySelectorAll('button').forEach(button=>button.addEventListener('cli
   setTimeout(()=>button.textContent='Copy',2400)
 }))
 </script></html>"""
-html = header + "".join(field(*item) for item in items)
+html = header + "<h3>English (U.S.)</h3>" + "".join(field(*item) for item in items[:len(fields)])
+html += '<h3 lang="ar" dir="rtl">العربية</h3>'
+html += "".join(field(label, (store / "ar-SA" / f"{key}.txt").read_text().strip()) for label, key in fields)
+html += "<h2>App Review</h2>" + "".join(field(*item) for item in items[len(fields):])
 html += '<h2>Screenshots</h2><p>Choose a capture to download it, or drag the PNGs from the screenshots folder into the matching device section.</p>'
 html += gallery("iPhone") + gallery("iPad") + footer
 

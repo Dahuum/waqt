@@ -142,7 +142,7 @@ struct ReviewWidgetView: View {
         VStack(alignment: .leading, spacing: 5) {
             HStack {
                 Image(systemName: "book")
-                Text("Awdah").font(.caption.bold())
+                Text(verbatim: "Awdah").font(.caption.bold())
                 Spacer()
                 Text("عودة").font(.headline)
             }.foregroundStyle(Color.mint)

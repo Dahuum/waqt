@@ -7446,6 +7446,23 @@
           }
         }
       }
+    },
+    "Quran shortcuts": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختصارات القرآن"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raccourcis du Coran"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

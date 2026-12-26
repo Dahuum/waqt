@@ -149,7 +149,19 @@ struct WidgetGallery: View {
     @State private var category = 0
     @State private var query = ""
     @State private var selection: Selection?
-    @State private var entry = SalatEntry.sample
+    @State private var sample = SalatEntry.sample
+    private var arabic: Bool { locale.language.languageCode?.identifier == "ar" }
+    private var entry: SalatEntry {
+        var result = sample
+        if arabic { result.locationName = "الدار البيضاء" }
+        return result
+    }
+    private var exampleCue: DailyCue? {
+        guard arabic, let cue = Self.sampleCue else { return Self.sampleCue }
+        let surah = Passage.surah(cue.verse)
+        let number = cue.verse - MushafIndex.surahs[surah] + 1
+        return DailyCue(verse: cue.verse, reference: "\(MushafIndex.arabic[surah]) \(number)", opening: cue.opening)
+    }
     @State private var designs = SharedStore.shared.designs
     @AppStorage("widgetGallery.language") private var language = ""
     @Environment(\.locale) private var systemLocale
@@ -363,7 +375,7 @@ struct WidgetGallery: View {
         case .review:
             ReviewWidgetView(card: ReviewCard(day: Date(), title: "Al-Fatiha 1 – Al-Baqara 15",
                 detail: "Juz 1 · Hizb 1", firmInHizb: 5, hizb: 1), previewFamily: family)
-        case .opening: OpeningView(cue: Self.sampleCue, previewFamily: family)
+        case .opening: OpeningView(cue: exampleCue, previewFamily: family)
         case .shortcuts: ShortcutView(previewFamily: family)
         case .minimal: MinimalCardWidgetView(entry: entry, previewFamily: family)
         case .design(let style):

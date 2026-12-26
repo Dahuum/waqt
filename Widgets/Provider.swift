@@ -24,7 +24,7 @@ struct SalatEntry: TimelineEntry {
     /// the next one — both may cross a day boundary.
     let currentPrayer: PrayerTime?
     let nextObligatory: PrayerTime?
-    let locationName: String
+    var locationName: String
     let theme: WidgetTheme
     let lockScreenStyle: LockScreenWidgetStyle
     /// False when we have no cached location yet (prompt the user to open the app).
