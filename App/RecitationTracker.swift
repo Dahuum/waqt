@@ -179,7 +179,12 @@ struct RecitationTracker {
     }
 
     mutating func hear(_ result: RecitationResult) {
-        guard cursor < words.count, !result.keys.isEmpty else { return }
+        guard cursor < words.count else { return }
+        guard !result.keys.isEmpty else {
+            // Silence breaks corroboration. Do not bridge a pause with a stale possible skip.
+            pendingGap = 0
+            return
+        }
         let heard = result.keys
         if result.ends.isEmpty && pendingGap == 0 && !previous.isEmpty {
             // Fall back conservatively when token counts don't line up.

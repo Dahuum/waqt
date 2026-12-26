@@ -177,7 +177,7 @@ struct WidgetGallery: View {
         }.pickerStyle(.segmented)
         let family: WidgetFamily = medium ? .systemMedium : .systemSmall
         let width: CGFloat = medium ? 338 : 158
-        preview("Daily review", width, 158) { ReviewWidgetView(card: nil, previewFamily: family) }
+        preview("Daily review", width, 158) { ReviewWidgetView(card: ReviewCard(day: Date(), title: "Daily review", detail: "Open Today", firmInHizb: 5, hizb: 1), previewFamily: family) }
         preview("Finish the ayah", width, 158) { OpeningView(cue: Self.sampleCue, previewFamily: family) }
         preview("Quran shortcuts · Medium", 338, 158) { ShortcutView(previewFamily: .systemMedium) }
         Picker("Salat size", selection: $salatSize) {

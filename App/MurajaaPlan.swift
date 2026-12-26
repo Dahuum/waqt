@@ -121,6 +121,25 @@ struct MurajaaPlan: Codable {
         reviews[passage.id] = review
     }
 
+    func firmInHizb(_ hizb: Int) -> Int {
+        guard (1...60).contains(hizb) else { return 0 }
+        return ((hizb - 1) * 8 + 1 ... hizb * 8).filter { reviews[$0]?.grade == .firm }.count
+    }
+
+    // Independent of the suggested sitting. Maintenance is optional during recovery.
+    func maintenance(at now: Date, calendar: Calendar = .current, focus: Int = 0) -> [Passage] {
+        let today = calendar.startOfDay(for: now)
+        return Passage.all.filter { p in
+            guard !(1...30).contains(focus) || p.juz == focus,
+                  let review = reviews[p.id], review.grade == .firm,
+                  bookmarks[p.id] == nil else { return false }
+            let days = heard[p.juz] == nil ? 7 : 14
+            guard let due = calendar.date(byAdding: .day, value: days,
+                                          to: calendar.startOfDay(for: review.date)) else { return false }
+            return due <= today
+        }.sorted { (reviews[$0.id]!.date, $0.id) < (reviews[$1.id]!.date, $1.id) }
+    }
+
     func completed(on date: Date, calendar: Calendar = .current) -> Bool {
         reviews.values.contains { calendar.isDate($0.date, inSameDayAs: date) }
     }

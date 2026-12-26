@@ -265,7 +265,8 @@ struct LiveRecitation: View {
             if shown < tracker.cursor && shown < range.upperBound {
                 let backlog = tracker.cursor - shown
                 cadence = min(cadence, RevealTiming.wordDelay(backlog: backlog, reduceMotion: reduce))
-                shown += 1
+                if reduce { shown = min(tracker.cursor, range.upperBound) }
+                else { shown += 1 }
                 if cadence > 0 && shown < range.upperBound {
                     do { try await Task.sleep(nanoseconds: cadence) } catch { return }
                 }
@@ -278,8 +279,12 @@ struct LiveRecitation: View {
                 do {
                     try await Task.sleep(nanoseconds: minimum)
                     // New speech may have arrived while the last word faded in.
-                    if tracker.cursor == shown && hold > minimum {
-                        try await Task.sleep(nanoseconds: hold - minimum)
+                    // End the extra hold as soon as a new match arrives.
+                    var remaining = hold - minimum
+                    while tracker.cursor == shown && remaining > 0 {
+                        let slice = min(remaining, 20_000_000)
+                        try await Task.sleep(nanoseconds: slice)
+                        remaining -= slice
                     }
                 } catch { return }
                 guard !Task.isCancelled else { return }

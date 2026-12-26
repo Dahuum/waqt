@@ -28,6 +28,9 @@ enum LiveChecks {
         var restart = RecitationTracker(corpus: corpus, passage: Passage(id: 1), start: 3)
         let start = restart.cursor
         restart.hear(timed("يوم الدين", at: 20))
+        restart.hear("")
+        restart.hear(timed("يوم الدين", at: 21))
+        precondition(restart.cursor == start && restart.checks.isEmpty)
         restart.resetAudio()
         restart.hear(timed("يوم الدين", at: 0))
         precondition(restart.cursor == start && restart.checks.isEmpty)

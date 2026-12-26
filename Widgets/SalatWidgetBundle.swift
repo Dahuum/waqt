@@ -150,8 +150,20 @@ struct ReviewWidgetView: View {
             Text(card?.title ?? "Daily review")
                 .font(family == .systemSmall ? .headline : .title2.bold())
                 .lineLimit(2).minimumScaleFactor(0.75)
-            Text(card?.detail ?? "Open Today")
+            Text(card?.detail ?? String(localized: "Open Today"))
                 .font(.caption).lineLimit(2).minimumScaleFactor(0.8)
+            if family == .systemMedium, let h = card?.hizb, let count = card?.firmInHizb {
+                Link(destination: URL(string: "awdah://map")!) {
+                    HStack {
+                        Text("Hizb \(h)").font(.caption.bold())
+                        ForEach(0..<8, id: \.self) { i in
+                            Capsule().fill(i < count ? Color.mint : Color.white.opacity(0.24))
+                                .frame(height: 6)
+                        }
+                        Text("\(count)/8").font(.caption.monospacedDigit())
+                    }
+                }.accessibilityLabel("Hizb \(h), \(count) of 8 firm. Open My Quran")
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .foregroundStyle(.white)

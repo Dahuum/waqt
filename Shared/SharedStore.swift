@@ -90,6 +90,8 @@ struct ReviewCard: Codable, Equatable {
     let day: Date
     let title: String
     let detail: String
+    var firmInHizb: Int? = nil
+    var hizb: Int? = nil
 }
 
 extension SharedStore {

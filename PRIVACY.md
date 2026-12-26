@@ -18,7 +18,7 @@ Recording creates a local audio draft for playback. In live practice you can tur
 
 ## Daily review widget
 
-The widget opens Today. If you enable **Show passage on widget**, Awdah shares a dated label with the widget through shared device preferences. It can show a passage reference and position, a resume prompt or a completion message. These details may be visible to anyone who can see your screen. The widget falls back to a shortcut at midnight until Awdah refreshes it. Turning the option off clears the shared label and requests a widget refresh. iOS controls when the displayed widget updates.
+The widget opens Today. If you enable **Show passage on widget**, Awdah shares a dated label with the widget through shared device preferences. It can show a passage reference, position, firm thumn count for that hizb, a resume prompt or a completion message. These details may be visible to anyone who can see your screen. The widget falls back to a shortcut at midnight until Awdah refreshes it. Turning the option off clears the shared label and requests a widget refresh. iOS controls when the displayed widget updates.
 
 ## Salat and widgets
 

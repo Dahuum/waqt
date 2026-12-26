@@ -106,6 +106,14 @@ struct RepeatGroup: Identifiable {
     let total: Int
     var id: Int { hits[0].id * 1000 + hits[0].spans[0].lowerBound }
 
+    var surahs: Set<Int> { Set(hits.map { Passage.surah($0.id) }) }
+
+    func includes(surah: Int?, acrossSurahs: Bool) -> Bool {
+        if !acrossSurahs && surah == nil { return true }
+        let places = surahs
+        return (!acrossSurahs || places.count > 1) && (surah.map { places.contains($0) } ?? true)
+    }
+
     func phrase(in corpus: WarshText) -> String {
         let first = hits[0]
         let words = WarshIndex.words(corpus.text(at: first.id))
@@ -469,6 +477,12 @@ actor WarshLookup {
 
     func groups(_ position: MatchPosition, length: Int, source: Int?) -> [RepeatGroup] {
         index()?.groups(position, length: length, source: source) ?? []
+    }
+
+    func filteredGroups(_ position: MatchPosition, length: Int, source: Int?, surah: Int?, across: Bool) -> [RepeatGroup] {
+        groups(position, length: length, source: source).filter {
+            !Task.isCancelled && $0.includes(surah: surah, acrossSurahs: across)
+        }
     }
 
     func connections(from surah: Int, position: MatchPosition, length: Int) -> [SurahBridge] {

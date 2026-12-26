@@ -398,8 +398,13 @@ final class AccountCenter: ObservableObject {
         run(store) { cloud in
             self.email = self.email.trimmingCharacters(in: .whitespacesAndNewlines)
             let (verifier, hash) = try self.challenge()
+            let previous = AccountSecrets.read(self.linkKey)
             try AccountSecrets.set(verifier, for: self.linkKey)
-            _ = try await cloud.send(.emailLink(self.email, hash))
+            do { _ = try await cloud.send(.emailLink(self.email, hash)) }
+            catch {
+                try AccountSecrets.set(previous, for: self.linkKey)
+                throw error
+            }
             self.sent = true
         }
     }
@@ -583,6 +588,7 @@ struct BackupAccountView: View {
     let cloud: AwdahCloud
     @EnvironmentObject private var store: ReviewStore
     @ObservedObject private var account = AccountCenter.shared
+    @State private var providers: [String: Bool]?
     @State private var confirm: AccountCenter.Action?
     @Environment(\.dismiss) private var dismiss
 
@@ -629,6 +635,12 @@ struct BackupAccountView: View {
             }
         }
         #endif
+        .task {
+            do {
+                let response = try await cloud.send(.providers)
+                providers = try JSONDecoder().decode(AwdahCloud.Providers.self, from: response).external
+            } catch { providers = nil }
+        }
         .navigationTitle("Account")
         .navigationBarTitleDisplayMode(.inline)
         .confirmationDialog("Confirm change", isPresented: Binding(
@@ -649,15 +661,23 @@ struct BackupAccountView: View {
     private var signIn: some View {
         Group {
             Section {
-                Button { account.social(.apple, store: store) } label: {
-                    Label("Continue with Apple", systemImage: "apple.logo")
+                if providers?["apple"] == true {
+                    Button { account.social(.apple, store: store) } label: {
+                        Label("Continue with Apple", systemImage: "apple.logo")
+                    }
                 }
-                Button("Continue with Google") { account.social(.google, store: store) }
+                if providers?["google"] == true {
+                    Button("Continue with Google") { account.social(.google, store: store) }
+                }
                 Button("Continue offline") { dismiss() }
             } footer: {
                 Text("Reading, practice and widgets work without signing in. Signing in does not upload your plan.")
             }
             Section("Sign up or sign in with email") {
+                if cloud.base.host != "127.0.0.1" {
+                    Text("Development access only. Email delivery is limited to project team addresses.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
                 TextField("Email", text: $account.email)
                     .textInputAutocapitalization(.never).keyboardType(.emailAddress)
                     .autocorrectionDisabled().disabled(account.sent)

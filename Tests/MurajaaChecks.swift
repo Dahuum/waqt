@@ -25,6 +25,19 @@ enum MurajaaChecks {
         let today = Date(timeIntervalSince1970: 1_800_000_000)
         let tomorrow = today.addingTimeInterval(86_400)
         let later = today.addingTimeInterval(40 * 86_400)
+        var upkeep = MurajaaPlan()
+        for p in all { upkeep.grade(p, .firm, at: today) }
+        for h in 1...60 { precondition(upkeep.firmInHizb(h) == 8) }
+        upkeep.confirmListener(juz: 1, at: today)
+        let week = Calendar.current.date(byAdding: .day, value: 7, to: today)!
+        precondition(upkeep.maintenance(at: tomorrow).isEmpty)
+        precondition(upkeep.maintenance(at: week).count == 464)
+        precondition(upkeep.maintenance(at: week, focus: 1).isEmpty)
+        precondition(upkeep.maintenance(at: later, focus: 1).count == 16)
+        upkeep.resume(all[0], at: all[0].first)
+        upkeep.grade(all[1], .rusty, at: today)
+        precondition(upkeep.maintenance(at: later).first == all[2])
+        precondition(upkeep.firmInHizb(1) == 7)
         var focusPlan = MurajaaPlan()
         focusPlan.resume(all[4], at: all[4].last)
         for juz in 1...30 {

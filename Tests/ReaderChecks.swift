@@ -32,6 +32,10 @@ enum ReaderChecks {
         precondition(index.occurrences("الرحيم الحمد").first?.spans.first == 3..<5)
         let refrain = index.search("55:11")[0]
         let whole = index.groups(.whole, length: 1)
+        precondition(whole[0].includes(surah: 54, acrossSurahs: false))
+        precondition(!whole[0].includes(surah: 54, acrossSurahs: true))
+        precondition(!whole[0].includes(surah: 0, acrossSurahs: false))
+        precondition(whole.contains { $0.includes(surah: nil, acrossSurahs: true) })
         precondition(whole.count == 90 && whole.reduce(0) { $0 + $1.total } == 252)
         precondition(whole.first?.total == 31 && whole.first?.hits.first?.id == refrain)
         precondition(index.groups(.whole, length: 1, source: refrain).count == 1)

@@ -266,7 +266,9 @@ private struct RepetitionMap: View {
     @State private var position = MatchPosition.whole
     @State private var length = 3
     @State private var groups: [RepeatGroup]?
-    private var key: String { position.rawValue + String(length) }
+    @State private var across = false
+    @State private var surah: Int?
+    private var key: String { position.rawValue + String(length) + ":" + String(surah ?? -1) + ":" + String(across) }
 
     var body: some View {
         List {
@@ -280,6 +282,15 @@ private struct RepetitionMap: View {
                     }
                 }
                 PositionPicker(position: $position)
+                if source == nil {
+                    Picker("Include a surah", selection: $surah) {
+                        Text("All surahs").tag(nil as Int?)
+                        ForEach(MushafIndex.names.indices, id: \.self) { i in
+                            Text("\(i + 1) · \(MushafIndex.names[i])").tag(Optional(i))
+                        }
+                    }
+                }
+                Toggle("Repeated across surahs", isOn: $across)
                 if position != .whole {
                     Picker("Words in a row", selection: $length) {
                         ForEach(1...24, id: \.self) { count in
@@ -288,7 +299,7 @@ private struct RepetitionMap: View {
                     }
                 }
             } footer: {
-                Text("Same letters in at least two ayat. Vowel marks and ayah numbers are ignored. Counts include the selected ayah.")
+                Text("Same letters in at least two ayat. Vowel marks and ayah numbers are ignored. Counts cover the whole Quran, including the selected ayah. A surah filter keeps groups with at least one hit there.")
             }
             if let groups {
                 if groups.isEmpty {
@@ -305,7 +316,7 @@ private struct RepetitionMap: View {
                                             .font(.custom("ScheherazadeNew-Regular", size: 25, relativeTo: .body))
                                             .frame(maxWidth: .infinity, alignment: .trailing)
                                     }
-                                    Text("\(group.total) occurrences · \(group.hits.count) ayat")
+                                    Text("\(group.total) occurrences · \(group.hits.count) ayat · \(group.surahs.count) surahs")
                                         .font(.subheadline).foregroundStyle(.secondary)
                                 }.padding(.vertical, 4)
                             }
@@ -320,7 +331,7 @@ private struct RepetitionMap: View {
         .navigationBarTitleDisplayMode(.inline)
         .task(id: key) {
             groups = nil
-            let found = await WarshLookup.shared.groups(position, length: length, source: source)
+            let found = await WarshLookup.shared.filteredGroups(position, length: length, source: source, surah: surah, across: across)
             if !Task.isCancelled { groups = found }
         }
     }

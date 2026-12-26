@@ -35,7 +35,8 @@ final class ReviewStore: ObservableObject {
             let done = !paused && plan.completed(on: now)
             card = ReviewCard(day: Calendar.current.startOfDay(for: now),
                               title: done ? "Review complete" : next.range,
-                              detail: done ? "Open Today" : paused ? "Resume · Hizb \(next.hizb)" : next.location)
+                              detail: done ? "Open Today" : paused ? "Resume · Hizb \(next.hizb)" : next.location,
+                              firmInHizb: plan.firmInHizb(next.hizb), hizb: next.hizb)
         }
         if SharedStore.shared.setReviewCard(card) {
             WidgetCenter.shared.reloadTimelines(ofKind: ReviewCard.kind)
@@ -288,6 +289,11 @@ private struct ReviewToday: View {
                     }
                 }
                 Section {
+                    NavigationLink {
+                        RecoveryOverview(now: context.date, focus: focus)
+                    } label: {
+                        Label("Recovery overview", systemImage: "chart.bar.fill")
+                    }
                     Picker("Focus", selection: $focus) {
                         Text("All 30 juz").tag(0)
                         ForEach(1...30, id: \.self) { juz in
@@ -300,7 +306,7 @@ private struct ReviewToday: View {
                 } header: {
                     Text("My daily plan")
                 } footer: {
-                    Text("Focus changes suggestions only. Your bookmarks stay saved. The Daily review widget opens Today. Turn on passage details only if you want your review visible on the Home Screen.")
+                    Text("Focus changes suggestions only. Your bookmarks stay saved. The Daily review widget opens Today. Turn on passage details to show your review and hizb progress on the Home Screen.")
                 }
                 Section {
                     if let cloud = AwdahCloud.configured {
@@ -685,5 +691,51 @@ private struct ReviewGuide: View {
                 Link("CC BY 4.0", destination: URL(string: "https://creativecommons.org/licenses/by/4.0/")!)
             }
         }.navigationTitle("How it works")
+    }
+}
+
+
+private struct RecoveryOverview: View {
+    @EnvironmentObject private var store: ReviewStore
+    private var plan: MurajaaPlan { store.plan }
+    let now: Date
+    let focus: Int
+    var body: some View {
+        let firm = plan.reviews.values.filter { $0.grade == .firm }.count
+        List {
+            Section("All 60 hizb") {
+                ProgressView(value: Double(firm), total: 480) {
+                    Text("\(firm) of 480 thumns firm")
+                }.tint(.teal)
+                LabeledContent("Listener confirmations", value: "\(plan.heard.count) / 30")
+            }
+            if let next = plan.maintenance(at: now, focus: focus).first {
+                Section {
+                    NavigationLink { Recitation(passage: next) } label: {
+                        PassageTitle(passage: next)
+                    }
+                } header: { Text("Optional refresher") } footer: {
+                    Text("Revisit one firm passage after a week, or two weeks for a juz heard by your listener. Your focus applies here too.")
+                }
+            }
+            Section("Firm thumns by hizb") {
+                ForEach(1...60, id: \.self) { h in
+                    DisclosureGroup {
+                        ForEach(((h - 1) * 8 + 1)..<(h * 8 + 1), id: \.self) { id in
+                            let p = Passage(id: id)
+                            NavigationLink { Recitation(passage: p) } label: {
+                                VStack(alignment: .leading) {
+                                    Text(p.range)
+                                    Text(LocalizedStringKey(plan.reviews[id]?.grade.rawValue ?? "Unreviewed"))
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                    } label: {
+                        LabeledContent("Hizb \(h)", value: "\(plan.firmInHizb(h)) / 8")
+                    }
+                }
+            }
+        }.navigationTitle("Recovery overview")
     }
 }
