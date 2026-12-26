@@ -21,7 +21,7 @@ struct AllPrayersListWidgetView: View {
                     Image(systemName: pt.prayer.symbolName)
                         .font(.system(size: 9))
                         .frame(width: 12)
-                    Text(pt.prayer.displayName)
+                    Text(LocalizedStringKey(pt.prayer.displayName))
                         .font(.system(size: 11))
                     Spacer(minLength: 2)
                     Text(pt.date, style: .time)

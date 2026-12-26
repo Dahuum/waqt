@@ -29,7 +29,7 @@ struct CountdownCardWidgetView: View {
                 if let next = entry.nextObligatory {
                     HStack(spacing: 3) {
                         Image(systemName: next.prayer.symbolName).font(.caption2)
-                        Text(next.prayer.displayName).font(.headline)
+                        Text(LocalizedStringKey(next.prayer.displayName)).font(.headline)
                     }
                     Text(next.date, style: .time)
                         .font(.subheadline).monospacedDigit()

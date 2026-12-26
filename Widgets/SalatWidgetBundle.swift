@@ -58,7 +58,7 @@ private extension PrayerStyleWidget {
             FixedPrayerView(entry: entry, style: style)
                 .widgetURL(URL(string: "salatwidget://prayers"))
         }
-        .configurationDisplayName(Text(verbatim: style.title))
+        .configurationDisplayName(Text(LocalizedStringKey(style.title)))
         .description("Prayer times for your saved location. This design stays fixed.")
         .supportedFamilies(style.naturalFamily == .circular
                            ? [.accessoryCircular, .systemSmall] : [.accessoryRectangular, .systemMedium])
@@ -147,10 +147,10 @@ struct ReviewWidgetView: View {
                 Text("عودة").font(.headline)
             }.foregroundStyle(Color.mint)
             Spacer(minLength: 2)
-            Text(card?.title ?? String(localized: "Daily review"))
+            Text(LocalizedStringKey(card?.title ?? "Daily review"))
                 .font(family == .systemSmall ? .headline : .title2.bold())
                 .lineLimit(2).minimumScaleFactor(0.75)
-            Text(card?.detail ?? String(localized: "Open Today"))
+            Text(LocalizedStringKey(card?.detail ?? "Open Today"))
                 .font(.caption).lineLimit(2).minimumScaleFactor(0.8)
             if family == .systemMedium, let h = card?.hizb, let count = card?.firmInHizb {
                 Link(destination: URL(string: "awdah://map")!) {

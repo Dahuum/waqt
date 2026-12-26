@@ -16,7 +16,7 @@ struct CurrentAndNextWidgetView: View {
     var body: some View {
         HStack(spacing: 6) {
             column(title: "NOW", prayer: entry.currentPrayer)
-            Image(systemName: "arrow.right")
+            Image(systemName: "arrow.forward")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
             column(title: "NEXT", prayer: entry.nextObligatory)
@@ -25,12 +25,12 @@ struct CurrentAndNextWidgetView: View {
 
     private func column(title: String, prayer: PrayerTime?) -> some View {
         VStack(spacing: 1) {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.system(size: 9, weight: .semibold))
                 .foregroundStyle(.secondary)
             Image(systemName: (prayer?.prayer ?? .fajr).symbolName)
                 .font(.footnote)
-            Text(prayer?.prayer.displayName ?? "—")
+            Text(LocalizedStringKey(prayer?.prayer.displayName ?? "—"))
                 .font(.caption2).fontWeight(.semibold)
                 .minimumScaleFactor(0.7)
             if let prayer {

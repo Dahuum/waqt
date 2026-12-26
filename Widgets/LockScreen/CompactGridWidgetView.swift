@@ -41,7 +41,7 @@ struct CompactGridWidgetView: View {
             Image(systemName: pt.prayer.symbolName)
                 .font(.system(size: current ? 11 : 9))
             VStack(alignment: .leading, spacing: 0) {
-                Text(pt.prayer.abbreviation)
+                Text(LocalizedStringKey(pt.prayer.abbreviation))
                     .font(.system(size: current ? 11 : 9, weight: current ? .bold : .regular))
                 Text(pt.date, style: .time)
                     .font(.system(size: current ? 10 : 8))

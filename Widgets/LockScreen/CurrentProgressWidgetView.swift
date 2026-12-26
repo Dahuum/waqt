@@ -18,7 +18,7 @@ struct CurrentProgressWidgetView: View {
         Gauge(value: entry.windowProgress) {
             EmptyView()
         } currentValueLabel: {
-            Text(currentAbbreviation)
+            Text(LocalizedStringKey(currentAbbreviation))
                 .font(.system(size: 13, weight: .semibold))
                 .minimumScaleFactor(0.5)
         }

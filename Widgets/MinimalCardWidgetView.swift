@@ -56,7 +56,12 @@ struct MinimalCardWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             nextPrayerBlock(nameFont: .headline, timerFont: .title2)
             Spacer(minLength: 0)
-            prayerRow(compact: true)
+            if let next = entry.nextPrayer {
+                HStack(spacing: 5) {
+                    Image(systemName: next.prayer.symbolName)
+                    Text(next.date, style: .time)
+                }.font(.caption.bold()).foregroundStyle(.secondary)
+            }
         }
         .padding(12)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -95,7 +100,7 @@ struct MinimalCardWidgetView: View {
             VStack(spacing: 10) {
                 ForEach(entry.dayTimes) { pt in
                     HStack {
-                        Text(pt.prayer.displayName)
+                        Text(LocalizedStringKey(pt.prayer.displayName))
                             .fontWeight(isNext(pt) ? .semibold : .regular)
                         Spacer()
                         Text(pt.date, style: .time)
@@ -117,7 +122,7 @@ struct MinimalCardWidgetView: View {
             Image(systemName: "moon.stars.fill")
                 .font(.title3)
             VStack(alignment: .leading, spacing: 1) {
-                Text(entry.nextPrayer?.prayer.displayName ?? "—")
+                Text(LocalizedStringKey(entry.nextPrayer?.prayer.displayName ?? "—"))
                     .font(.headline)
                 if let next = entry.nextPrayer {
                     Text(next.date, style: .timer)
@@ -149,12 +154,12 @@ struct MinimalCardWidgetView: View {
     /// "Next: Asr" + a live countdown timer.
     private func nextPrayerBlock(nameFont: Font, timerFont: Font) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(entry.nextPrayer?.prayer.displayName ?? "—")
+            Text(LocalizedStringKey(entry.nextPrayer?.prayer.displayName ?? "—"))
                 .font(nameFont)
                 .fontWeight(.semibold)
             if let next = entry.nextPrayer {
                 Text(next.date, style: .timer)
-                    .font(timerFont)
+                    .font(timerFont).lineLimit(1).minimumScaleFactor(0.6)
                     .monospacedDigit()
                     .foregroundStyle(.primary)
             }
@@ -166,12 +171,13 @@ struct MinimalCardWidgetView: View {
         HStack(spacing: compact ? 4 : 10) {
             ForEach(entry.dayTimes) { pt in
                 VStack(spacing: 1) {
-                    Text(pt.prayer.displayName)
+                    Text(LocalizedStringKey(pt.prayer.displayName))
                         .font(compact ? .system(size: 9) : .caption2)
                     Text(pt.date, style: .time)
                         .font(compact ? .system(size: 9, weight: .medium) : .caption2)
                         .monospacedDigit()
                 }
+                .lineLimit(1).minimumScaleFactor(0.65)
                 .foregroundStyle(isCompleted(pt) ? .tertiary : .primary)
                 .frame(maxWidth: .infinity)
             }

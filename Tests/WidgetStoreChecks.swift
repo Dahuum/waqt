@@ -19,6 +19,13 @@ enum WidgetStoreChecks {
             precondition(index == DailyCue.index(on: date.addingTimeInterval(43200), calendar: civil))
             precondition(cues.indices.contains(index) && seen.insert(index).inserted)
         }
+        let catalog = GalleryItem.all
+        precondition(Set(catalog.map(\.id)).count == 12)
+        precondition(GalleryItem.Size.allCases.map { size in catalog.filter { $0.supports(size) }.count } == [5, 10, 1, 9, 3, 1])
+        precondition(GalleryItem.review.matches("مُرَاجَعَة") && GalleryItem.review.matches("HIFZ"))
+        precondition(GalleryItem.opening.matches("اكمل الاية") && GalleryItem.shortcuts.matches("bookmark"))
+        precondition(!GalleryItem.review.matches("prayer"))
+        precondition(GalleryItem.design(.ringCountdown).matches("عد تنازلي"))
         let styles = LockScreenWidgetStyle.allCases
         precondition(styles.count == 8 && Set(styles.map(\.widgetKind)).count == 8)
         precondition(Set(styles.map(\.title)).count == 8)

@@ -88,7 +88,7 @@ struct PrayerHomeCard: View {
                 Spacer(minLength: 0)
                 if let next = entry.nextObligatory {
                     HStack(spacing: 4) {
-                        Text(next.prayer.displayName)
+                        Text(LocalizedStringKey(next.prayer.displayName))
                         Text(next.date, style: .time)
                     }.font(.caption.bold()).lineLimit(1).minimumScaleFactor(0.75)
                 }

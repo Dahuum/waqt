@@ -29,7 +29,7 @@ struct PrayerWaveWidgetView: View {
         HStack(spacing: 4) {
             Image(systemName: (entry.nextObligatory?.prayer ?? .fajr).symbolName)
                 .font(.system(size: 10))
-            Text(entry.nextObligatory?.prayer.displayName ?? "—")
+            Text(LocalizedStringKey(entry.nextObligatory?.prayer.displayName ?? "—"))
                 .font(.caption2).fontWeight(.semibold)
             Spacer(minLength: 2)
             if let next = entry.nextObligatory {
