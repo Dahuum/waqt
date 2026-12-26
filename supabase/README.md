@@ -41,7 +41,7 @@ Use supabase/schemas for local schema changes. Keep the resulting migration alon
 
 ## Hosted development setup
 
-The hosted callback and six-digit, ten-minute OTP settings are applied. The scoped settings are recorded in `supabase/hosted/config.jsonc`. Use this file as the staging workspace’s supabase/config.jsonc when previewing hosted auth changes. Keep local templates out of hosted pushes until custom SMTP is configured. Default emails use links and are limited to project team addresses. The delete-account function is active with gateway JWT verification. Anonymous POST returned 401. Signed-in deletion and email delivery still require hosted testing.
+The hosted callback and six-digit, ten-minute OTP settings are applied. The scoped settings are recorded in `supabase/hosted/config.jsonc`. Use this file as the staging workspace’s supabase/config.jsonc when previewing hosted auth changes. Keep local templates out of hosted pushes until custom SMTP is configured. Default emails use links and are limited to project team addresses. The delete-account function is active with gateway JWT verification. Anonymous POST returned 401. Signed-in deletion passed the two-user hosted integration test. Public email delivery still requires a configured mail provider and testing.
 
 The project has private tables for display names and progress. The temporary todos migration holds one fixed, publicly readable title for the simulator test. Anonymous access is revoked on both private tables. User deletion cascades to both. The app never receives the database password or an administrative key.
 

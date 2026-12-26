@@ -219,6 +219,6 @@ Read → Compare ayat offers two examples and manual references. Save difficult 
 
 ### Review reminders on iPhone
 
-Open **Today → My reminders**. Each schedule starts off. Choose the days, time, sound and optional message, then tap **Save**. A weekly listener reminder is a personal prompt. It sends nothing to your listener. Reminders repeat on the selected days even after you complete a review.
+Open **Today → My reminders**. Each schedule starts off. Choose the days, time, sound and optional message, then tap **Save**. A weekly listener reminder is a personal prompt. It sends nothing to your listener. By default, reminders repeat on the selected days. **Skip completed reviews** gives the Quran review schedule a rolling 21-day window and omits today after grading. Opening Awdah refreshes the window. The evening and listener schedules continue to repeat independently.
 
 For device testing, start with location disabled. Send a ten-second test and lock the phone. Check the message, repeat with details hidden, then save a schedule a few minutes ahead. Reopen Salat and change prayer alerts. Confirm the saved reminder still arrives once. Change its time and check the old time no longer fires. Finally disable all three schedules and verify prayer alerts remain. Check the Settings shortcut with notification permission denied.

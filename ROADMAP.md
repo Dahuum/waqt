@@ -27,3 +27,13 @@ Obtain licensed reciter audio and timings. Test synchronization at split thumns.
 - **After prayer.** Provide a shortcut to voluntary reflection. Keep the phone out of salah and leave prayer history inside the app.
 
 The [Warsh concordance](RETRIEVAL.md) documents offline word indexing, counting rules and comparison and practice tools. Keep all search and similarity features deterministic and local.
+
+## December 2026 device test pass
+
+- Today → Recovery overview. Expand hizb 1 and 60, open a thumn, grade it and return. Confirm the number of firm thumns updates. Check one optional refresher at seven days or fourteen days for a heard juz. These intervals are product defaults for trial.
+- Read → Repeated wording. Compare Al-Rahman with and without the cross-surah option. The familiar whole-ayah refrain occurs 31 times within this surah in the pinned index. The cross-surah filter excludes that group. Surah selection filters groups and preserves Quran-wide counts.
+- Daily review. With sharing off, verify the medium widget has no personal progress. Enable sharing, tap the progress bar to open My Quran and tap the body to open Today. Disable sharing and check refresh.
+- My reminders. Try Skip completed reviews before the scheduled time. Grade a passage, then check today’s review alert is omitted. Confirm the evening schedule is unaffected. Try a weekday change and location denial.
+- Live recitation. Try a pause after an uncertain word, Reduce Motion, and a burst spanning two ayat. Verify against the mushaf with a reader. Record actual latency on hardware before making speed claims.
+- Test Arabic and French with enlarged text and VoiceOver. Check long surah names, counts, dates, permission prompts, custom reminder text, plural forms, RTL controls and Arabic text order. The interface catalog does not alter the verified Quran source.
+- Keep public account rollout gated on verified email delivery, Apple and Google credentials, device sync checks and review of privacy disclosures.
