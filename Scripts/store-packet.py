@@ -72,13 +72,22 @@ html += '<h3 lang="ar" dir="rtl">العربية</h3>'
 html += "".join(field(label, (store / "ar-SA" / f"{key}.txt").read_text().strip()) for label, key in fields)
 html += "<h2>App Review</h2>" + "".join(field(*item) for item in items[len(fields):])
 html += '<h2>Screenshots</h2><p>Choose a capture to download it, or drag the PNGs from the screenshots folder into the matching device section.</p>'
-html += gallery("iPhone") + gallery("iPad") + footer
+html += gallery("iPhone") + gallery("iPad")
+arabic = sorted((store / "ar-SA/screenshots").glob("*.png"))
+html += '<h3 lang="ar" dir="rtl">معرض الأدوات على iPhone</h3><div class="gallery">'
+for image in arabic:
+    url = "ar-SA/" + escape(image.name, quote=True)
+    html += f'<a href="{url}" download><img src="{url}" alt="{escape(image.stem)}"></a>'
+html += "</div>" + footer
 
 icon = repo / "Resources/Assets.xcassets/AppIcon.appiconset/Awdah.png"
 (out / "index.html").write_text(html)
 shutil.copyfile(icon, out / icon.name)
 (out / "screenshots").mkdir(exist_ok=True)
 files = [out / "index.html", out / icon.name]
+(out / "ar-SA").mkdir(exist_ok=True)
+for image in arabic:
+    files.append(Path(shutil.copy(image, out / "ar-SA")))
 for image in sorted(shots.glob("*.png")):
     files.append(Path(shutil.copy(image, out / "screenshots")))
 with ZipFile(out.parent / "Awdah-AppStore.zip", "w", compression=ZIP_DEFLATED) as packet:
