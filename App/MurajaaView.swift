@@ -363,6 +363,11 @@ private struct ReviewToday: View {
         }
         .navigationTitle("Awdah")
         .toolbar {
+            ToolbarItem(placement: .navigationBarLeading) {
+                NavigationLink { WidgetGallery() } label: {
+                    Label("Widgets", systemImage: "square.grid.2x2")
+                }
+            }
             ToolbarItem(placement: .navigationBarTrailing) {
                 NavigationLink { ReviewGuide() } label: {
                     Label("How it works", systemImage: "info.circle")

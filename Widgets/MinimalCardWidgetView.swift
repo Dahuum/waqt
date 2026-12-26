@@ -56,6 +56,14 @@ struct MinimalCardWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             nextPrayerBlock(nameFont: .headline, timerFont: .title2)
             Spacer(minLength: 0)
+            HStack(spacing: 4) {
+                ForEach(entry.dayTimes) { time in
+                    Capsule()
+                        .fill(isNext(time) ? Color.teal : Color.secondary.opacity(isCompleted(time) ? 0.35 : 0.14))
+                        .frame(height: 5)
+                }
+            }.accessibilityHidden(true)
+            Spacer(minLength: 0)
             if let next = entry.nextPrayer {
                 HStack(spacing: 5) {
                     Image(systemName: next.prayer.symbolName)

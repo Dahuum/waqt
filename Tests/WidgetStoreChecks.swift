@@ -24,6 +24,7 @@ enum WidgetStoreChecks {
         precondition(GalleryItem.Size.allCases.map { size in catalog.filter { $0.supports(size) }.count } == [5, 10, 1, 9, 3, 1])
         precondition(GalleryItem.review.matches("مُرَاجَعَة") && GalleryItem.review.matches("HIFZ"))
         precondition(GalleryItem.opening.matches("اكمل الاية") && GalleryItem.shortcuts.matches("bookmark"))
+        precondition(GalleryItem.review.matches("المراجعة") && GalleryItem.minimal.matches("مواقيت الصلاة"))
         precondition(!GalleryItem.review.matches("prayer"))
         precondition(GalleryItem.design(.ringCountdown).matches("عد تنازلي"))
         let styles = LockScreenWidgetStyle.allCases

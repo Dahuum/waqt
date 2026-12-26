@@ -85,6 +85,8 @@ struct PrayerHomeCard: View {
                 Spacer(minLength: 0)
                 PrayerDesign(entry: entry, style: style)
                     .frame(maxWidth: 245, maxHeight: 76)
+                    .environment(\.colorScheme, .dark)
+                    .tint(.mint)
                 Spacer(minLength: 0)
                 if let next = entry.nextObligatory {
                     HStack(spacing: 4) {
@@ -98,6 +100,9 @@ struct PrayerHomeCard: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        #if !AWDAH_WIDGET
+        .padding(15)
+        #endif
         .foregroundStyle(.white)
         .widgetBackground(Color(red: 0.04, green: 0.19, blue: 0.21))
     }

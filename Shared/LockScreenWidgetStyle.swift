@@ -157,6 +157,8 @@ enum GalleryItem: Hashable, Identifiable {
         let category = quran ? "quran coran warsh قرآن ورش مصحف" :
             "salat salah prayer prière صلاة صلوات فجر ظهر عصر مغرب عشاء fajr dhuhr asr maghrib isha"
         let text = normalize(name + " " + terms + " " + category)
-        return normalize(query).split(whereSeparator: \.isWhitespace).allSatisfy { text.contains($0) }
+        return normalize(query).split(whereSeparator: \.isWhitespace).allSatisfy { term in
+            text.contains(term) || (term.hasPrefix("ال") && term.count > 3 && text.contains(term.dropFirst(2)))
+        }
     }
 }
