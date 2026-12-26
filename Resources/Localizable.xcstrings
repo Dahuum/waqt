@@ -6596,6 +6596,57 @@
           }
         }
       }
+    },
+    "Surah, Arabic words or 2:1": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سورة أو كلمات عربية أو 2:1"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sourate, mots arabes ou 2:1"
+          }
+        }
+      }
+    },
+    "Page number": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رقم الصفحة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numéro de page"
+          }
+        }
+      }
+    },
+    "%lld ayat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدد الآيات %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld versets"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
