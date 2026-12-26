@@ -355,7 +355,7 @@ private struct PassageTitle: View {
             Text(MushafIndex.arabic[Passage.surah(passage.first)])
                 .font(.largeTitle).frame(maxWidth: .infinity, alignment: .trailing)
             Text(passage.range).font(.title2.bold())
-            Text(passage.location).font(.subheadline).foregroundStyle(.secondary)
+            Text("Juz \(passage.juz) · Hizb \(passage.hizb) · Thumn \(passage.position)").font(.subheadline).foregroundStyle(.secondary)
             if passage.startsMidAyah { Text("Begin at the thumn mark inside the first ayah.").font(.callout) }
             if passage.endsMidAyah { Text("Stop at the thumn mark inside the last ayah.").font(.callout) }
         }

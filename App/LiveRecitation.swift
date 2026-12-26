@@ -213,7 +213,7 @@ struct LiveRecitation: View {
                         .animation(reduce ? nil : .easeOut(duration: 0.18), value: audio.recording)
                 }
                 .disabled(audio.requesting)
-                .accessibilityLabel(audio.recording ? "Stop listening" : "Start listening")
+                .accessibilityLabel(LocalizedStringKey(audio.recording ? "Stop listening" : "Start listening"))
                 Spacer()
                 Button { tracker.hint() } label: {
                     Image(systemName: "lightbulb").frame(width: 48, height: 48)
@@ -223,7 +223,7 @@ struct LiveRecitation: View {
                 .accessibilityLabel("Reveal next word")
             }
             .frame(maxWidth: 350)
-            Text(footer)
+            Text(LocalizedStringKey(footer))
                 .font(.footnote).multilineTextAlignment(.center).foregroundStyle(.secondary)
                 .lineLimit(2, reservesSpace: true)
         }

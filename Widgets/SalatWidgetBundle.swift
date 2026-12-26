@@ -328,7 +328,7 @@ struct ShortcutView: View {
         Link(destination: URL(string: "awdah://" + host)!) {
             VStack(spacing: 8) {
                 Image(systemName: icon).font(.title2).foregroundStyle(.teal).widgetAccentable()
-                Text(label).font(.caption.weight(.medium)).lineLimit(1).minimumScaleFactor(0.75)
+                Text(LocalizedStringKey(label)).font(.caption.weight(.medium)).lineLimit(1).minimumScaleFactor(0.75)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(.teal.opacity(0.09), in: RoundedRectangle(cornerRadius: 15))

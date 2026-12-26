@@ -2125,6 +2125,4477 @@
           }
         }
       }
+    },
+    "Automatic sync": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المزامنة التلقائية"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisation automatique"
+          }
+        }
+      }
+    },
+    "Change email or resend": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيير البريد أو إعادة الإرسال"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier l’adresse ou renvoyer"
+          }
+        }
+      }
+    },
+    "Check connection": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختبار الاتصال"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier la connexion"
+          }
+        }
+      }
+    },
+    "Confirm change": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تأكيد التغيير"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmer la modification"
+          }
+        }
+      }
+    },
+    "Connecting…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ الاتصال…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion…"
+          }
+        }
+      }
+    },
+    "Delete online backup": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف النسخة الاحتياطية عبر الإنترنت"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer la sauvegarde en ligne"
+          }
+        }
+      }
+    },
+    "Development access only. Email delivery is limited to project team addresses.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للتطوير فقط. يقتصر إرسال البريد على عناوين فريق المشروع."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès de développement réservé aux adresses de l’équipe du projet."
+          }
+        }
+      }
+    },
+    "Display name": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسم المعروض"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom affiché"
+          }
+        }
+      }
+    },
+    "No online backup": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد نسخة احتياطية عبر الإنترنت"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune sauvegarde en ligne"
+          }
+        }
+      }
+    },
+    "Open the link on this device or enter the code from your email.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح الرابط على هذا الجهاز أو أدخل الرمز الوارد في البريد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez le lien sur cet appareil ou saisissez le code reçu par e-mail."
+          }
+        }
+      }
+    },
+    "Permanently delete your account, profile and online backup? Your local progress stays here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد حذف حسابك وملفك ونسختك الاحتياطية نهائيًا؟ يبقى تقدمك على هذا الجهاز."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer définitivement le compte, le profil et la sauvegarde en ligne ? Votre progression locale restera ici."
+          }
+        }
+      }
+    },
+    "Permanently remove the online backup and stop sync? Local progress stays here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد حذف النسخة الاحتياطية عبر الإنترنت نهائيًا وإيقاف المزامنة؟ يبقى تقدمك المحلي."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer définitivement la sauvegarde en ligne et arrêter la synchronisation ? Votre progression locale sera conservée."
+          }
+        }
+      }
+    },
+    "Progress": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقدم"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progression"
+          }
+        }
+      }
+    },
+    "Reading, practice and widgets work without signing in. Signing in does not upload your plan.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكنك القراءة والتدرب واستخدام الأدوات دون تسجيل الدخول. تسجيل الدخول لا يرفع خطتك."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La lecture, les exercices et les widgets fonctionnent sans connexion au compte. La connexion ne transfère pas votre programme."
+          }
+        }
+      }
+    },
+    "Recover previous device progress": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استعادة التقدم السابق للجهاز"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rétablir la progression locale précédente"
+          }
+        }
+      }
+    },
+    "Refresh online copy": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحديث النسخة عبر الإنترنت"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualiser la copie en ligne"
+          }
+        }
+      }
+    },
+    "Replace any online backup with the current plan on this device?": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد استبدال النسخة عبر الإنترنت بخطة هذا الجهاز؟"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplacer la sauvegarde en ligne par le programme de cet appareil ?"
+          }
+        }
+      }
+    },
+    "Restore online copy": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استعادة النسخة عبر الإنترنت"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer la copie en ligne"
+          }
+        }
+      }
+    },
+    "Save display name": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ الاسم المعروض"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer le nom affiché"
+          }
+        }
+      }
+    },
+    "Saving sends review grades, dates, listener confirmations, bookmarks and check positions to Supabase. Project administrators can read them. Recordings, location, prayer journal and practice pairs stay on this device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يرسل الحفظ تقييمات المراجعة والتواريخ وتأكيدات التسميع والعلامات ومواضع الاختبار إلى Supabase. يمكن لمسؤولي المشروع قراءتها. تبقى التسجيلات والموقع وسجل الصلاة وأزواج التدريب على جهازك."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sauvegarde envoie les notes, dates, validations, signets et positions de contrôle à Supabase. Les administrateurs du projet peuvent les lire. Les enregistrements, la localisation, le journal de prière et les paires de travail restent sur cet appareil."
+          }
+        }
+      }
+    },
+    "Signing out keeps progress on this device. Anyone using this device can view it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبقى التقدم على الجهاز بعد تسجيل الخروج. يمكن لكل من يستخدم الجهاز الاطلاع عليه."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après déconnexion, la progression reste visible aux personnes utilisant cet appareil."
+          }
+        }
+      }
+    },
+    "Sync checks for changes after edits and when Awdah becomes active. If both copies change it pauses for your decision.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتحقق المزامنة من التغييرات بعد التعديل وعند فتح عودة. إذا تغيرت النسختان تتوقف حتى تختار."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La synchronisation vérifie les changements après modification et au retour dans Awdah. Si les deux copies ont changé, elle attend votre choix."
+          }
+        }
+      }
+    },
+    "This creates an account if needed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيُنشأ حساب عند الحاجة."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un compte sera créé si nécessaire."
+          }
+        }
+      }
+    },
+    "This replaces local review progress and bookmarks. A recovery copy will be kept.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيُستبدل تقدم المراجعة والعلامات المحفوظة على الجهاز مع الاحتفاظ بنسخة للاسترجاع."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La progression locale et les signets seront remplacés. Une copie de secours sera conservée."
+          }
+        }
+      }
+    },
+    "This uploads the plan on this device, replacing any current online backup. Later changes sync when Awdah is active. If you want the online copy, restore it first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستُرفع خطة الجهاز بدل النسخة عبر الإنترنت. تتم المزامنة لاحقًا عند استخدام عودة. إن أردت النسخة عبر الإنترنت فاستعدها أولًا."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le programme local remplacera la sauvegarde en ligne. Les modifications seront synchronisées quand Awdah sera active. Pour garder la copie en ligne, restaurez-la d’abord."
+          }
+        }
+      }
+    },
+    "Verify code": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقق من الرمز"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier le code"
+          }
+        }
+      }
+    },
+    "Base letters": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحروف الأساسية"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lettres de base"
+          }
+        }
+      }
+    },
+    "Check your recitation": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقّق من تلاوتك"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier la récitation"
+          }
+        }
+      }
+    },
+    "Choose a different first ayah": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر آية أولى مختلفة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changer le premier verset"
+          }
+        }
+      }
+    },
+    "Choose two different references in Moroccan Warsh numbering.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر موضعين مختلفين حسب ترقيم المصحف المغربي برواية ورش."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez deux références distinctes selon la numérotation marocaine Warsh."
+          }
+        }
+      }
+    },
+    "Compare": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقارنة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparer"
+          }
+        }
+      }
+    },
+    "Compare by reference": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقارنة بالمرجع"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparer par référence"
+          }
+        }
+      }
+    },
+    "Compare these ayat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قارن بين الآيات"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparer ces versets"
+          }
+        }
+      }
+    },
+    "Each bar counts distinct sequences shared with the selected surah. Repeating a sequence many times still counts once.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض كل شريط عدد العبارات المختلفة المشتركة مع السورة المحددة. تُحسب العبارة المتكررة مرة واحدة."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque barre compte les séquences distinctes communes avec la sourate choisie. Une séquence répétée compte une seule fois."
+          }
+        }
+      }
+    },
+    "Enter surah and ayah numbers separated by a colon. Arabic digits work too.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل رقم السورة والآية وبينهما نقطتان. يمكنك استخدام الأرقام العربية أيضًا."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Séparez les numéros de sourate et de verset par deux points. Les chiffres arabes orientaux sont acceptés."
+          }
+        }
+      }
+    },
+    "Explore": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استكشاف"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explorer"
+          }
+        }
+      }
+    },
+    "First ayah": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الآية الأولى"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premier verset"
+          }
+        }
+      }
+    },
+    "First reference, e.g. 4:43": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المرجع الأول مثل 4:43"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Première référence, ex. 4:43"
+          }
+        }
+      }
+    },
+    "I mixed them up · save for practice": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التبس عليّ الموضعان · حفظ للتدريب"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je les ai confondus · enregistrer"
+          }
+        }
+      }
+    },
+    "Include marks": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تضمين علامات الضبط"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclure les signes"
+          }
+        }
+      }
+    },
+    "Mapping shared wording…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ حصر الألفاظ المشتركة…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche des formulations communes…"
+          }
+        }
+      }
+    },
+    "My practice pairs": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أزواج التدريب"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mes paires de travail"
+          }
+        }
+      }
+    },
+    "No other surah shares wording at this length. Try fewer words.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تشترك سورة أخرى في عبارة بهذا الطول. جرّب كلمات أقل."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune autre sourate ne partage de séquence de cette longueur. Essayez moins de mots."
+          }
+        }
+      }
+    },
+    "Practice": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تدريب"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entraînement"
+          }
+        }
+      }
+    },
+    "Practice from memory": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تدرّب من حفظك"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S’entraîner de mémoire"
+          }
+        }
+      }
+    },
+    "Practice pair": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تدرّب على الموضعين"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Travailler la paire"
+          }
+        }
+      }
+    },
+    "Practice the other ayah": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تدرّب على الآية الأخرى"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Travailler l’autre verset"
+          }
+        }
+      }
+    },
+    "Recite from these words to the end of the ayah.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتل من هذه الكلمات إلى آخر الآية."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récitez à partir de ces mots jusqu’à la fin du verset."
+          }
+        }
+      }
+    },
+    "Recite the ayah from its beginning, then check your wording.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتل الآية من أولها ثم تحقّق من الألفاظ."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récitez le verset depuis le début puis vérifiez les mots."
+          }
+        }
+      }
+    },
+    "Remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer"
+          }
+        }
+      }
+    },
+    "Reveal and check": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار وتحقق"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher et vérifier"
+          }
+        }
+      }
+    },
+    "Same ayah, different continuation": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الآية نفسها وتتمة مختلفة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Même verset, suite différente"
+          }
+        }
+      }
+    },
+    "Same opening, different ending": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بداية واحدة ونهاية مختلفة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Même début, fin différente"
+          }
+        }
+      }
+    },
+    "Saved in My practice pairs": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الحفظ في أزواج التدريب"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistré dans mes paires de travail"
+          }
+        }
+      }
+    },
+    "Second reference, e.g. 5:7": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المرجع الثاني مثل 5:7"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deuxième référence, ex. 5:7"
+          }
+        }
+      }
+    },
+    "Shared wording": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الألفاظ المشتركة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formulations communes"
+          }
+        }
+      }
+    },
+    "Surah": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السورة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sourate"
+          }
+        }
+      }
+    },
+    "Surah connections": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الروابط بين السور"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liens entre sourates"
+          }
+        }
+      }
+    },
+    "The Warsh text couldn’t be loaded.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر تحميل نص ورش."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de charger le texte Warsh."
+          }
+        }
+      }
+    },
+    "This exercise never changes your thumn grade or listener confirmations.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يغيّر هذا التمرين تقييم الثمن أو تأكيدات التسميع."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet exercice ne modifie ni votre évaluation ni les validations d’écoute."
+          }
+        }
+      }
+    },
+    "This is the last ayah of the surah.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه آخر آية من السورة."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernier verset de la sourate."
+          }
+        }
+      }
+    },
+    "Try again": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حاول مجددًا"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réessayer"
+          }
+        }
+      }
+    },
+    "What comes next in this surah? It may end here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ماذا يأتي بعد ذلك في هذه السورة؟ قد تنتهي هنا."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quelle est la suite dans cette sourate ? Elle se termine peut-être ici."
+          }
+        }
+      }
+    },
+    "Finding your location…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ تحديد موقعك…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Localisation…"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح الإعدادات"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les réglages"
+          }
+        }
+      }
+    },
+    "Voice practice": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التدريب الصوتي"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entraînement vocal"
+          }
+        }
+      }
+    },
+    "Asr": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العصر"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asr"
+          }
+        }
+      }
+    },
+    "Calculation Method": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طريقة الحساب"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Méthode de calcul"
+          }
+        }
+      }
+    },
+    "Choose Lock Screen designs": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر تصاميم شاشة القفل"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir les modèles de l’écran verrouillé"
+          }
+        }
+      }
+    },
+    "Custom Angles": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زوايا مخصصة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angles personnalisés"
+          }
+        }
+      }
+    },
+    "Dhuhr": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الظهر"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dhuhr"
+          }
+        }
+      }
+    },
+    "Fajr": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفجر"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fajr"
+          }
+        }
+      }
+    },
+    "Hanafi Asr": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العصر حسب المذهب الحنفي"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asr hanafite"
+          }
+        }
+      }
+    },
+    "Home Screen": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشاشة الرئيسية"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écran d’accueil"
+          }
+        }
+      }
+    },
+    "Isha": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العشاء"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icha"
+          }
+        }
+      }
+    },
+    "Large": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كبير"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grand"
+          }
+        }
+      }
+    },
+    "Lock Screen": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شاشة القفل"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écran verrouillé"
+          }
+        }
+      }
+    },
+    "Maghrib": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المغرب"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maghrib"
+          }
+        }
+      }
+    },
+    "Manual Offsets": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل الأوقات يدويًا"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Décalages manuels"
+          }
+        }
+      }
+    },
+    "Medium": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوسط"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyen"
+          }
+        }
+      }
+    },
+    "Method": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الطريقة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Méthode"
+          }
+        }
+      }
+    },
+    "Minutes added to (or subtracted from) each computed time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دقائق تضاف إلى كل وقت محسوب أو تُطرح منه."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutes ajoutées ou retirées à chaque horaire calculé."
+          }
+        }
+      }
+    },
+    "Original Salat widget": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أداة الصلاة الأصلية"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widget de prière d’origine"
+          }
+        }
+      }
+    },
+    "Quran widget size": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حجم أداة القرآن"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taille du widget Coran"
+          }
+        }
+      }
+    },
+    "Salat size": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حجم أداة الصلاة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taille du widget de prière"
+          }
+        }
+      }
+    },
+    "Sample data · Prayer times are illustrative. iOS controls size and tint.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مثال توضيحي لأوقات الصلاة. يتحكم النظام في الحجم واللون."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exemple d’horaires fictifs. iOS gère la taille et la teinte."
+          }
+        }
+      }
+    },
+    "Screen": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشاشة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écran"
+          }
+        }
+      }
+    },
+    "Select a preview for each size of the original Salat widget. Add named designs from the iOS gallery to keep different styles together.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر مظهرًا لكل حجم من أداة الصلاة الأصلية. أضف تصاميم مستقلة من معرض النظام للجمع بينها."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un aperçu par taille du widget d’origine. Ajoutez des modèles nommés depuis la galerie iOS pour combiner les styles."
+          }
+        }
+      }
+    },
+    "Small": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صغير"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Petit"
+          }
+        }
+      }
+    },
+    "Tap a prayer card to use it for that size. Named widgets stay independent.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط بطاقة الصلاة لتطبيقها على هذا الحجم. الأدوات المستقلة لا تتأثر."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez une carte pour cette taille. Les widgets nommés restent indépendants."
+          }
+        }
+      }
+    },
+    "Tap a prayer preview to set the original Salat widget for that shape. Named widgets stay independent.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط معاينة الصلاة لتعيين شكل الأداة الأصلية. الأدوات المستقلة لا تتأثر."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez un aperçu pour régler cette forme du widget d’origine. Les widgets nommés restent indépendants."
+          }
+        }
+      }
+    },
+    "The original Salat widget follows its matching style in Salat settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتبع أداة الصلاة الأصلية التصميم المحدد في إعدادات الصلاة."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le widget d’origine suit le style choisi dans les réglages de prière."
+          }
+        }
+      }
+    },
+    "Twilight angles in degrees below the horizon. Morocco (Habous) uses fixed angles of 19° and 17°.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زوايا الشفق بالدرجات تحت الأفق. تعتمد طريقة الأوقاف المغربية زاويتين ثابتتين 19° و17°."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angles crépusculaires sous l’horizon. La méthode marocaine des Habous utilise 19° et 17°."
+          }
+        }
+      }
+    },
+    "Widgets": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأدوات"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widgets"
+          }
+        }
+      }
+    },
+    "With a location and notification access, Salat schedules alerts with the system sound for five days. Reopen Salat to refresh them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بإذن الموقع والإشعارات، تُجدول تنبيهات الصلاة بصوت النظام لخمسة أيام. افتح الصلاة لتجديدها."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec la localisation et les notifications autorisées, les alertes sont programmées pour cinq jours avec le son système. Rouvrez Prière pour les renouveler."
+          }
+        }
+      }
+    },
+    "°": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "°"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "°"
+          }
+        }
+      }
+    },
+    "All matches": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل النتائج"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les résultats"
+          }
+        }
+      }
+    },
+    "Bookmark · ": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "علامة · "
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signet · "
+          }
+        }
+      }
+    },
+    "Choose two ayat to compare": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر آيتين للمقارنة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir deux versets à comparer"
+          }
+        }
+      }
+    },
+    "Clear selection": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح التحديد"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer la sélection"
+          }
+        }
+      }
+    },
+    "Compare both ayat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مقارنة الآيتين"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparer les deux versets"
+          }
+        }
+      }
+    },
+    "Comparing ayat…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ مقارنة الآيات…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparaison des versets…"
+          }
+        }
+      }
+    },
+    "Consecutive · 3+": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متتالية · 3 فأكثر"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consécutifs · 3 ou plus"
+          }
+        }
+      }
+    },
+    "Counts whole words with the same letters. Vowel marks and elongation marks are ignored.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُحسب الكلمات الكاملة المتطابقة الحروف دون الحركات وعلامات المد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compte les mots entiers de mêmes lettres, sans signes de vocalisation ni d’allongement."
+          }
+        }
+      }
+    },
+    "Enter a page number from 3 to 640.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل رقم صفحة من 3 إلى 640."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez un numéro de page de 3 à 640."
+          }
+        }
+      }
+    },
+    "Enter one letter sequence. Counts overlapping matches and highlights each containing word. Marks are ignored.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل سلسلة حروف واحدة. تُحسب النتائج المتداخلة وتُبرز الكلمات التي تحتويها دون اعتبار علامات الضبط."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez une suite de lettres. Les occurrences superposées sont comptées et les mots correspondants surlignés. Les signes sont ignorés."
+          }
+        }
+      }
+    },
+    "Explore repeats in this ayah": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تكرار الألفاظ في هذه الآية"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explorer les répétitions de ce verset"
+          }
+        }
+      }
+    },
+    "Find a phrase": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البحث عن عبارة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chercher une expression"
+          }
+        }
+      }
+    },
+    "Find shared wording for ": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابحث عن الألفاظ المشتركة مع "
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chercher les formulations communes avec "
+          }
+        }
+      }
+    },
+    "Finding occurrences…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ البحث عن المواضع…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche des occurrences…"
+          }
+        }
+      }
+    },
+    "Finding repeated wording…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ البحث عن الألفاظ المتكررة…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche des répétitions…"
+          }
+        }
+      }
+    },
+    "Flexible": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرن"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Souple"
+          }
+        }
+      }
+    },
+    "Group by": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجميع حسب"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regrouper par"
+          }
+        }
+      }
+    },
+    "Groups some spelling variants. Across-ayah matches appear separately under Anywhere.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجمع بعض اختلافات الرسم. تظهر النتائج الممتدة بين آيات منفصلة ضمن «أي موضع»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regroupe certaines variantes orthographiques. Les résultats à cheval sur plusieurs versets sont séparés dans « Partout »."
+          }
+        }
+      }
+    },
+    "Hide revealed ayat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إخفاء الآيات المكشوفة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer les versets révélés"
+          }
+        }
+      }
+    },
+    "Inside word": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "داخل الكلمة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans un mot"
+          }
+        }
+      }
+    },
+    "Matching ayat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الآيات المطابقة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versets correspondants"
+          }
+        }
+      }
+    },
+    "Moroccan Warsh · ورش عن نافع": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المصحف المغربي · ورش عن نافع"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warsh marocain · ورش عن نافع"
+          }
+        }
+      }
+    },
+    "Mushaf pages": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صفحات المصحف"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pages du moushaf"
+          }
+        }
+      }
+    },
+    "Mushaf.ma pages 3–640. Complete ayat are grouped by page and reflow to fit your screen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صفحات Mushaf.ma من 3 إلى 640. تُجمع الآيات الكاملة حسب الصفحة وتُعرض بما يناسب شاشتك."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pages 3 à 640 de Mushaf.ma. Les versets entiers sont regroupés par page et adaptés à votre écran."
+          }
+        }
+      }
+    },
+    "No match. Try an Arabic phrase, a surah name or a Warsh reference like 2:1.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا نتائج. جرّب عبارة عربية أو اسم سورة أو مرجعًا بترقيم ورش مثل 2:1."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun résultat. Essayez une expression arabe, un nom de sourate ou une référence Warsh comme 2:1."
+          }
+        }
+      }
+    },
+    "No matches at this position.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا نتائج في هذا الموضع."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun résultat à cette position."
+          }
+        }
+      }
+    },
+    "No other ayah shares a phrase of this length.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تشترك آية أخرى في عبارة بهذا الطول."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun autre verset ne partage une expression de cette longueur."
+          }
+        }
+      }
+    },
+    "No repeats here. Try a shorter phrase or another match type.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تكرار هنا. جرّب عبارة أقصر أو نوع مطابقة آخر."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune répétition. Essayez une expression plus courte ou une autre correspondance."
+          }
+        }
+      }
+    },
+    "Other ayat · ": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آيات أخرى · "
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres versets · "
+          }
+        }
+      }
+    },
+    "Quran": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القرآن"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coran"
+          }
+        }
+      }
+    },
+    "Recitation mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وضع التلاوة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode récitation"
+          }
+        }
+      }
+    },
+    "Recite, then tap an ayah to check it. Tap again to hide it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتل ثم اضغط الآية للتحقق. اضغط مجددًا لإخفائها."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récitez puis touchez un verset pour vérifier. Touchez-le à nouveau pour le masquer."
+          }
+        }
+      }
+    },
+    "Reveal ayah": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار الآية"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Révéler le verset"
+          }
+        }
+      }
+    },
+    "Same base letters, ignoring marks. Counts include this ayah if it matches.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحروف الأساسية نفسها دون علامات الضبط. يشمل العدد هذه الآية إن طابقت."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mêmes lettres de base, sans les signes. Ce verset est compté s’il correspond."
+          }
+        }
+      }
+    },
+    "Same letters": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحروف نفسها"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mêmes lettres"
+          }
+        }
+      }
+    },
+    "Search words from this ayah": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابحث عن كلمات من هذه الآية"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chercher des mots de ce verset"
+          }
+        }
+      }
+    },
+    "Searching offline…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بحث دون اتصال…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche hors ligne…"
+          }
+        }
+      }
+    },
+    "Show": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher"
+          }
+        }
+      }
+    },
+    "Spelling": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرسم"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orthographe"
+          }
+        }
+      }
+    },
+    "Text size": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حجم النص"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taille du texte"
+          }
+        }
+      }
+    },
+    "The Warsh text couldn’t be loaded. Please use your printed mushaf.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر تحميل نص ورش. استخدم مصحفك المطبوع."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de charger le texte Warsh. Utilisez votre moushaf imprimé."
+          }
+        }
+      }
+    },
+    "Thumns are numbered 1–480. Each match is counted where its first word appears.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأثمان مرقمة من 1 إلى 480. تُحسب كل مطابقة في موضع كلمتها الأولى."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les huitièmes vont de 1 à 480. Chaque résultat est compté à son premier mot."
+          }
+        }
+      }
+    },
+    "Awdah keeps your first and most recent saved attempts for each thumn. A draft stays here until you keep or discard it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتفظ عودة بأول وآخر محاولة محفوظة لكل ثمن. تبقى المسودة حتى تحفظها أو تحذفها."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Awdah conserve le premier et le dernier essai enregistrés de chaque huitième. Le brouillon reste jusqu’à validation ou suppression."
+          }
+        }
+      }
+    },
+    "Couldn’t load your recordings. Try again after unlocking your device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر تحميل التسجيلات. حاول بعد فتح قفل الجهاز."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chargement impossible. Réessayez après déverrouillage."
+          }
+        }
+      }
+    },
+    "Delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer"
+          }
+        }
+      }
+    },
+    "Keep this attempt": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ هذه المحاولة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder cet essai"
+          }
+        }
+      }
+    },
+    "Listen": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استماع"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écouter"
+          }
+        }
+      }
+    },
+    "Listen back": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استمع مجددًا"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réécouter"
+          }
+        }
+      }
+    },
+    "Microphone level": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستوى الميكروفون"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveau du micro"
+          }
+        }
+      }
+    },
+    "No recordings for this thumn.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تسجيلات لهذا الثمن."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun enregistrement pour ce huitième."
+          }
+        }
+      }
+    },
+    "Open a thumn, choose Practice with hidden ayat, then tap Record. Your attempts will appear here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح ثمنًا واختر التدريب مع إخفاء الآيات ثم اضغط تسجيل. ستظهر محاولاتك هنا."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez un huitième, masquez les versets puis touchez Enregistrer. Vos essais apparaîtront ici."
+          }
+        }
+      }
+    },
+    "Permanently delete this attempt?": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد حذف هذه المحاولة نهائيًا؟"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer définitivement cet essai ?"
+          }
+        }
+      }
+    },
+    "Playback position": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موضع التشغيل"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position de lecture"
+          }
+        }
+      }
+    },
+    "Replace latest": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استبدال الأخيرة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplacer le dernier"
+          }
+        }
+      }
+    },
+    "Replace the latest saved attempt? Your first will stay.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تستبدل آخر محاولة محفوظة؟ ستبقى الأولى."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplacer le dernier essai enregistré ? Le premier sera conservé."
+          }
+        }
+      }
+    },
+    "Review new attempt": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "راجع المحاولة الجديدة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoir le nouvel essai"
+          }
+        }
+      }
+    },
+    "Stop": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter"
+          }
+        }
+      }
+    },
+    "This recording is incomplete or unavailable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا التسجيل غير مكتمل أو غير متاح."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement incomplet ou indisponible."
+          }
+        }
+      }
+    },
+    "Your recordings stay on this device and are excluded from backups. Deleting Awdah removes them. Recording never changes your grade or listener status.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبقى التسجيلات على الجهاز ولا تُنسخ احتياطيًا. حذف عودة يزيلها. لا يغيّر التسجيل تقييمك أو حالة التسميع."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos enregistrements restent sur cet appareil, hors sauvegardes. Supprimer Awdah les efface. Enregistrer ne modifie ni les notes ni les validations d’écoute."
+          }
+        }
+      }
+    },
+    "Contact support": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التواصل مع الدعم"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contacter l’assistance"
+          }
+        }
+      }
+    },
+    "Copy the address below and write to us from any email service.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انسخ العنوان أدناه وراسلنا من أي خدمة بريد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiez l’adresse ci-dessous et écrivez-nous depuis votre messagerie."
+          }
+        }
+      }
+    },
+    "Couldn’t open your email app": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر فتح تطبيق البريد"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’ouvrir la messagerie"
+          }
+        }
+      }
+    },
+    "Never share passwords, recordings, or personal details in public reports.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تشارك كلمات المرور أو التسجيلات أو المعلومات الشخصية في البلاغات العامة."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne publiez jamais de mots de passe, d’enregistrements ou de données personnelles dans les signalements publics."
+          }
+        }
+      }
+    },
+    "Prefer webmail?": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تفضّل البريد عبر المتصفح؟"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plutôt une messagerie web ?"
+          }
+        }
+      }
+    },
+    "Privacy and support": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخصوصية والدعم"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confidentialité et assistance"
+          }
+        }
+      }
+    },
+    "Topic": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموضوع"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sujet"
+          }
+        }
+      }
+    },
+    "Voice practice and review history stay on this device and are excluded from backups. Deleting the app removes both. Salat uses Apple’s geocoding service to look up your city.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبقى التدريبات الصوتية وسجل المراجعة على الجهاز خارج النسخ الاحتياطية. حذف التطبيق يزيلهما. تستخدم الصلاة خدمة Apple لتحديد مدينتك."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les exercices vocaux et l’historique de révision restent sur l’appareil hors sauvegardes. Supprimer l’app les efface. Prière utilise le géocodage Apple pour identifier votre ville."
+          }
+        }
+      }
+    },
+    "Write email": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كتابة رسالة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrire un e-mail"
+          }
+        }
+      }
+    },
+    "Your email app opens with the address and subject filled in. You choose what to send. Awdah attaches nothing.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفتح تطبيق البريد بالعنوان والموضوع. أنت تختار ما ترسله. لا يرفق عودة أي ملفات."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre messagerie s’ouvre avec l’adresse et le sujet. Vous choisissez le contenu. Awdah ne joint aucun fichier."
+          }
+        }
+      }
+    },
+    "A check helps pick your next review. Only a full thumn counts toward your juz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يساعد الاختبار في اختيار المراجعة التالية. لا يُحسب من الجزء إلا ثمن كامل."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le test oriente la prochaine révision. Seul un huitième complet compte dans le juz."
+          }
+        }
+      }
+    },
+    "Ayah": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الآية"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verset"
+          }
+        }
+      }
+    },
+    "Begin at the thumn mark inside the first ayah.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابدأ من علامة الثمن داخل الآية الأولى."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencez au repère du huitième dans le premier verset."
+          }
+        }
+      }
+    },
+    "Check in the reader": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقّق في المصحف"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier dans le lecteur"
+          }
+        }
+      }
+    },
+    "Choose…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir…"
+          }
+        }
+      }
+    },
+    "Days 1–3 · Try 20 quick checks a day, one per hizb across the Quran. You can also go straight to the passage you know best.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأيام 1–3 · جرّب 20 اختبارًا سريعًا يوميًا، موضعًا من كل حزب. يمكنك أيضًا البدء بما تتقنه."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jours 1 à 3 · Essayez 20 tests rapides par jour, un par hizb. Vous pouvez aussi commencer par le passage le mieux connu."
+          }
+        }
+      }
+    },
+    "Days 4–14 · Try one thumn each day. Pause at any ayah. Rusty passages come first. Missed days add nothing to tomorrow.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأيام 4–14 · جرّب ثمنًا يوميًا وتوقف عند أي آية. الأولوية لما يحتاج إلى تثبيت. لا تتراكم الأيام الفائتة."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jours 4 à 14 · Essayez un huitième par jour. Arrêtez-vous à tout verset. Priorité aux passages à consolider. Les jours manqués ne s’accumulent pas."
+          }
+        }
+      }
+    },
+    "Each row has two hizb. Each dot is one thumn. Faded marks are spot checks. Green checks mean a listener heard the full juz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل صف حزبان وكل نقطة ثمن. العلامات الباهتة اختبارات سريعة. العلامة الخضراء تعني تسميع الجزء كاملًا."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux hizb par ligne et un huitième par point. Les marques pâles sont des tests. Une coche verte indique que le juz entier a été entendu."
+          }
+        }
+      }
+    },
+    "Each week · Recite to a friend, family member or teacher. A listener’s confirmation stays in your history even if you revisit a difficult section later.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل أسبوع · سمّع لصديق أو قريب أو معلم. يبقى تأكيد التسميع في سجلك حتى إذا راجعت مقطعًا صعبًا لاحقًا."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque semaine · Récitez à un proche ou un enseignant. La validation reste dans l’historique même si vous reprenez un passage difficile."
+          }
+        }
+      }
+    },
+    "Heard": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم التسميع"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écouté"
+          }
+        }
+      }
+    },
+    "Heard by a listener": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم التسميع لشخص آخر"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récité devant quelqu’un"
+          }
+        }
+      }
+    },
+    "How did that spot feel?": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كيف وجدت هذا الموضع؟"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment était cet extrait ?"
+          }
+        }
+      }
+    },
+    "Log a full thumn after prayer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل ثمنًا كاملًا بعد الصلاة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consigner un huitième après la prière"
+          }
+        }
+      }
+    },
+    "Moroccan Warsh": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ورش بالمصحف المغربي"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warsh marocain"
+          }
+        }
+      }
+    },
+    "Needs more review": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتاج إلى مزيد من المراجعة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À revoir"
+          }
+        }
+      }
+    },
+    "Once a week, recite to someone you trust. Mark any difficult thumn together. When the full juz is ready, hand them your phone to confirm.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سمّع أسبوعيًا لمن تثق به. حدّدا الأثمان الصعبة معًا. عند إتمام الجزء ناوله الهاتف للتأكيد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque semaine, récitez à une personne de confiance. Repérez ensemble les difficultés. Confiez-lui le téléphone pour valider le juz entier."
+          }
+        }
+      }
+    },
+    "Once you mark a thumn firm, you can log how it went here after prayer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعد إتقان الثمن يمكنك تسجيل نتيجة تلاوته هنا بعد الصلاة."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une fois le huitième maîtrisé, notez ici votre ressenti après la prière."
+          }
+        }
+      }
+    },
+    "Pass to your listener": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ناول الهاتف لمن سمعك"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passer le téléphone à la personne qui écoute"
+          }
+        }
+      }
+    },
+    "Powered by sherpa-onnx and ONNX Runtime.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعمل باستخدام sherpa-onnx وONNX Runtime."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilise sherpa-onnx et ONNX Runtime."
+          }
+        }
+      }
+    },
+    "Prayer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصلاة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prière"
+          }
+        }
+      }
+    },
+    "Recite from the start of this thumn for a few ayat, then check your mushaf.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتل بضع آيات من أول الثمن ثم راجع مصحفك."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récitez quelques versets depuis le début du huitième puis vérifiez dans le moushaf."
+          }
+        }
+      }
+    },
+    "Recognition runs on your device. Tap the bulb for a hint. Check gold words against your mushaf. Tracking may miss a word or mishear a correct recitation. Only you and your listener grade your hifz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعمل التعرف على جهازك. اضغط المصباح للتلميح. راجع الكلمات الذهبية في مصحفك. قد يفوت النظام كلمة أو يخطئ في سماع التلاوة الصحيحة. تقييم الحفظ لك ولمن يسمعك."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La reconnaissance fonctionne sur l’appareil. Touchez l’ampoule pour un indice. Vérifiez les mots dorés dans le moushaf. Le suivi peut manquer un mot ou mal interpréter une récitation correcte. Seuls vous et la personne qui écoute évaluez votre mémorisation."
+          }
+        }
+      }
+    },
+    "Retry opening plan": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعد فتح الخطة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réessayer d’ouvrir le programme"
+          }
+        }
+      }
+    },
+    "Review plan": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطة المراجعة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programme de révision"
+          }
+        }
+      }
+    },
+    "Scheherazade New © 1994–2026 SIL Global. SIL Open Font License 1.1.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scheherazade New © 1994–2026 SIL Global. SIL Open Font License 1.1."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scheherazade New © 1994–2026 SIL Global. SIL Open Font License 1.1."
+          }
+        }
+      }
+    },
+    "Stop at the thumn mark inside the last ayah.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توقف عند علامة الثمن داخل الآية الأخيرة."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêtez-vous au repère du huitième dans le dernier verset."
+          }
+        }
+      }
+    },
+    "Tap to retry. Mark the full thumn Firm to clear these reminders.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط للمحاولة مجددًا. قيّم الثمن كاملًا بمتقن لمسح هذه التذكيرات."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez pour réessayer. Marquez le huitième entier comme maîtrisé pour effacer ces rappels."
+          }
+        }
+      }
+    },
+    "Try from memory, then tap to check. Mark Firm once you can recite the whole thumn cleanly.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حاول من حفظك ثم اضغط للتحقق. اختر متقنًا حين تتلو الثمن كاملًا دون تعثر."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récitez de mémoire puis touchez pour vérifier. Choisissez Maîtrisé quand vous récitez tout le huitième sans hésitation."
+          }
+        }
+      }
+    },
+    "Verse text preserved, with names, page references and thumn boundaries adapted from the Moroccan Muhammadi dataset v1.0.0, © 2026 Noureddine El-Ahmadi. This reader reflows the text. Check against your printed copy.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حُفظ نص الآيات، واقتُبست الأسماء وإحالات الصفحات وحدود الأثمان من بيانات المصحف المحمدي المغربي v1.0.0، © 2026 Noureddine El-Ahmadi. يتكيّف النص مع الشاشة. راجع مصحفك المطبوع."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte des versets conservé. Noms, pages et limites adaptés des données du moushaf Mohammadi marocain v1.0.0, © 2026 Noureddine El-Ahmadi. La mise en page s’adapte à l’écran. Vérifiez sur votre exemplaire imprimé."
+          }
+        }
+      }
+    },
+    "Yes, I heard the full juz": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نعم، سمعت الجزء كاملًا"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oui, j’ai entendu le juz entier"
+          }
+        }
+      }
+    },
+    "Your first two weeks": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أول أسبوعين"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les deux premières semaines"
+          }
+        }
+      }
+    },
+    "You’ve checked all 60 hizb.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختبرت الأحزاب الستين كلها."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez testé les 60 hizb."
+          }
+        }
+      }
+    },
+    "Ayah in Quran": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ترتيب الآية في القرآن"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verset dans le Coran"
+          }
+        }
+      }
+    },
+    "Ayat containing it": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الآيات التي تحتويه"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versets le contenant"
+          }
+        }
+      }
+    },
+    "Counting letters offline…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ عدّ الحروف دون اتصال…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comptage hors ligne des lettres…"
+          }
+        }
+      }
+    },
+    "Counts written base letters in the Moroccan Warsh text. Hamza forms stay distinct. Shadda, dagger alif and other marks are preserved separately.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُحسب الحروف الأساسية المكتوبة في المصحف المغربي برواية ورش. تتميز صور الهمزة وتُحفظ الشدة والألف الخنجرية وغيرها من العلامات منفصلة."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compte les lettres de base écrites du texte Warsh marocain. Les formes de hamza restent distinctes. La shadda, l’alif suscrit et les autres signes sont conservés séparément."
+          }
+        }
+      }
+    },
+    "Enter a number within this edition’s range.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل رقمًا ضمن نطاق هذه الطبعة."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez un numéro dans les limites de cette édition."
+          }
+        }
+      }
+    },
+    "Expand a word to see each base letter with its following signs in source order.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وسّع الكلمة لعرض كل حرف أساسي مع العلامات التي تليه بترتيب المصدر."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dépliez un mot pour voir chaque lettre de base et les signes qui la suivent dans l’ordre de la source."
+          }
+        }
+      }
+    },
+    "Find by": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابحث حسب"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chercher par"
+          }
+        }
+      }
+    },
+    "Find by letter or word number": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البحث برقم الحرف أو الكلمة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chercher par numéro de lettre ou de mot"
+          }
+        }
+      }
+    },
+    "Find by number": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البحث بالرقم"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chercher par numéro"
+          }
+        }
+      }
+    },
+    "Frequency": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التكرار"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fréquence"
+          }
+        }
+      }
+    },
+    "In ayah": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في الآية"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans le verset"
+          }
+        }
+      }
+    },
+    "In surah": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في السورة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans la sourate"
+          }
+        }
+      }
+    },
+    "Letter": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحرف"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lettre"
+          }
+        }
+      }
+    },
+    "Letter forms · ": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صور الحرف · "
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formes de la lettre · "
+          }
+        }
+      }
+    },
+    "Letter · ": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحرف · "
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lettre · "
+          }
+        }
+      }
+    },
+    "Number from the beginning": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرقم من البداية"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numéro depuis le début"
+          }
+        }
+      }
+    },
+    "Occurrences": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المواضع"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Occurrences"
+          }
+        }
+      }
+    },
+    "Occurrences by ayah": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المواضع حسب الآية"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Occurrences par verset"
+          }
+        }
+      }
+    },
+    "Open in reader": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح في القارئ"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir dans le lecteur"
+          }
+        }
+      }
+    },
+    "Order": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الترتيب"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordre"
+          }
+        }
+      }
+    },
+    "Page": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصفحة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page"
+          }
+        }
+      }
+    },
+    "Position": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموضع"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position"
+          }
+        }
+      }
+    },
+    "Position in word": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموضع في الكلمة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position dans le mot"
+          }
+        }
+      }
+    },
+    "See every word and mark": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض كل الكلمات والعلامات"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir tous les mots et signes"
+          }
+        }
+      }
+    },
+    "The bundled text could not be opened.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر فتح النص المضمّن."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’ouvrir le texte intégré."
+          }
+        }
+      }
+    },
+    "Word": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكلمة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mot"
+          }
+        }
+      }
+    },
+    "Words": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكلمات"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mots"
+          }
+        }
+      }
+    },
+    "Words containing it": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكلمات التي تحتويه"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mots le contenant"
+          }
+        }
+      }
+    },
+    "Written letters": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحروف المكتوبة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lettres écrites"
+          }
+        }
+      }
+    },
+    "Close live recitation": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إغلاق التلاوة المباشرة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer la récitation en direct"
+          }
+        }
+      }
+    },
+    "Recitation options": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خيارات التلاوة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options de récitation"
+          }
+        }
+      }
+    },
+    "Repeat ayah": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة الآية"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Répéter le verset"
+          }
+        }
+      }
+    },
+    "Tap an ayah to try it again. The recognizer can mishear you.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط الآية للمحاولة مجددًا. قد يخطئ النظام في سماعك."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez un verset pour réessayer. La reconnaissance peut se tromper."
+          }
+        }
+      }
+    },
+    "Thumn position": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموضع في الثمن"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position dans le huitième"
+          }
+        }
+      }
+    },
+    "Awdah · Salat": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عودة · الصلاة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Awdah · Prière"
+          }
+        }
+      }
+    },
+    "Next prayer, a live countdown, and today's times.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصلاة القادمة والعد التنازلي ومواقيت اليوم."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prochaine prière, compte à rebours et horaires du jour."
+          }
+        }
+      }
+    },
+    "Open Awdah": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح عودة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Awdah"
+          }
+        }
+      }
+    },
+    "to set your location": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لتحديد موقعك"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pour régler la localisation"
+          }
+        }
+      }
+    },
+    "Awdah · Daily review": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عودة · المراجعة اليومية"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Awdah · Révision quotidienne"
+          }
+        }
+      }
+    },
+    "Awdah · Finish the ayah": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عودة · أكمل الآية"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Awdah · Complétez le verset"
+          }
+        }
+      }
+    },
+    "Awdah · Quran shortcuts": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عودة · اختصارات القرآن"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Awdah · Raccourcis du Coran"
+          }
+        }
+      }
+    },
+    "Awdah · عودة": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عودة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Awdah · عودة"
+          }
+        }
+      }
+    },
+    "Finish the ayah": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكمل الآية"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complétez le verset"
+          }
+        }
+      }
+    },
+    "Open Quran": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح القرآن"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir le Coran"
+          }
+        }
+      }
+    },
+    "Open Today. Show your passage only if you choose to in Awdah.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح صفحة اليوم. لا يظهر المقطع إلا إذا اخترت ذلك في عودة."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez Aujourd’hui. Le passage apparaît uniquement si vous l’autorisez dans Awdah."
+          }
+        }
+      }
+    },
+    "Prayer times for your saved location. This design stays fixed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مواقيت الصلاة لموقعك المحفوظ. يبقى التصميم ثابتًا."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horaires de prière du lieu enregistré. Le modèle reste fixe."
+          }
+        }
+      }
+    },
+    "Recite from two opening words. Tap to check the ayah in Moroccan Warsh.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكمل من أول كلمتين. اضغط للتحقق في المصحف المغربي برواية ورش."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récitez à partir des deux premiers mots. Touchez pour vérifier dans le Warsh marocain."
+          }
+        }
+      }
+    },
+    "Resume Quran": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متابعة القرآن"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre le Coran"
+          }
+        }
+      }
+    },
+    "Resume reading": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متابعة القراءة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre la lecture"
+          }
+        }
+      }
+    },
+    "Resume reading from your bookmark. The Home Screen version also opens Today and My Quran.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تابع من علامتك. تتيح أداة الشاشة الرئيسية أيضًا فتح اليوم وقرآني."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprenez depuis le signet. Le widget d’accueil ouvre également Aujourd’hui et Mon Coran."
+          }
+        }
+      }
+    },
+    "عودة": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عودة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عودة"
+          }
+        }
+      }
+    },
+    "Quick check · %lld of 60": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختبار سريع · %lld من 60"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test rapide · %lld sur 60"
+          }
+        }
+      }
+    },
+    "Juz %lld · %lld/16 firm": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجزء %lld · المتقن %lld/16"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juz %lld · %lld/16 maîtrisés"
+          }
+        }
+      }
+    },
+    "Juz %lld · Hizb %lld · Thumn %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجزء %lld · الحزب %lld · الثمن %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juz %lld · Hizb %lld · Huitième %lld"
+          }
+        }
+      }
+    },
+    "Juz %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجزء %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juz %lld"
+          }
+        }
+      }
+    },
+    "Resume at %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تابع من %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre à %@"
+          }
+        }
+      }
+    },
+    "Give %@ another try. Then recite the whole thumn.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جرّب %@ مجددًا ثم اتل الثمن كاملًا."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réessayez %@ puis récitez tout le huitième."
+          }
+        }
+      }
+    },
+    "Practice from %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تدرّب من %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S’entraîner à partir de %@"
+          }
+        }
+      }
+    },
+    "Waiting for microphone access…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في انتظار إذن الميكروفون…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente de l’accès au micro…"
+          }
+        }
+      }
+    },
+    "Your draft is safe. Tap the mic to practice without saving.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسودتك محفوظة. اضغط الميكروفون للتدريب دون حفظ."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brouillon conservé. Touchez le micro pour vous entraîner sans enregistrer."
+          }
+        }
+      }
+    },
+    "Tap the mic to begin · On device · 10 min limit": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط الميكروفون للبدء · على جهازك · 10 دقائق كحد أقصى"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez le micro · Sur l’appareil · 10 min maximum"
+          }
+        }
+      }
+    },
+    "Gold words are hints or possible gaps. Check them yourself.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكلمات الذهبية تلميحات أو مواضع تردد محتملة. تحقّق منها."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les mots dorés sont des indices ou des oublis possibles. Vérifiez-les."
+          }
+        }
+      }
+    },
+    "Tap the bulb for a word · Check uncertain matches": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط المصباح لكشف كلمة · تحقّق من الكلمات غير المؤكدة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez l’ampoule pour un mot · Vérifiez les incertitudes"
+          }
+        }
+      }
+    },
+    "Stop listening": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف الاستماع"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter l’écoute"
+          }
+        }
+      }
+    },
+    "Start listening": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدء الاستماع"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencer l’écoute"
+          }
+        }
+      }
+    },
+    "Bookmark": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "علامة القراءة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signet"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
