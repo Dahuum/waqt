@@ -222,3 +222,17 @@ Read → Compare ayat offers two examples and manual references. Save difficult 
 Open **Today → My reminders**. Each schedule starts off. Choose the days, time, sound and optional message, then tap **Save**. A weekly listener reminder is a personal prompt. It sends nothing to your listener. By default, reminders repeat on the selected days. **Skip completed reviews** gives the Quran review schedule a rolling 21-day window and omits today after grading. Opening Awdah refreshes the window. The evening and listener schedules continue to repeat independently.
 
 For device testing, start with location disabled. Send a ten-second test and lock the phone. Check the message, repeat with details hidden, then save a schedule a few minutes ahead. Reopen Salat and change prayer alerts. Confirm the saved reminder still arrives once. Change its time and check the old time no longer fires. Finally disable all three schedules and verify prayer alerts remain. Check the Settings shortcut with notification permission denied.
+
+### Interacting with review alerts
+
+Press and hold a scheduled review alert on the Lock Screen. Choose **Open Awdah** or **Remind me in 15 minutes**. Tapping the alert itself also opens the app. The ten-second preview only checks appearance and delivery. Save a schedule to test the actions.
+
+| Saved reminder | Where it opens |
+| --- | --- |
+| Quran review | The passage selected by the current plan, including an unfinished review in your focus |
+| Evening recall | The most recently graded passage today within your current focus, falling back to the next suggested review |
+| Weekly listener | The list of juz for listener review |
+
+Each reminder type can have one pending snooze. Saving a schedule clears snoozes and delivered review notifications. When **Skip completed reviews** is on, grading also clears a pending Quran review snooze. Neither opening an alert nor postponing it starts the microphone, assigns a grade or sends a message.
+
+**Today → Recovery overview → Last seven days** counts distinct thumns whose latest grade falls within today and the previous six calendar days. Prayer grades count. The firm count is the subset currently marked Firm. Listener confirmations count distinct juz with a confirmation in the same window. These are current plan totals, not a session log.
