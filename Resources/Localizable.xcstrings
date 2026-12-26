@@ -6647,6 +6647,91 @@
           }
         }
       }
+    },
+    "Last seven days": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر سبعة أيام"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sept derniers jours"
+          }
+        }
+      }
+    },
+    "Distinct thumns reviewed": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأثمان المراجعة دون تكرار"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huitièmes distincts révisés"
+          }
+        }
+      }
+    },
+    "Now firm": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتقن منها الآن"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actuellement maîtrisés"
+          }
+        }
+      }
+    },
+    "Remind me in 15 minutes": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ذكّرني بعد 15 دقيقة"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Me rappeler dans 15 minutes"
+          }
+        }
+      }
+    },
+    "Press and hold a saved reminder to open Awdah or get another alert in 15 minutes. Saving a new schedule clears postponed alerts.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط مطولًا على تذكير محفوظ لفتح عودة أو تأجيله 15 دقيقة. حفظ جدول جديد يلغي التنبيهات المؤجلة."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenez un rappel enregistré pour ouvrir Awdah ou le reporter de 15 minutes. Enregistrer un nouvel horaire annule les reports."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

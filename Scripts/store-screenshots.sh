@@ -34,7 +34,7 @@ print(max((d for d in models if wanted in d["name"]),key=lambda d:d["minRuntimeV
     ready="$(xcrun simctl get_app_container "$device" "$bundle" data)/tmp/awdah-ready"
     pages=(08-Widgets 09-LockWidgets)
     if [[ "${4:-}" == account ]]; then
-        pages=(00-Account ar-Today fr-Today ar-Library fr-Library)
+        pages=(00-Account ar-Today fr-Today ar-Library fr-Library 10-ReviewAlert 11-ListenerAlert)
     elif [[ "${4:-}" != true ]]; then
         pages+=(01-Today 02-Library 03-Reader 04-Map 05-Live 06-Compare 07-Letters)
     fi

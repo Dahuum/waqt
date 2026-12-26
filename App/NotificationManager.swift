@@ -106,8 +106,9 @@ private struct ReviewReminder: Codable, Identifiable, Equatable {
         }
     }
 
-    func request(day: Int?, discreet: Bool) -> UNNotificationRequest {
+    func request(day: Int?, discreet: Bool, preview: Bool = false) -> UNNotificationRequest {
         let content = UNMutableNotificationContent()
+        if !preview { content.categoryIdentifier = "awdah." + id }
         content.title = discreet ? "Awdah" : NSLocalizedString(title, comment: "")
         content.body = discreet ? String(localized: "Your reminder is ready.") : bodyText
         if audible { content.sound = .default }
@@ -133,6 +134,9 @@ enum AdaptiveReminders {
               let data = defaults.data(forKey: "review.reminders.v1"),
               let items = try? JSONDecoder().decode([ReviewReminder].self, from: data),
               let review = items.first(where: { $0.id == "review" && $0.enabled }) else { return }
+        if plan.completed(on: Date()) {
+            UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["review.snooze.review"])
+        }
         refresh?.cancel()
         refresh = Task {
             do {
@@ -191,6 +195,10 @@ struct ReviewReminders: View {
             } footer: {
                 Text("These reminders work offline without location. Hidden reminders say “Your reminder is ready.” Prayer alerts are separate in Salat settings.")
             }
+            Section {
+                Text("Press and hold a saved reminder to open Awdah or get another alert in 15 minutes. Saving a new schedule clears postponed alerts.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
             ForEach($items) { $item in
                 ReminderEditor(item: $item, discreet: privateDraft) {
                     Task { await apply(preview: item) }
@@ -233,7 +241,7 @@ struct ReviewReminders: View {
         }
         do {
             if let preview {
-                try await center.add(preview.request(day: nil, discreet: privateDraft))
+                try await center.add(preview.request(day: nil, discreet: privateDraft, preview: true))
                 status = "Lock your phone now to see a test in 10 seconds. Your schedule hasn’t changed."
                 return
             }
@@ -255,6 +263,8 @@ struct ReviewReminders: View {
                 for old in previous where old.identifier != "review.preview" { try? await center.add(old) }
                 throw error
             }
+            let delivered = await center.deliveredNotifications()
+            center.removeDeliveredNotifications(withIdentifiers: delivered.map { $0.request.identifier }.filter { $0.hasPrefix("review.") })
             adaptive = skipDraft
             failed = false
             saved = data
@@ -312,6 +322,58 @@ private struct ReminderEditor: View {
                 }.padding(.vertical, 6)
                 Button("Send a test in 10 seconds", action: test)
             }
+        }
+    }
+}
+
+
+enum ReminderRoute: Hashable {
+    case practice(Passage)
+    case listener
+}
+
+@MainActor
+final class ReminderInbox: ObservableObject {
+    static let shared = ReminderInbox()
+    @Published var pending: String?
+}
+
+final class ReminderDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+    func application(_ application: UIApplication,
+                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        let center = UNUserNotificationCenter.current()
+        center.delegate = self
+        let open = UNNotificationAction(identifier: "open", title: String(localized: "Open Awdah"), options: .foreground)
+        let later = UNNotificationAction(identifier: "later", title: String(localized: "Remind me in 15 minutes"), options: [])
+        center.setNotificationCategories(Set(ReviewReminder.defaults.map {
+            UNNotificationCategory(identifier: "awdah." + $0.id, actions: [open, later],
+                                   intentIdentifiers: [], options: [])
+        }))
+        return true
+    }
+
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse) async {
+        let request = response.notification.request
+        guard let kind = ReviewReminder.defaults.first(where: {
+            request.content.categoryIdentifier == "awdah." + $0.id
+        })?.id else { return }
+        switch response.actionIdentifier {
+        case "open", UNNotificationDefaultActionIdentifier:
+            await MainActor.run { ReminderInbox.shared.pending = kind }
+        case "later":
+            let defaults = UserDefaults.standard
+            // Resolve current preferences so an old alert cannot restore a private message.
+            guard let data = defaults.data(forKey: "review.reminders.v1"),
+                  let items = try? JSONDecoder().decode([ReviewReminder].self, from: data),
+                  let item = items.first(where: { $0.id == kind && $0.enabled }) else { return }
+            let discreet = defaults.bool(forKey: "review.reminders.private")
+            let snooze = UNNotificationRequest(identifier: "review.snooze." + kind,
+                content: item.request(day: nil, discreet: discreet).content,
+                trigger: UNTimeIntervalNotificationTrigger(timeInterval: 900, repeats: false))
+            do { try await center.add(snooze) }
+            catch { defaults.set(true, forKey: "review.reminders.failed") }
+        default: break
         }
     }
 }

@@ -76,6 +76,8 @@ final class ReviewStore: ObservableObject {
 struct MurajaaRoot: View {
     @StateObject private var store = ReviewStore()
     @State private var tab = 0
+    @State private var todayPath = NavigationPath()
+    @ObservedObject private var inbox = ReminderInbox.shared
     private enum ReaderDestination: Hashable {
         case surah(Int)
         case bookmark(Int)
@@ -110,9 +112,15 @@ struct MurajaaRoot: View {
 
     var body: some View {
         TabView(selection: $tab) {
-            NavigationStack {
+            NavigationStack(path: $todayPath) {
                 if store.loaded {
                     ReviewToday()
+                        .navigationDestination(for: ReminderRoute.self) { destination in
+                            switch destination {
+                            case .practice(let passage): Recitation(passage: passage)
+                            case .listener: ListenerList()
+                            }
+                        }
                         #if targetEnvironment(simulator)
                         .navigationDestination(isPresented: .constant(capture == "Account")) {
                             if let cloud = AwdahCloud.configured { BackupAccountView(cloud: cloud) }
@@ -161,12 +169,28 @@ struct MurajaaRoot: View {
         }
         .onAppear {
             guard let capture else { return }
+            if capture == "ReviewAlert" { inbox.pending = "review" }
+            if capture == "ListenerAlert" { inbox.pending = "listener" }
             let ready = FileManager.default.temporaryDirectory.appendingPathComponent("awdah-ready")
             try? Data(capture.utf8).write(to: ready, options: .atomic)
         }
         #endif
         .environmentObject(store)
         .onAppear { AccountCenter.shared.resume(store) }
+        .task(id: inbox.pending) {
+            guard let kind = inbox.pending, store.loaded else { return }
+            inbox.pending = nil
+            tab = 0
+            var path = NavigationPath()
+            if kind == "listener" {
+                path.append(ReminderRoute.listener)
+            } else {
+                let focus = UserDefaults.standard.integer(forKey: "review.focus")
+                let passage = store.plan.reminderPassage(evening: kind == "evening", now: Date(), focus: focus)
+                path.append(ReminderRoute.practice(passage))
+            }
+            todayPath = path
+        }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
             AccountCenter.shared.resume(store)
             store.refreshCard()
@@ -704,6 +728,12 @@ private struct RecoveryOverview: View {
     var body: some View {
         let firm = plan.reviews.values.filter { $0.grade == .firm }.count
         List {
+            Section("Last seven days") {
+                let week = plan.weekSnapshot(at: now)
+                LabeledContent("Distinct thumns reviewed", value: String(week.passages))
+                LabeledContent("Now firm", value: String(week.firm))
+                LabeledContent("Listener confirmations", value: String(week.heard))
+            }
             Section("All 60 hizb") {
                 ProgressView(value: Double(firm), total: 480) {
                     Text("\(firm) of 480 thumns firm")

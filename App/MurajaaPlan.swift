@@ -156,6 +156,25 @@ struct MurajaaPlan: Codable {
         }
     }
 
+    /// A reminder chooses its passage when opened, never from stale notification text.
+    func reminderPassage(evening: Bool, now: Date, focus: Int = 0, calendar: Calendar = .current) -> Passage {
+        if evening, let latest = reviews.filter({ id, review in
+            review.date <= now && calendar.isDate(review.date, inSameDayAs: now)
+                && (!(1...30).contains(focus) || Passage(id: id).juz == focus)
+        }).max(by: { ($0.value.date, $0.key) < ($1.value.date, $1.key) }) {
+            return Passage(id: latest.key)
+        }
+        return next(at: now, calendar: calendar, focus: focus)
+    }
+
+    func weekSnapshot(at now: Date, calendar: Calendar = .current) -> (passages: Int, firm: Int, heard: Int) {
+        let today = calendar.startOfDay(for: now)
+        let start = calendar.date(byAdding: .day, value: -6, to: today) ?? today
+        let recent = reviews.values.filter { (start...now).contains($0.date) }
+        return (recent.count, recent.filter { $0.grade == .firm }.count,
+                heard.values.filter { (start...now).contains($0) }.count)
+    }
+
     func completed(on date: Date, calendar: Calendar = .current) -> Bool {
         reviews.values.contains { calendar.isDate($0.date, inSameDayAs: date) }
     }
